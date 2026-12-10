@@ -1,0 +1,3236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>ArtWellness | Diseño y desarrollo integral de spas y piscinas</title>
+<meta name="description" content="Proyectos wellness singulares para hoteles, resorts y residencias exclusivas. Spas, piscinas y espacios sensoriales llave en mano, del concepto a la última pieza.">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
+     · Italianno (acento manuscrito). Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   ARTWELLNESS · PÁGINA DE INICIO (HERO)
+   --------------------------------------------------------------------------
+   Paleta oficial: negro, blanco y su escala de grises.
+   Las fotografías van en color; toda la interfaz de marca va en B/N.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables · paleta y medidas
+   -------------------------------------------------------------------------- */
+:root {
+  /* Escala monocromática de la marca */
+  --aw-black:    #000000;
+  --aw-grey-900: #1a1a1a;
+  --aw-grey-700: #4d4d4d;
+  --aw-grey-500: #808080;
+  --aw-grey-300: #b3b3b3;
+  --aw-grey-100: #e6e6e6;
+  --aw-grey-050: #f2f2f2;   /* tono claro de la escala (sustituye al "crema") */
+  --aw-white:    #ffffff;
+
+  /* Acento de marca: el negro puro sobre fondo claro */
+  --aw-accent:   #000000;
+
+  /* Composición */
+  --aw-nav-h: 84px;
+  --aw-pad-x: clamp(1.25rem, 4vw, 3.5rem);
+  --aw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Rotación de fotografías */
+  --aw-slide-ms: 6000;
+  --aw-fade: 1s;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset ligero
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Reserva siempre el hueco de la barra de scroll: evita que el layout
+     se desplace cuando aparece o desaparece (intro → hero). */
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--aw-black);
+  color: var(--aw-white);
+  font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  /* `clip` no crea contenedor de scroll: así `position: sticky` sigue
+     funcionando en las secciones de la landing. */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.is-locked { overflow: hidden; }
+
+/* Al abrir el menú móvil desaparece la barra de scroll: compensamos el
+   ancho en la navbar para que el logo y el botón no se desplacen. */
+body.is-locked .nav {
+  padding-right: calc(var(--aw-pad-x) + var(--aw-sbw, 0px));
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+button,
+select { font: inherit; }
+
+/* Foco visible y coherente en toda la página */
+:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Utilidad: texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. INTRO DE ENTRADA · solo el logo; se retira al hacer scroll
+   -------------------------------------------------------------------------- */
+/* No se oculta el scroll del documento: eso haría que la barra apareciera
+   de golpe al entrar al hero y desplazara el layout. El gesto de scroll se
+   bloquea por JavaScript mientras dura la intro. */
+body.is-intro { background: var(--aw-white); }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--aw-white);
+  /* Evita que el gesto táctil desplace la página que hay detrás */
+  touch-action: none;
+  /* La "cortina" sube con un pequeño retardo tras desvanecerse el logo */
+  transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1) 0.25s;
+  will-change: transform;
+}
+
+.intro[hidden] { display: none; }
+
+.intro.is-leaving { transform: translateY(-100%); }
+
+/* El logo es también el botón de entrada (accesible por teclado) */
+.intro__enter {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.intro__logo {
+  display: block;
+  width: clamp(200px, 34vw, 460px);
+  height: auto;
+  animation: intro-logo-in 1.2s var(--aw-ease) backwards;
+  transition: opacity 0.45s ease, transform 0.8s var(--aw-ease);
+}
+
+.intro.is-leaving .intro__logo {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+@keyframes intro-logo-in {
+  from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Indicación de "desliza" */
+.intro__hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2rem, 6vh, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--aw-grey-700);
+  transition: opacity 0.3s ease;
+}
+
+.intro.is-leaving .intro__hint { opacity: 0; }
+
+.intro__hint-text {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.intro__line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+.intro__line::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40%;
+  background: var(--aw-black);
+  animation: intro-line 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes intro-line {
+  0%   { transform: translateY(-110%); }
+  55%  { transform: translateY(150%); }
+  100% { transform: translateY(150%); }
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVBAR
+   -------------------------------------------------------------------------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--aw-nav-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 var(--aw-pad-x);
+  color: var(--aw-white);
+  background: transparent;
+  transition:
+    height 0.45s var(--aw-ease),
+    transform 0.55s var(--aw-ease),
+    color 0.35s ease,
+    background-color 0.45s ease,
+    backdrop-filter 0.45s ease;
+}
+
+/* Velo superior solo cuando estamos arriba del todo (sobre el hero) */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.nav.is-compact::before { opacity: 0; }
+
+/* Al hacer scroll: más fina, desenfoque suave y casi sin fondo */
+.nav.is-compact {
+  height: 64px;
+  background-color: rgba(12, 12, 12, 0.18);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* Tono según la sección que hay debajo */
+.nav--on-light { color: var(--aw-black); }
+
+.nav--on-light.is-compact {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Se esconde al bajar, reaparece al subir */
+.nav.is-hidden { transform: translateY(-100%); }
+
+/* Logo ---------------------------------------------------------------- */
+.nav__logo {
+  position: relative;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav__logo-img {
+  height: 24px;
+  width: auto;
+  transition: opacity 0.3s ease;
+}
+
+/* Las dos versiones van superpuestas: blanca y negra */
+.nav__logo-img--dark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.nav--on-light .nav__logo-img--light { opacity: 0; }
+.nav--on-light .nav__logo-img--dark { opacity: 1; }
+
+.nav__logo:hover .nav__logo-img { opacity: 0.72; }
+
+/* Menú central -------------------------------------------------------- */
+.nav__menu {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--aw-ease);
+}
+
+.nav__link:hover::after,
+.nav__link:focus-visible::after { transform: scaleX(1); }
+
+/* Enlaces secundarios -------------------------------------------------- */
+.nav__aside {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.6vw, 1.6rem);
+}
+
+/* Contacto: botón discreto con borde */
+.nav__contact {
+  padding: 0.6rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.nav--on-light .nav__contact { border-color: rgba(0, 0, 0, 0.35); }
+
+.nav__contact:hover,
+.nav__contact:focus-visible {
+  background: var(--aw-white);
+  border-color: var(--aw-white);
+  color: var(--aw-black);
+}
+
+.nav--on-light .nav__contact:hover,
+.nav--on-light .nav__contact:focus-visible {
+  background: var(--aw-black);
+  border-color: var(--aw-black);
+  color: var(--aw-white);
+}
+
+/* Selector de idioma compacto ----------------------------------------- */
+.nav__lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav__lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.4rem 1.05rem 0.4rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.nav__lang-select option {
+  background: var(--aw-white);
+  color: var(--aw-grey-900);
+}
+
+.nav__lang-chevron {
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Hamburguesa (solo móvil) -------------------------------------------- */
+.nav__burger {
+  display: none;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.nav__burger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  margin: 5px auto;
+  background: currentColor;
+  transition: transform 0.4s var(--aw-ease), opacity 0.25s ease;
+}
+
+.nav__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* --------------------------------------------------------------------------
+   4. HERO
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-grey-900);
+  /* Hueco para la navbar arriba y para la barra flotante abajo */
+  padding: calc(var(--aw-nav-h) + 1.5rem) var(--aw-pad-x) clamp(8.5rem, 17vh, 11rem);
+}
+
+/* Fondo rotativo ------------------------------------------------------ */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Entra ligeramente ampliado y se asienta al revelarse el hero */
+  transform: scale(1.06);
+  transition: transform 1.8s var(--aw-ease);
+}
+
+body.is-revealed .hero__media { transform: scale(1); }
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--aw-fade) ease-in-out;
+  will-change: opacity;
+  backface-visibility: hidden;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* La diapositiva que entra se apila por encima durante el fundido:
+   así la anterior queda debajo, siempre opaca, y nunca se ve el fondo
+   negro entre las dos imágenes (que era lo que provocaba el parpadeo). */
+.hero__slide.is-entering { z-index: 3; }
+
+.hero__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  will-change: transform;
+}
+
+/* Ken Burns: 1.00 -> 1.06 durante los 6 s visibles */
+.hero__slide.is-active img {
+  animation: aw-kenburns 6.5s ease-out forwards;
+}
+
+@keyframes aw-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* Overlay para legibilidad (aprox. 35 % de opacidad) + refuerzo central */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  /* Por encima de todas las diapositivas (que usan z-index 1-3) */
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.38) 0%,
+      rgba(0, 0, 0, 0.26) 35%,
+      rgba(0, 0, 0, 0.32) 65%,
+      rgba(0, 0, 0, 0.48) 100%),
+    radial-gradient(58% 46% at 50% 48%,
+      rgba(0, 0, 0, 0.30) 0%,
+      rgba(0, 0, 0, 0.08) 60%,
+      rgba(0, 0, 0, 0) 100%);
+}
+
+/* Contenido central --------------------------------------------------- */
+.hero__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  /* Oculto hasta que termine la intro */
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+body.is-revealed .hero__inner {
+  animation: aw-rise 1.2s var(--aw-ease) 0.15s both;
+}
+
+@keyframes aw-rise {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero__title {
+  margin: 0;
+  /* Serif de alto contraste, coherente con el logotipo */
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6.6vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--aw-grey-050);
+  text-wrap: balance;
+  /* Refuerzo de contraste sobre zonas claras de la fotografía */
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.hero__title-line { display: block; }
+
+/* Acento manuscrito sobre una palabra */
+.hero__accent {
+  display: inline-block;
+  font-family: "Italianno", "Brush Script MT", cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.55em;
+  line-height: 0.72;
+  letter-spacing: 0;
+  color: var(--aw-white);
+  transform: translateY(0.08em);
+}
+
+/* Subtexto cercano, en bloque */
+.hero__sub {
+  margin: clamp(1.15rem, 2.4vh, 1.65rem) auto 0;
+  max-width: 30rem;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.9);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   5. BARRA FLOTANTE · selector + CTA
+   -------------------------------------------------------------------------- */
+.hero__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.5rem, 4vh, 2.75rem);
+  /* Centrada sin transform, para no chocar con la animación de entrada */
+  margin-inline: auto;
+  width: -moz-fit-content;
+  width: fit-content;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+  border-radius: 999px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  /* Oculto hasta que termine la intro */
+  opacity: 0;
+  animation: none;
+  max-width: calc(100vw - 2 * var(--aw-pad-x));
+}
+
+body.is-revealed .hero__bar {
+  animation: aw-rise 1.2s var(--aw-ease) 0.4s both;
+}
+
+.hero__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 0.25rem;
+}
+
+.hero__field-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aw-grey-700);
+  white-space: nowrap;
+}
+
+.hero__select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.55rem 1.6rem 0.55rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--aw-grey-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Chevron dibujado en CSS */
+.hero__field::after {
+  content: "";
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--aw-grey-900);
+  border-bottom: 1.5px solid var(--aw-grey-900);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.hero__field::before {
+  content: "";
+  position: absolute;
+  right: -0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 22px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+/* CTA principal */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.9rem;
+  border-radius: 999px;
+  background: var(--aw-accent);
+  color: var(--aw-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.35s ease, transform 0.35s var(--aw-ease);
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background: var(--aw-grey-900);
+  transform: translateY(-1px);
+}
+
+.hero__cta:focus-visible {
+  outline: 2px solid var(--aw-black);
+  outline-offset: 3px;
+}
+
+.hero__cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.35s var(--aw-ease);
+}
+
+.hero__cta:hover svg { transform: translateX(3px); }
+
+/* --------------------------------------------------------------------------
+   6. MENÚ MÓVIL A PANTALLA COMPLETA
+   -------------------------------------------------------------------------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: calc(var(--aw-nav-h) + 1rem) var(--aw-pad-x) 2.5rem;
+  background: var(--aw-black);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-1.5rem);
+  transition:
+    opacity 0.45s var(--aw-ease),
+    transform 0.45s var(--aw-ease),
+    visibility 0s linear 0.45s;
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.45s var(--aw-ease),
+    transform 0.45s var(--aw-ease),
+    visibility 0s;
+}
+
+.mobile-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-menu__link {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--aw-white);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.5s var(--aw-ease), transform 0.5s var(--aw-ease);
+}
+
+.mobile-menu.is-open .mobile-menu__link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Aparición escalonada de los enlaces */
+.mobile-menu.is-open li:nth-child(1) .mobile-menu__link { transition-delay: 0.08s; }
+.mobile-menu.is-open li:nth-child(2) .mobile-menu__link { transition-delay: 0.14s; }
+.mobile-menu.is-open li:nth-child(3) .mobile-menu__link { transition-delay: 0.20s; }
+.mobile-menu.is-open li:nth-child(4) .mobile-menu__link { transition-delay: 0.26s; }
+.mobile-menu.is-open li:nth-child(5) .mobile-menu__link { transition-delay: 0.32s; }
+
+.mobile-menu__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Contacto dentro del panel móvil */
+.mobile-menu__contact {
+  display: inline-block;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--aw-white);
+}
+
+/* Selector de idioma compacto en el panel */
+.mobile-menu__lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.mobile-menu__lang select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.4rem 1.1rem 0.4rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--aw-white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.mobile-menu__lang select option {
+  background: var(--aw-white);
+  color: var(--aw-grey-900);
+}
+
+.mobile-menu__lang::after {
+  content: "";
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. Pie mínimo (permite ver el cambio de la navbar al hacer scroll)
+   -------------------------------------------------------------------------- */
+.site-foot {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem var(--aw-pad-x) 2rem;
+  background: var(--aw-black);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.site-foot__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.site-foot strong {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .nav__menu { gap: 1.15rem; }
+  .nav__link { font-size: 0.875rem; }
+  .nav__aside { gap: 1.1rem; }
+  .nav__logo img { height: 22px; }
+}
+
+@media (max-width: 960px) {
+  :root { --aw-nav-h: 68px; }
+
+  .nav {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .nav__menu,
+  .nav__aside { display: none; }
+
+  .nav__burger { display: block; }
+
+  .nav__logo img { height: 20px; }
+
+  .hero {
+    padding-bottom: clamp(9.5rem, 22vh, 12rem);
+  }
+
+  .hero__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.875rem;
+    width: calc(100% - 2rem);
+    max-width: 26rem;
+    padding: 1rem;
+    border-radius: 24px;
+  }
+
+  .hero__field {
+    justify-content: space-between;
+    padding: 0 0.25rem;
+  }
+
+  /* El separador vertical no tiene sentido apilado */
+  .hero__field::before { display: none; }
+
+  .hero__cta { width: 100%; }
+
+  .site-foot__row { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .hero__title { font-size: clamp(2.25rem, 9.4vw, 3.25rem); }
+  .hero__sub { font-size: 0.9375rem; line-height: 1.8; }
+  .hero__accent { font-size: 1.3em; }
+}
+
+/* Pantallas muy bajas (móvil apaisado) */
+@media (max-height: 620px) {
+  .hero { padding-top: calc(var(--aw-nav-h) + 0.5rem); }
+  .hero__sub { display: none; }
+  .hero__bar { bottom: 1rem; }
+}
+
+/* --------------------------------------------------------------------------
+   9. Movimiento reducido · sin animaciones, una sola imagen fija
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero__slide { transition: none; }
+  .hero__slide.is-active img { animation: none; transform: scale(1); }
+
+  /* Sin intro ni animaciones de entrada */
+  .intro { display: none !important; }
+  body.is-intro { overflow: auto; }
+  .hero__media { transform: none; }
+  .hero__inner,
+  .hero__bar { opacity: 1; transform: none; }
+}
+/* ==========================================================================
+   10. SECCIONES DE LA LANDING
+   ========================================================================== */
+
+/* --- Sistema editorial compartido ---------------------------------------- */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.75rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--aw-grey-700);
+}
+
+.kicker--light { color: rgba(255, 255, 255, 0.6); }
+
+.display {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+  line-height: 0.99;
+  letter-spacing: -0.025em;
+}
+
+.display em { font-style: italic; }
+
+/* Acento manuscrito, igual que en el hero */
+.script {
+  font-family: "Italianno", "Brush Script MT", cursive;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Aparición al entrar en pantalla */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 1s var(--aw-ease) var(--d, 0s),
+    transform 1s var(--aw-ease) var(--d, 0s);
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Escenario de entrada (hero → primer proyecto) ----------------------- */
+.stack {
+  position: relative;
+  background: var(--aw-black);
+}
+
+/* Se queda fijo durante la transición; el margen inferior da el recorrido
+   necesario antes de que llegue el siguiente panel. */
+.scrub {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Da el recorrido de la transición antes de que llegue el panel siguiente */
+.scrub-spacer {
+  height: 300svh;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  isolation: isolate;
+  visibility: hidden;
+}
+
+.curtain__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--aw-black);
+  border-radius: 48px 48px 0 0;
+  transform: translateY(100%);
+  will-change: transform, border-radius;
+}
+
+/* La foto empieza como un recuadro pequeño y crece con clip-path */
+.curtain__photo {
+  position: absolute;
+  inset: 0;
+  background: #111;
+  clip-path: inset(42% 38% 42% 38% round 10px);
+  will-change: clip-path;
+}
+
+.curtain__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(0.9) brightness(0.85);
+}
+
+.curtain__veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.curtain__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.curtain__title span {
+  display: block;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.curtain__title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 var(--aw-pad-x);
+  text-align: center;
+  color: var(--aw-white);
+  mix-blend-mode: difference;
+  opacity: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  will-change: transform, opacity;
+}
+
+.curtain__info {
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* --- 02 · Proyectos: paneles a pantalla completa apilados ----------------- */
+.projects {
+  position: relative;
+  background: var(--aw-black);
+}
+
+/* Cada panel se queda fijo y el siguiente sube por encima */
+.project {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--aw-black);
+}
+
+.project__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.project__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Tratamiento común a todas las fotos */
+  filter: contrast(1.08) saturate(0.9) brightness(0.85);
+  /* Zoom de entrada muy lento */
+  transform: scale(1.12);
+  transition: transform 2s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
+}
+
+.project.is-in .project__img { transform: scale(1); }
+
+/* Viñeta radial oscura en los bordes */
+.project__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.32) 76%,
+    rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* Grano fino sobre la foto */
+.project__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.project__body {
+  position: absolute;
+  left: var(--aw-pad-x);
+  right: var(--aw-pad-x);
+  bottom: clamp(2.5rem, 8vh, 6rem);
+  z-index: 2;
+  max-width: 62rem;
+}
+
+.project__name {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 5.1vw, 4.9rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--aw-white);
+  white-space: nowrap;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+}
+
+.project__meta {
+  margin: 0.85rem 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--aw-white);
+  text-shadow: 0 1px 20px rgba(0, 0, 0, 0.5);
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-bottom: 0.25rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--aw-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  transition: border-color 0.3s ease, gap 0.4s var(--aw-ease);
+}
+
+.project__link:hover,
+.project__link:focus-visible {
+  border-color: var(--aw-white);
+  gap: 1rem;
+}
+
+.project__link:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 4px;
+}
+
+/* Cierre de la sección */
+.projects__end {
+  display: flex;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vh, 4.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+}
+
+.projects__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.4rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aw-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.projects__all span {
+  transition: transform 0.4s var(--aw-ease);
+}
+
+.projects__all:hover span,
+.projects__all:focus-visible span { transform: translateX(6px); }
+
+.projects__all:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 4px;
+}
+
+/* --- 03 · Manifiesto ------------------------------------------------------ */
+.manifesto {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 5vh, 3.5rem);
+  padding: clamp(6rem, 16vh, 11rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.manifesto__lead {
+  margin: 0;
+  max-width: 18ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.9rem, 9vw, 8.75rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.manifesto__lead em { font-style: italic; color: var(--aw-grey-300); }
+
+.manifesto__text {
+  margin: 0;
+  max-width: 60rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.3rem, 2.5vw, 2.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.manifesto__text .w {
+  opacity: 0.18;
+  transition: opacity 0.3s linear;
+}
+
+.manifesto__close {
+  margin: 0;
+  max-width: 46rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.7;
+  color: var(--aw-grey-300);
+}
+
+.manifesto__close .script {
+  display: inline-block;
+  font-size: 1.9em;
+  line-height: 0.8;
+  color: var(--aw-white);
+  transform: translateY(0.12em);
+}
+
+/* --- 04 · Dos puertas ----------------------------------------------------- */
+.doors {
+  display: flex;
+  min-height: 100svh;
+  background: var(--aw-black);
+}
+
+.door {
+  position: relative;
+  flex: 1 1 50%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--aw-white);
+  text-decoration: none;
+  transition: flex-grow 0.9s var(--aw-ease);
+}
+
+.door:hover,
+.door:focus-visible { flex-grow: 1.5; }
+
+.door__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--aw-ease);
+}
+
+.door:hover .door__img,
+.door:focus-visible .door__img { transform: scale(1.05); }
+
+.door__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.78) 100%);
+}
+
+.door__body {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 34rem;
+  padding: clamp(1.75rem, 4vw, 4rem);
+}
+
+.door__title {
+  margin: 0 0 1rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.85rem, 3vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.door__text {
+  margin: 0 0 1.75rem;
+  max-width: 25rem;
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.door__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.door__cta::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.5s var(--aw-ease);
+}
+
+.door:hover .door__cta::after,
+.door:focus-visible .door__cta::after { width: 4rem; }
+
+/* --- 05 · Piscinas -------------------------------------------------------- */
+.pools {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(4rem, 12vh, 8rem) var(--aw-pad-x);
+  color: var(--aw-white);
+}
+
+.pools__media {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -2;
+}
+
+.pools__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.pools__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.1) 38%,
+    rgba(0, 0, 0, 0.72) 100%);
+}
+
+.pools__body { max-width: 56rem; }
+
+.pools__title { font-size: clamp(2.5rem, 6.4vw, 6.5rem); }
+
+.pools__text {
+  margin: 1.5rem 0 2.25rem;
+  max-width: 30rem;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* --- 06 · Cierre ---------------------------------------------------------- */
+.closing {
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(5rem, 14vh, 10rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+  text-align: center;
+}
+
+.closing__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.closing__title em { font-style: italic; }
+
+.closing__text {
+  margin: 0;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--aw-grey-700);
+}
+
+/* --- Botones -------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s var(--aw-ease);
+}
+
+.btn--outline {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--aw-white);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background: var(--aw-white);
+  border-color: var(--aw-white);
+  color: var(--aw-black);
+}
+
+.btn--dark {
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.btn--dark:hover,
+.btn--dark:focus-visible {
+  background: var(--aw-grey-900);
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible { outline-offset: 4px; }
+
+/* --- Responsive de las secciones ----------------------------------------- */
+@media (max-width: 1024px) {
+  .doors { flex-direction: column; }
+
+  .door { flex: none; min-height: 72svh; }
+}
+
+/* --- Proyectos en móvil: nombre más pequeño ------------------------------ */
+@media (max-width: 640px) {
+  .project__name { font-size: clamp(1.4rem, 7vw, 2.1rem); }
+  .project__meta { font-size: 0.875rem; }
+  .project__body { bottom: 2.25rem; }
+  .project__link { margin-top: 1.15rem; }
+}
+
+@media (max-width: 640px) {
+  .manifesto__lead { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+  .manifesto__text { font-size: clamp(1.2rem, 5vw, 1.5rem); }
+  .closing { min-height: auto; padding-block: 5rem; }
+}
+
+/* ==========================================================================
+   11. CIERRE EN TRES CAPAS
+   ========================================================================== */
+
+/* --- 1. Cierre emocional -------------------------------------------------- */
+.x-close {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(6rem, 14vh, 9rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.x-close__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.x-close__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(0.9) brightness(0.85);
+}
+
+.x-close__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.35) 42%,
+    rgba(0, 0, 0, 0.82) 100%);
+}
+
+.x-close__content {
+  position: relative;
+  max-width: 60rem;
+}
+
+.x-close__title {
+  margin: 0 0 clamp(1.75rem, 5vh, 3rem);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 8.2vw, 8.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.45);
+}
+
+.x-close__title em { font-style: italic; }
+
+/* Cada línea se revela desde abajo */
+.x-close__line {
+  display: block;
+  overflow: hidden;
+}
+
+.x-close__line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1.1s var(--aw-ease);
+}
+
+.x-close.is-in .x-close__line > span { transform: translateY(0); }
+.x-close.is-in .x-close__line:nth-child(2) > span { transition-delay: 0.1s; }
+
+.x-close__ask {
+  margin: 0 0 1rem;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.8s ease 0.35s,
+    transform 0.8s var(--aw-ease) 0.35s;
+}
+
+.x-close.is-in .x-close__ask {
+  opacity: 1;
+  transform: none;
+}
+
+.x-close__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 clamp(2rem, 5vh, 3rem);
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.8s ease 0.45s,
+    transform 0.8s var(--aw-ease) 0.45s;
+}
+
+.x-close.is-in .x-close__chips {
+  opacity: 1;
+  transform: none;
+}
+
+.x-chip {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--aw-white);
+  text-decoration: none;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.x-chip:hover,
+.x-chip:focus-visible {
+  background: var(--aw-white);
+  border-color: var(--aw-white);
+  color: var(--aw-black);
+}
+
+.x-chip:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 4px;
+}
+
+.x-close__actions {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.8s ease 0.55s,
+    transform 0.8s var(--aw-ease) 0.55s;
+}
+
+.x-close.is-in .x-close__actions {
+  opacity: 1;
+  transform: none;
+}
+
+.x-close__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.05rem 2.2rem;
+  border-radius: 999px;
+  background: var(--aw-white);
+  color: var(--aw-black);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--aw-ease),
+    background-color 0.35s ease;
+  will-change: transform;
+}
+
+.x-close__cta:hover {
+  background: var(--aw-grey-100);
+}
+
+.x-close__cta:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 5px;
+}
+
+/* --- Franja de confianza -------------------------------------------------- */
+.x-trust {
+  padding: clamp(3rem, 7vh, 4.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.x-trust__label {
+  margin: 0 0 clamp(1.5rem, 3.5vh, 2.25rem);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.x-trust__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.x-trust__list li {
+  display: flex;
+  align-items: center;
+}
+
+.x-trust__img {
+  height: clamp(18px, 1.8vw, 24px);
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.x-trust__img--mid { height: clamp(34px, 3.2vw, 44px); }
+.x-trust__img--tall { height: clamp(54px, 5vw, 70px); }
+
+.x-trust__list li:hover .x-trust__img { opacity: 0.95; }
+
+/* --- 2. Contacto y showroom ---------------------------------------------- */
+.x-contact {
+  padding: clamp(5rem, 12vh, 9rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.x-contact__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.x-contact__col { min-width: 0; }
+
+.x-contact__col--right { padding-left: clamp(0rem, 3vw, 3rem); }
+
+.x-contact__big {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-bottom: 0.35rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--aw-white);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.x-contact__big:hover { opacity: 0.6; }
+
+.x-contact__big:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 5px;
+}
+
+.x-contact__h {
+  margin: 0 0 1rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.x-contact__addr {
+  margin: 0 0 1.5rem;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.x-contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aw-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.x-contact__link span { transition: transform 0.4s var(--aw-ease); }
+
+.x-contact__link:hover span,
+.x-contact__link:focus-visible span { transform: translateX(6px); }
+
+.x-contact__link:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 5px;
+}
+
+/* --- 3. Pie -------------------------------------------------------------- */
+.x-foot {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 10vh, 7rem) var(--aw-pad-x) 0;
+  background: var(--aw-black);
+  color: var(--aw-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.x-foot__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.x-foot__h {
+  margin: 0 0 0.9rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.x-foot__h--news { margin-top: 2rem; }
+
+.x-foot__p {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.x-foot__a {
+  font-size: 0.875rem;
+  color: var(--aw-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.x-foot__a:hover { border-color: var(--aw-white); }
+
+.x-foot__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.x-foot__list a {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.x-foot__list a:hover { color: var(--aw-white); }
+
+.x-news {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 22rem;
+}
+
+.x-news__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  background: transparent;
+  color: var(--aw-white);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8125rem;
+}
+
+.x-news__input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+.x-news__input:focus {
+  outline: none;
+  border-color: var(--aw-white);
+}
+
+.x-news__btn {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--aw-white);
+  background: var(--aw-white);
+  color: var(--aw-black);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.x-news__btn:hover,
+.x-news__btn:focus-visible {
+  background: transparent;
+  color: var(--aw-white);
+}
+
+.x-foot__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(3rem, 7vh, 5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.x-foot__legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.x-foot__legal a:hover { color: var(--aw-white); }
+
+/* Wordmark gigante como marca de agua, cortado por el borde inferior */
+.x-foot__mark {
+  display: block;
+  overflow: hidden;
+  margin-top: clamp(2rem, 6vh, 4rem);
+  margin-inline: calc(var(--aw-pad-x) * -1);
+  margin-bottom: -0.17em;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18vw;
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+  color: #1a1a1a;
+}
+
+.x-foot__mark span {
+  display: block;
+  transform: translateY(100%);
+  transition: transform 1.5s var(--aw-ease);
+  will-change: transform;
+}
+
+.x-foot__mark.is-in span {
+  transform: translateY(0);
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 900px) {
+  .x-contact__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .x-contact__col--right { padding-left: 0; }
+
+  .x-foot__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .x-close__title { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+
+  .x-foot__cols { grid-template-columns: 1fr; }
+
+  .x-news { max-width: none; }
+
+  .x-foot__legal { gap: 0.75rem 1.25rem; }
+}
+
+/* --- Movimiento reducido -------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .x-close__line > span,
+  .x-close__ask,
+  .x-close__chips,
+  .x-close__actions,
+  .x-foot__mark span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --- Movimiento reducido en las secciones --------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* Sin cubrir: los paneles se apilan en flujo normal */
+  .project { position: relative; }
+
+  .project__img {
+    transform: none;
+    transition: none;
+  }
+
+  /* El escenario de entrada se muestra ya resuelto, sin transición */
+  .scrub {
+    position: relative;
+    height: 100svh;
+  }
+
+  .scrub-spacer { display: none; }
+
+  .curtain { visibility: visible; }
+
+  .curtain__panel { display: none; }
+
+  .curtain__photo {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .curtain__title {
+    opacity: 1 !important;
+    transform: none !important;
+    mix-blend-mode: normal;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  .curtain__info {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .manifesto__text .w { opacity: 1 !important; }
+
+  .door:hover { flex-grow: 1; }
+}
+</style>
+
+<noscript>
+  <style>
+    /* Sin JavaScript no hay intro: el hero se muestra directamente */
+    .intro { display: none !important; }
+    body.is-intro { overflow: auto; }
+    .hero__media { transform: none !important; }
+    .hero__inner,
+    .hero__bar { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body class="is-intro">
+
+<!-- ==========================================================================
+     INTRO · solo el logo sobre fondo claro.
+     Se retira al hacer scroll (o al pulsar / con cualquier tecla).
+     ========================================================================== -->
+<div class="intro" id="intro">
+  <button class="intro__enter" id="intro-enter" type="button"
+          aria-label="Entrar en ArtWellness">
+    <img class="intro__logo" src="assets/img/logo-artwellness-black.png"
+         alt="ArtWellness" width="230" height="36">
+  </button>
+
+  <p class="intro__hint">
+    <span class="intro__hint-text">Desliza para entrar</span>
+    <span class="intro__line" aria-hidden="true"></span>
+  </p>
+</div>
+
+
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness · inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     HERO
+     ========================================================================== -->
+<main>
+
+  <!-- ========================================================================
+       01 · HERO
+       ======================================================================== -->
+  <div class="stack" id="proyectos" data-nav="dark">
+    <div class="scrub">
+  <section class="hero" aria-label="Portada">
+
+    <!-- Fondo rotativo (decorativo) -->
+    <div class="hero__media" aria-hidden="true">
+      <div class="hero__slide is-active">
+        <img src="assets/img/hero-1.jpg" alt="" width="1920" height="1440"
+             fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__slide">
+        <img src="assets/img/hero-2.jpg" alt="" width="1920" height="1446"
+             loading="lazy" decoding="async">
+      </div>
+      <div class="hero__slide">
+        <img src="assets/img/hero-3.jpg" alt="" width="1920" height="1440"
+             loading="lazy" decoding="async">
+      </div>
+      <div class="hero__slide">
+        <img src="assets/img/hero-4.jpg" alt="" width="1920" height="1440"
+             loading="lazy" decoding="async">
+      </div>
+      <div class="hero__slide">
+        <img src="assets/img/hero-5.jpg" alt="" width="1920" height="1440"
+             loading="lazy" decoding="async">
+      </div>
+
+      <div class="hero__overlay"></div>
+    </div>
+
+    <!-- Titular y subtexto -->
+    <div class="hero__inner">
+      <h1 class="hero__title">
+        <span class="hero__title-line">Creamos emociones,</span>
+        <span class="hero__title-line">proyectamos <em class="hero__accent">bienestar</em>.</span>
+      </h1>
+
+      <p class="hero__sub">
+        Piscinas, saunas y circuitos a medida. Llave en mano.
+      </p>
+    </div>
+
+    <!-- Barra flotante: selector + CTA -->
+    <div class="hero__bar">
+      <label class="hero__field" for="project-type">
+        <span class="hero__field-label">Tipo de proyecto</span>
+        <select class="hero__select" id="project-type" name="project-type"
+                aria-label="Tipo de proyecto">
+          <option>Hotel / Resort</option>
+          <option>Thalasso / Balneario</option>
+          <option>Club deportivo</option>
+          <option>Residencial privado</option>
+        </select>
+      </label>
+
+      <a class="hero__cta" href="proyectos.html">
+        Ver proyectos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             aria-hidden="true" focusable="false">
+          <path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </section>
+      <!-- Escenario de entrada: la foto crece desde un recuadro y aparece el titular -->
+      <div class="curtain" aria-hidden="false">
+        <div class="curtain__panel"></div>
+
+        <div class="curtain__photo">
+          <img src="assets/img/proj-1.jpg"
+               alt="Piscina interior con bóvedas de piedra en el spa Moixaina"
+               width="1400" height="1050" decoding="async">
+          <span class="curtain__veil"></span>
+          <span class="curtain__grain"></span>
+        </div>
+
+        <h2 class="curtain__title"><span>Ningún proyecto<br>se parece a otro</span></h2>
+
+        <div class="project__body curtain__info">
+          <h3 class="project__name">Llop Gris · Spa Moixaina</h3>
+          <p class="project__meta">El Tarter, Andorra · Hotel</p>
+          <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+    </div><!-- /.scrub -->
+
+    <div class="scrub-spacer" aria-hidden="true"></div>
+
+
+    <!-- ========================================================================
+       02 · PROYECTOS · paneles a pantalla completa apilados
+       ======================================================================== -->
+  
+
+    <article class="project">
+      <div class="project__media">
+        <img class="project__img" src="assets/img/proj-2.jpg"
+             alt="Sala termal con piscina y vegetación en Caldea"
+             width="1400" height="1054" loading="lazy" decoding="async">
+        <span class="project__vignette" aria-hidden="true"></span>
+        <span class="project__grain" aria-hidden="true"></span>
+      </div>
+
+      <div class="project__body">
+        <h3 class="project__name">Caldea</h3>
+        <p class="project__meta">Andorra · Thalasso</p>
+        <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project__media">
+        <img class="project__img" src="assets/img/proj-3.jpg"
+             alt="Sauna de madera tras un frontal de vidrio en Casa Serras"
+             width="1400" height="1050" loading="lazy" decoding="async">
+        <span class="project__vignette" aria-hidden="true"></span>
+        <span class="project__grain" aria-hidden="true"></span>
+      </div>
+
+      <div class="project__body">
+        <h3 class="project__name">Hotel Casa Serras</h3>
+        <p class="project__meta">Andorra la Vella · Hotel</p>
+        <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div><!-- /.stack -->
+
+  <div class="projects__end" data-nav="dark">
+    <a class="projects__all" href="proyectos.html">Ver todos los proyectos</a>
+  </div>
+
+
+
+  <!-- ========================================================================
+       03 · MANIFIESTO · el texto se enciende al hacer scroll
+       ======================================================================== -->
+  <section class="manifesto" id="manifiesto" data-nav="dark" aria-labelledby="manifiesto-title">
+    <h2 class="manifesto__lead" id="manifiesto-title">
+      ¿Otra vez<br><em>el mismo spa?</em>
+    </h2>
+
+    <p class="manifesto__text" id="manifesto-text">
+      La sauna, el baño de vapor o la piscina existen desde hace siglos.
+      Repetir lo de siempre es fácil. Nosotros preferimos crear espacios con
+      firma propia: lugares que sorprenden al entrar, que se recuerdan al salir
+      y que hacen diferente a quien los tiene.
+    </p>
+
+    <p class="manifesto__close">
+      No adaptamos tu proyecto a nuestras limitaciones.
+      <span class="script">Nos adaptamos a lo que imaginas.</span>
+    </p>
+  </section>
+
+  <!-- ========================================================================
+       04 · DOS PUERTAS · hospitality / residencial
+       ======================================================================== -->
+  <section class="doors" data-nav="dark" aria-label="Dos formas de trabajar con nosotros">
+
+    <a class="door" href="proyectos.html">
+      <img class="door__img" src="assets/img/door-hotel.jpg"
+           alt="Ducha de lluvia en un spa de hotel"
+           width="1600" height="1200" loading="lazy" decoding="async">
+      <span class="door__veil"></span>
+      <div class="door__body">
+        <p class="kicker kicker--light">Hospitality</p>
+        <h2 class="door__title">Hoteles, resorts y grandes proyectos</h2>
+        <p class="door__text">
+          Espacios con identidad propia que fidelizan, atraen nuevos huéspedes y
+          se convierten en la mejor herramienta de marketing del establecimiento.
+        </p>
+        <span class="door__cta">Descubrir</span>
+      </div>
+    </a>
+
+    <a class="door" href="proyectos.html">
+      <img class="door__img" src="assets/img/door-home.jpg"
+           alt="Sala de bienestar en una vivienda privada"
+           width="1600" height="1200" loading="lazy" decoding="async">
+      <span class="door__veil"></span>
+      <div class="door__body">
+        <p class="kicker kicker--light">Residencial</p>
+        <h2 class="door__title">Residencial privado</h2>
+        <p class="door__text">
+          Para quien quiere en casa algo que no existe en ningún catálogo.
+          Spas, piscinas y espacios de bienestar a su medida, sin límites.
+        </p>
+        <span class="door__cta">Descubrir</span>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- ========================================================================
+       05 · PISCINAS · imagen a sangre con parallax
+       ======================================================================== -->
+  <section class="pools" id="piscinas" data-nav="dark" aria-labelledby="piscinas-title">
+    <div class="pools__media">
+      <img src="assets/img/pool.jpg" alt="Piscina interior con vasos de contraste"
+           width="1920" height="1440" loading="lazy" decoding="async" data-parallax>
+    </div>
+    <span class="pools__veil"></span>
+
+    <div class="pools__body">
+      <h2 class="display pools__title" id="piscinas-title">
+        También somos piscinas.<br><em>Desde siempre.</em>
+      </h2>
+      <p class="pools__text">
+        Lúdicas, terapéuticas, utilitarias, desbordantes o infinitas. En Porexpur,
+        en acero inoxidable o de obra. Diseñamos y construimos piscinas a la
+        altura de la arquitectura que las rodea.
+      </p>
+      <a class="btn btn--outline" href="piscinas.html">Nuestras piscinas</a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONFIANZA · franja de clientes
+       ======================================================================== -->
+  <section class="x-trust" data-nav="dark" aria-label="Clientes">
+    <p class="x-trust__label">Han confiado en ArtWellness</p>
+
+    <ul class="x-trust__list">
+      <li><img class="x-trust__img" src="assets/logos/hyatt.svg" alt="Hyatt" loading="lazy"></li>
+      <li><img class="x-trust__img" src="assets/logos/melia.svg" alt="Meliá" loading="lazy"></li>
+      <li><img class="x-trust__img x-trust__img--tall" src="assets/logos/mandarin.svg" alt="Mandarin Oriental" loading="lazy"></li>
+      <li><img class="x-trust__img" src="assets/logos/pullman.svg" alt="Pullman" loading="lazy"></li>
+      <li><img class="x-trust__img x-trust__img--mid" src="assets/logos/barcelo.svg" alt="Barceló" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <!-- ========================================================================
+       CIERRE · 1. Cierre emocional
+       ======================================================================== -->
+  <section class="x-close" data-nav="dark" aria-labelledby="x-close-title">
+    <div class="x-close__media" aria-hidden="true">
+      <img src="assets/img/closing.jpg" alt=""
+           width="2000" height="1500" loading="lazy" decoding="async">
+      <span class="x-close__veil"></span>
+    </div>
+
+    <div class="x-close__content">
+      <h2 class="x-close__title" id="x-close-title">
+        <span class="x-close__line"><span>Hablemos de</span></span>
+        <span class="x-close__line"><span><em>tu proyecto.</em></span></span>
+      </h2>
+
+      <p class="x-close__ask">Quiero un spa para…</p>
+
+      <ul class="x-close__chips">
+        <li><a class="x-chip" href="contacto.html?tipo=hotel">Hotel / Resort</a></li>
+        <li><a class="x-chip" href="contacto.html?tipo=thalasso">Thalasso / Balneario</a></li>
+        <li><a class="x-chip" href="contacto.html?tipo=club">Club deportivo</a></li>
+        <li><a class="x-chip" href="contacto.html?tipo=residencial">Residencial privado</a></li>
+      </ul>
+
+      <div class="x-close__actions">
+        <a class="x-close__cta" id="x-magnet" href="contacto.html">
+          Contactar <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CIERRE · 2. Contacto y showroom
+       ======================================================================== -->
+  <section class="x-contact" data-nav="dark" aria-labelledby="x-contact-title">
+    <h2 class="sr-only" id="x-contact-title">Contacto y showroom</h2>
+
+    <div class="x-contact__grid">
+      <div class="x-contact__col">
+        <a class="x-contact__big" href="tel:+34936834381">+34 93 683 43 81</a>
+        <a class="x-contact__big" href="mailto:info@artwellness.com">info@artwellness.com</a>
+        <a class="x-contact__big" href="https://wa.me/34936834381"
+           target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
+      <div class="x-contact__col x-contact__col--right">
+        <h3 class="x-contact__h">Ven a vivirlo</h3>
+        <p class="x-contact__addr">
+          C/ Major, 361<br>
+          08759 Vallirana, Barcelona
+        </p>
+        <a class="x-contact__link"
+           href="https://www.google.com/maps/search/?api=1&amp;query=C%2F+Major+361+Vallirana"
+           target="_blank" rel="noopener">
+          Cómo llegar <span aria-hidden="true">→</span>
+        </a>
+        <!-- TODO: horario del showroom -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==========================================================================
+     CIERRE · 3. Pie
+     ========================================================================== -->
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+
+<script>
+/* ==========================================================================
+   ARTWELLNESS · HERO
+   1. Navbar sólida al hacer scroll
+   2. Fondo rotativo con crossfade, Ken Burns y precarga
+   3. Menú móvil a pantalla completa
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------------
+     0. INTRO DE ENTRADA
+     Se retira al hacer scroll (o al pulsar / con una tecla) y entonces
+     aparece el hero con su animación.
+     ---------------------------------------------------------------------- */
+  var intro = document.getElementById("intro");
+  var introButton = document.getElementById("intro-enter");
+  var pageParts = document.querySelectorAll(".nav, main, .site-foot");
+  var introDone = false;
+  var introActive = true;
+  var detachIntroEvents = function () {};
+
+  function setPageInert(isInert) {
+    Array.prototype.forEach.call(pageParts, function (el) {
+      if (isInert) {
+        el.setAttribute("inert", "");
+      } else {
+        el.removeAttribute("inert");
+      }
+    });
+  }
+
+  function revealHero() {
+    if (introDone) return;
+    introDone = true;
+
+    /* La intro tapa la página: aprovechamos para dejarla arriba del todo */
+    window.scrollTo(0, 0);
+
+    if (intro) intro.classList.add("is-leaving");
+    document.body.classList.add("is-revealed");
+
+    window.setTimeout(function () {
+      /* Se vuelve a fijar el top justo antes de destapar el hero */
+      window.scrollTo(0, 0);
+
+      introActive = false;
+      detachIntroEvents();
+
+      if (intro) intro.hidden = true;
+      document.body.classList.remove("is-intro");
+      setPageInert(false);
+      if (introButton) introButton.blur();
+    }, 1500);
+  }
+
+  /* Con movimiento reducido no hay intro: el hero se muestra directamente */
+  if (reduceMotion.matches) {
+    introDone = true;
+    introActive = false;
+    if (intro) intro.hidden = true;
+    document.body.classList.remove("is-intro");
+    document.body.classList.add("is-revealed");
+    setPageInert(false);
+  } else if (intro) {
+    setPageInert(true);
+
+    /* Teclas que desplazan la página */
+    var SCROLL_KEYS = {
+      ArrowUp: 1, ArrowDown: 1, PageUp: 1, PageDown: 1,
+      Home: 1, End: 1, " ": 1, Spacebar: 1
+    };
+
+    var onIntent = function (event) {
+      if (!introActive) return;
+
+      /* Bloquea el scroll durante TODA la intro, no solo en el primer gesto */
+      if (event.type === "wheel" || event.type === "touchmove") {
+        event.preventDefault();
+      } else if (event.type === "keydown" && SCROLL_KEYS[event.key]) {
+        event.preventDefault();
+      }
+
+      if (!introDone) revealHero();
+    };
+
+    window.addEventListener("wheel", onIntent, { passive: false });
+    window.addEventListener("touchstart", onIntent, { passive: true });
+    window.addEventListener("touchmove", onIntent, { passive: false });
+    window.addEventListener("keydown", onIntent);
+
+    detachIntroEvents = function () {
+      window.removeEventListener("wheel", onIntent);
+      window.removeEventListener("touchstart", onIntent);
+      window.removeEventListener("touchmove", onIntent);
+      window.removeEventListener("keydown", onIntent);
+    };
+
+    intro.addEventListener("click", function (event) {
+      event.preventDefault();
+      revealHero();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     1. NAVBAR · se esconde al bajar, reaparece al subir y cambia de tono
+     ---------------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  /* Tono según la sección que queda justo debajo de la barra */
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      /* Se oculta bajando y reaparece subiendo */
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* ------------------------------------------------------------------------
+     2. FONDO ROTATIVO
+     ---------------------------------------------------------------------- */
+  var slides = Array.prototype.slice.call(
+    document.querySelectorAll(".hero__slide")
+  );
+  var SLIDE_MS = 6000;      // tiempo visible de cada imagen
+  var FADE_MS = 1000;       // debe coincidir con --aw-fade del CSS
+  var current = 0;
+  var timer = null;
+  var fadeTimer = null;
+
+  /* Precarga y decodifica la imagen siguiente para que no parpadee */
+  var preloaded = {};
+  function preload(index) {
+    var slide = slides[index];
+    if (!slide) return;
+
+    var img = slide.querySelector("img");
+    if (!img) return;
+
+    var key = img.currentSrc || img.src;
+    if (!key || preloaded[key]) return;
+    preloaded[key] = true;
+
+    /* Que el navegador la tenga descargada Y decodificada */
+    img.loading = "eager";
+    if (typeof img.decode === "function") {
+      img.decode().catch(function () {});
+    }
+
+    var preloadImg = new Image();
+    preloadImg.src = img.src;
+  }
+
+  /* Fundido "en capas": la imagen nueva se apila encima de la anterior,
+     que permanece opaca debajo. Así nunca se cuela el fondo negro. */
+  function show(index) {
+    var next = (index + slides.length) % slides.length;
+    if (next === current) return;
+
+    var prev = slides[current];
+    var incoming = slides[next];
+
+    /* Limpia restos de un fundido anterior, si lo hubiera */
+    window.clearTimeout(fadeTimer);
+    slides.forEach(function (slide) {
+      slide.classList.remove("is-entering");
+      if (slide !== prev && slide.classList.contains("is-active")) {
+        slide.classList.remove("is-active");
+      }
+    });
+
+    incoming.classList.add("is-entering");
+    incoming.classList.add("is-active");
+    current = next;
+
+    fadeTimer = window.setTimeout(function () {
+      prev.classList.remove("is-active");
+      incoming.classList.remove("is-entering");
+    }, FADE_MS + 60);
+
+    preload((current + 1) % slides.length);
+  }
+
+  function startRotation() {
+    if (reduceMotion.matches) return;   // sin animaciones: imagen fija
+    stopRotation();
+    timer = window.setInterval(function () {
+      show(current + 1);
+    }, SLIDE_MS);
+  }
+
+  function stopRotation() {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  /* Pausa la rotación si la pestaña deja de estar visible */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      stopRotation();
+    } else {
+      startRotation();
+    }
+  });
+
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener("change", startRotation);
+  }
+
+  preload(1);
+  startRotation();
+
+  /* ------------------------------------------------------------------------
+     3. MENÚ MÓVIL
+     ---------------------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    /* Ancho de la barra de scroll antes de ocultarla (compensa la navbar) */
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+    stopRotation();
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+    startRotation();
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  /* Esc cierra el menú */
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  /* Al pulsar un enlace del panel, se cierra */
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  /* Si se agranda la ventana, el panel deja de tener sentido */
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* ------------------------------------------------------------------------
+     4. SELECTOR DE IDIOMA (demo: sincroniza ambos desplegables y el <html lang>)
+     ---------------------------------------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      /* Mantiene los dos selectores en el mismo idioma */
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     5. SECCIONES · efectos de scroll
+     ---------------------------------------------------------------------- */
+  var manifesto = document.getElementById("manifiesto");
+  var manifestoText = document.getElementById("manifesto-text");
+  var pools = document.querySelector(".pools");
+  var poolsImg = document.querySelector(".pools__media img");
+
+  var words = [];
+  var frameRequested = false;
+
+  function clamp(value, min, max) {
+    return value < min ? min : (value > max ? max : value);
+  }
+
+  /* --- El manifiesto se divide en palabras para encenderlas una a una ---- */
+  function splitManifesto() {
+    if (!manifestoText) return;
+
+    var parts = manifestoText.textContent.trim().split(/\s+/);
+    var fragment = document.createDocumentFragment();
+
+    parts.forEach(function (word, index) {
+      var span = document.createElement("span");
+      span.className = "w";
+      span.textContent = word;
+      fragment.appendChild(span);
+
+      if (index < parts.length - 1) {
+        fragment.appendChild(document.createTextNode(" "));
+      }
+      words.push(span);
+    });
+
+    manifestoText.textContent = "";
+    manifestoText.appendChild(fragment);
+  }
+
+  /* --- Escenario de entrada: hero → primer proyecto --------------------- */
+  var stack = document.querySelector(".stack");
+  var scrubSpacer = document.querySelector(".scrub-spacer");
+  var scrub = document.querySelector(".scrub");
+  var curtain = document.querySelector(".curtain");
+  var curtainPanel = document.querySelector(".curtain__panel");
+  var curtainPhoto = document.querySelector(".curtain__photo");
+  var curtainGrain = document.querySelector(".curtain__grain");
+  var curtainVeil = document.querySelector(".curtain__veil");
+  var curtainTitle = document.querySelector(".curtain__title");
+  var curtainTitleInner = document.querySelector(".curtain__title span");
+  var curtainInfo = document.querySelector(".curtain__info");
+  var heroInner = document.querySelector(".hero__inner");
+  var heroBar = document.querySelector(".hero__bar");
+  var heroMedia = document.querySelector(".hero__media");
+  var heroPrepared = false;
+
+  /* Progreso de un tramo: 0 antes de "a", 1 después de "b" */
+  function seg(p, a, b) {
+    return clamp((p - a) / (b - a), 0, 1);
+  }
+
+function updateScrub() {
+    if (!scrub || !curtain || reduceMotion.matches) return;
+
+    var travel = scrubSpacer
+      ? scrubSpacer.offsetHeight
+      : window.innerHeight * 3;
+    var start = stack ? stack.offsetTop : 0;
+    var vh = window.innerHeight;
+    var p = clamp((window.scrollY - start) / travel, 0, 1);
+
+    /* Arriba del todo: el hero vuelve a su estado normal */
+    if (p <= 0) {
+      curtain.style.visibility = "hidden";
+
+      if (heroPrepared) {
+        if (heroInner) {
+          heroInner.style.transform = "none";
+          heroInner.style.opacity = "1";
+        }
+        if (heroBar) {
+          heroBar.style.transform = "none";
+          heroBar.style.opacity = "1";
+        }
+        if (heroMedia) {
+          heroMedia.style.filter = "none";
+          heroMedia.style.transform = "none";
+        }
+      }
+      return;
+    }
+
+    curtain.style.visibility = "visible";
+
+    /* Anulamos la animación de entrada del hero en cuanto empieza el scrub */
+    if (!heroPrepared) {
+      heroPrepared = true;
+      if (heroInner) heroInner.style.animation = "none";
+      if (heroBar) heroBar.style.animation = "none";
+      if (heroMedia) heroMedia.style.transition = "none";
+    }
+
+    var t1 = seg(p, 0, 0.25);      /* el hero se va */
+    var t2 = seg(p, 0.1, 0.42);    /* la cortina sube */
+    var t3 = seg(p, 0.42, 0.6);    /* la foto crece */
+    var t5 = seg(p, 0.44, 0.54);   /* el titular aparece con el recuadro */
+    var tOut = seg(p, 0.78, 0.96); /* el titular se marcha hacia abajo */
+    var tI = seg(p, 0.86, 0.92);   /* aparece la ficha del proyecto */
+
+    /* 1. El hero sube, se desvanece, se oscurece y hace zoom */
+    if (heroInner) {
+      heroInner.style.transform = "translate3d(0," + (-90 * t1).toFixed(1) + "px,0)";
+      heroInner.style.opacity = (1 - t1).toFixed(3);
+    }
+    if (heroBar) {
+      heroBar.style.transform = "translate3d(0," + (-60 * t1).toFixed(1) + "px,0)";
+      heroBar.style.opacity = (1 - t1).toFixed(3);
+    }
+    if (heroMedia) {
+      heroMedia.style.filter = "brightness(" + (1 - 0.7 * t1).toFixed(3) + ")";
+      heroMedia.style.transform = "scale(" + (1 + 0.08 * t1).toFixed(4) + ")";
+    }
+
+    /* 2. Panel negro que sube y aplana las esquinas */
+    if (curtainPanel) {
+      curtainPanel.style.transform =
+        "translate3d(0," + (100 - 100 * t2).toFixed(2) + "%,0)";
+      var radius = (48 * (1 - t2)).toFixed(1) + "px";
+      curtainPanel.style.borderRadius = radius + " " + radius + " 0 0";
+    }
+
+    /* 3. La foto pasa de recuadro pequeño a pantalla completa */
+    if (curtainPhoto) {
+      curtainPhoto.style.opacity = t3 > 0.001 ? "1" : "0";
+
+      var v = (42 * (1 - t3)).toFixed(2);
+      var h = (38 * (1 - t3)).toFixed(2);
+      curtainPhoto.style.clipPath =
+        "inset(" + v + "% " + h + "% " + v + "% " + h +
+        "% round " + (10 * (1 - t3)).toFixed(1) + "px)";
+    }
+
+    if (curtainGrain) curtainGrain.style.opacity = (t3 * 0.55).toFixed(2);
+    if (curtainVeil) curtainVeil.style.opacity = (t3 * 0.9).toFixed(2);
+
+    /* 4. Titular: aparece centrado, se lee y se marcha hacia abajo */
+    if (curtainTitle) {
+      curtainTitle.style.opacity = (t5 * (1 - tOut)).toFixed(3);
+    }
+
+    if (curtainTitleInner) {
+      curtainTitleInner.style.transform =
+        "translate3d(0," + (14 * tOut).toFixed(2) + "vh,0) " +
+        "scale(" + (1 - 0.04 * tOut).toFixed(3) + ")";
+    }
+
+    /* 5. Ficha del primer proyecto */
+    if (curtainInfo) {
+      curtainInfo.style.opacity = tI.toFixed(3);
+      curtainInfo.style.transform =
+        "translate3d(0," + (22 * (1 - tI)).toFixed(1) + "px,0)";
+      curtainInfo.style.pointerEvents = tI > 0.5 ? "auto" : "none";
+    }
+  }
+
+  /* --- Cálculo por frame -------------------------------------------------- */
+  function updateScrollEffects() {
+    frameRequested = false;
+
+    updateScrub();
+
+    var vh = window.innerHeight;
+
+    /* Manifiesto: cada palabra se ilumina al pasar */
+    if (words.length && !reduceMotion.matches && manifesto) {
+      var mRect = manifesto.getBoundingClientRect();
+
+      if (mRect.bottom > 0 && mRect.top < vh) {
+        var p = clamp((vh * 0.85 - mRect.top) / (mRect.height * 0.9), 0, 1);
+        var total = words.length;
+
+        for (var i = 0; i < total; i++) {
+          var op = clamp((p * (total + 2) - i) / 2.2, 0.18, 1);
+          words[i].style.opacity = op.toFixed(2);
+        }
+      }
+    }
+
+    /* Parallax de la sección de piscinas */
+    if (poolsImg && pools && !reduceMotion.matches) {
+      var poolRect = pools.getBoundingClientRect();
+
+      if (poolRect.bottom > 0 && poolRect.top < vh) {
+        var shift = (poolRect.top - vh / 2) * -0.06;
+        poolsImg.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)";
+      }
+    }
+  }
+
+  function requestScrollFrame() {
+    if (frameRequested) return;
+    frameRequested = true;
+    window.requestAnimationFrame(updateScrollEffects);
+  }
+
+  /* --- Aparición de bloques ---------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* --- Proyectos: zoom de entrada de cada panel -------------------------- */
+  var projectPanels = Array.prototype.slice.call(
+    document.querySelectorAll(".project")
+  );
+
+  if ("IntersectionObserver" in window) {
+    var projectObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          projectObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    projectPanels.forEach(function (panel) {
+      projectObserver.observe(panel);
+    });
+  } else {
+    projectPanels.forEach(function (panel) {
+      panel.classList.add("is-in");
+    });
+  }
+
+  /* --- Cierre: entrada del titular, wordmark y botón magnético ------------ */
+  var xClose = document.querySelector(".x-close");
+  var xMark = document.querySelector(".x-foot__mark");
+  var xMagnet = document.getElementById("x-magnet");
+  var xNews = document.getElementById("x-news");
+
+  if ("IntersectionObserver" in window) {
+    var xObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          xObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    if (xClose) xObserver.observe(xClose);
+    if (xMark) xObserver.observe(xMark);
+  } else {
+    if (xClose) xClose.classList.add("is-in");
+    if (xMark) xMark.classList.add("is-in");
+  }
+
+  /* Botón magnético: solo con ratón y sin movimiento reducido */
+  if (xMagnet && !reduceMotion.matches &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    xMagnet.addEventListener("mousemove", function (event) {
+      var rect = xMagnet.getBoundingClientRect();
+      var dx = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
+      var dy = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
+
+      xMagnet.style.transform =
+        "translate3d(" + (dx * 14).toFixed(1) + "px," + (dy * 9).toFixed(1) + "px,0)";
+    });
+
+    xMagnet.addEventListener("mouseleave", function () {
+      xMagnet.style.transform = "";
+    });
+  }
+
+  /* Newsletter (TODO: conectar con la herramienta real) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+
+  /* --- Arranque ----------------------------------------------------------- */
+  splitManifesto();
+  updateScrollEffects();
+
+  /* Las medidas del titular dependen de la fuente: se recalculan al cargar */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      requestScrollFrame();
+    });
+  }
+
+  window.addEventListener("scroll", requestScrollFrame, { passive: true });
+
+  window.addEventListener("resize", function () {
+    requestScrollFrame();
+  });
+
+  window.addEventListener("load", function () {
+    requestScrollFrame();
+  });
+
+  /* Precalienta las imágenes de las secciones inferiores */
+  function warmUpSections() {
+    [
+      "assets/img/door-hotel.jpg",
+      "assets/img/door-home.jpg",
+      "assets/img/pool.jpg"
+    ].forEach(function (src) {
+      var img = new Image();
+      img.src = src;
+    });
+  }
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(warmUpSections);
+  } else {
+    window.setTimeout(warmUpSections, 1200);
+  }
+})();
+</script>
+
+</body>
+</html>

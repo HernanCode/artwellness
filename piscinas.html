@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Piscinas de diseño y spas a medida | ArtWellness</title>
+<meta name="description" content="Piscinas lúdicas, terapéuticas y de contraste en Porexpur, acero inoxidable u obra. Diseño, construcción y puesta en marcha llave en mano.">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
+     · Italianno (acento manuscrito). Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/aw.css">
+
+<link rel="preload" as="image" href="assets/img/pool.jpg" fetchpriority="high">
+
+<style>
+/* ==========================================================================
+   PISCINAS
+   --------------------------------------------------------------------------
+   Paleta oficial: negro, blanco y su escala de grises.
+   Las fotografías van en color; toda la interfaz de marca va en B/N.
+   ========================================================================== */
+
+/* --- Portada ------------------------------------------------------------- */
+.w-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: min(84svh, 840px);
+  padding: calc(var(--aw-nav-h) + clamp(4rem, 10vh, 7rem)) var(--aw-pad-x) clamp(3rem, 7vh, 5rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.w-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.w-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.w-hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.14) 30%,
+      rgba(0, 0, 0, 0.5) 62%,
+      rgba(0, 0, 0, 0.9) 100%);
+}
+
+.w-hero__inner {
+  position: relative;
+  width: 100%;
+  max-width: 58rem;
+}
+
+.w-hero__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.8vw, 6.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--aw-white);
+  text-wrap: balance;
+}
+
+.w-hero__title em { font-style: italic; }
+
+.w-hero__lead {
+  max-width: 34rem;
+  margin: clamp(1.5rem, 3vh, 2.25rem) auto 0;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.76);
+  text-wrap: pretty;
+}
+
+/* --- Entrada ------------------------------------------------------------- */
+.w-intro {
+  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.w-intro__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.w-label {
+  grid-column: 1 / span 3;
+  margin: 0;
+  padding-top: 0.45rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.w-intro__lead {
+  grid-column: 4 / span 8;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.w-intro__cols {
+  display: grid;
+  grid-column: 4 / span 8;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
+  padding-top: clamp(2rem, 5vh, 3rem);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.w-intro__cols p {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Tipologías ---------------------------------------------------------- */
+.w-types {
+  padding: clamp(4rem, 9vh, 7rem) var(--aw-pad-x) clamp(4.5rem, 10vh, 7.5rem);
+  background: var(--aw-black);
+}
+
+.w-types__title {
+  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
+  max-width: 18ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.w-types__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.w-type {
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.w-type__name {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  letter-spacing: -0.01em;
+}
+
+.w-type__text {
+  margin: 0.85rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  text-wrap: pretty;
+}
+
+/* --- El agua ------------------------------------------------------------- */
+.w-water {
+  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.w-water__title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.w-water__lead {
+  max-width: 38rem;
+  margin: clamp(1.25rem, 3vh, 1.75rem) 0 clamp(3rem, 7vh, 4.5rem);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.w-water__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.w-water__item {
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.w-water__name {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.w-water__text {
+  margin: 0.85rem 0 0;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* --- Materiales ---------------------------------------------------------- */
+.w-materials {
+  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x) clamp(4.5rem, 10vh, 7rem);
+  background: var(--aw-black);
+}
+
+.w-materials__title {
+  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
+  max-width: 17ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.w-material {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.75rem clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.75rem, 4vh, 2.5rem) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.w-material:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+
+.w-material__name {
+  grid-column: 1 / span 4;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.w-material__text {
+  grid-column: 5 / span 5;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.62);
+  text-wrap: pretty;
+}
+
+.w-material__props {
+  grid-column: 10 / span 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Piscinas reales ----------------------------------------------------- */
+.w-real {
+  padding: 0 var(--aw-pad-x) clamp(4.5rem, 10vh, 7rem);
+  background: var(--aw-black);
+}
+
+.w-real__title {
+  margin: 0 0 clamp(2rem, 5vh, 3rem);
+  padding-top: clamp(3.5rem, 8vh, 5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.w-real__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.w-real__item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #101010;
+}
+
+.w-real__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  transform: scale(1.01);
+  transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
+  filter: brightness(0.95);
+}
+
+.w-real__item:nth-child(1) { grid-column: 1 / span 7; }
+.w-real__item:nth-child(2) { grid-column: 8 / span 5; aspect-ratio: 3 / 4; margin-top: clamp(2rem, 6vh, 4rem); }
+.w-real__item:nth-child(2) img { aspect-ratio: 3 / 4; }
+.w-real__item:nth-child(3) { grid-column: 1 / span 5; }
+.w-real__item:nth-child(4) { grid-column: 6 / span 7; }
+
+.w-real__item figcaption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.9rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+.w-real__item:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+/* --- Cierre -------------------------------------------------------------- */
+.w-cta {
+  padding: clamp(4.5rem, 11vh, 8rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+  text-align: center;
+}
+
+.w-cta__eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.w-cta__title {
+  margin: 0 auto clamp(1.5rem, 3vh, 2rem);
+  max-width: 20ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.w-cta__title em { font-style: italic; }
+
+.w-cta__text {
+  max-width: 32rem;
+  margin: 0 auto clamp(2.25rem, 5vh, 3rem);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.8;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.btn__arrow { transition: transform 0.4s var(--aw-ease); }
+
+.btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .w-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .w-intro__lead,
+  .w-intro__cols { grid-column: 4 / span 9; }
+
+  .w-material__name { grid-column: 1 / span 5; }
+  .w-material__text { grid-column: 6 / span 7; }
+  .w-material__props { grid-column: 6 / span 7; flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.35rem; }
+}
+
+@media (max-width: 760px) {
+  .w-hero {
+    min-height: 76svh;
+    padding-bottom: 2.5rem;
+  }
+
+  .w-hero__title { font-size: clamp(2.25rem, 11vw, 3.25rem); }
+
+  .w-intro__row { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .w-label {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .w-intro__lead,
+  .w-intro__cols { grid-column: 1 / -1; }
+
+  .w-intro__cols { grid-template-columns: 1fr; }
+
+  .w-types__grid { grid-template-columns: 1fr; gap: 0; }
+
+  .w-type { padding: 1.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+
+  .w-type:first-child { border-top: 0; padding-top: 0; }
+
+  .w-water__list { grid-template-columns: 1fr; gap: 0; }
+
+  .w-water__item { padding: 1.25rem 0; }
+
+  .w-water__item:first-child { border-top: 0; padding-top: 0; }
+
+  .w-material {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding: 1.5rem 0;
+  }
+
+  .w-material__name,
+  .w-material__text,
+  .w-material__props { grid-column: 1 / -1; }
+
+  .w-material__props { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+  .w-real__grid { display: block; }
+
+  .w-real__item { margin-bottom: 1rem; }
+
+  .w-real__item,
+  .w-real__item:nth-child(2) { aspect-ratio: auto; margin-top: 0; }
+
+  .w-real__item img,
+  .w-real__item:nth-child(2) img { aspect-ratio: 4 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-real__item img { transition: none; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html" aria-current="page">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html" aria-current="page">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ========================================================================
+       PORTADA
+       ======================================================================== -->
+  <header class="w-hero">
+    <div class="w-hero__media" aria-hidden="true">
+      <img src="assets/img/pool.jpg"
+           alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
+      <span class="w-hero__veil"></span>
+    </div>
+
+    <div class="w-hero__inner">
+      <h1 class="w-hero__title">
+        También somos<br> <em>piscinas</em>.
+      </h1>
+
+      <p class="w-hero__lead">
+        Desde siempre. Lúdicas, terapéuticas o de contraste, en Porexpur,
+        acero inoxidable u obra.
+      </p>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ENTRADA
+       ======================================================================== -->
+  <section class="w-intro" data-nav="light" aria-label="Cómo entendemos la piscina">
+    <div class="w-intro__row">
+      <h2 class="w-label">La piscina</h2>
+
+      <p class="w-intro__lead">
+        El agua es el centro de todo lo que hacemos. Una piscina se decide antes
+        de excavar: la temperatura, la profundidad, la luz y el sonido del agua
+        dicen cómo se va a usar.
+      </p>
+
+      <div class="w-intro__cols">
+        <p>
+          Por eso la proyectamos con el mismo equipo que después la construye.
+          Quien dibuja el vaso conoce la sala técnica, y quien instala la
+          depuradora ha estado en la obra desde el primer plano.
+        </p>
+        <p>
+          No hay dos piscinas iguales porque no hay dos formas de bañarse iguales.
+          Hay quien quiere nadar, quien quiere flotar y quien busca el contraste
+          de frío y calor. El diseño empieza por ahí.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TIPOLOGÍAS
+       ======================================================================== -->
+  <section class="w-types" data-nav="dark" aria-labelledby="w-types-title">
+    <h2 class="w-types__title" id="w-types-title">Cuatro maneras de usar el agua</h2>
+
+    <div class="w-types__grid">
+      <article class="w-type">
+        <h3 class="w-type__name">Lúdicas</h3>
+        <p class="w-type__text">
+          Para jugar, flotar y quedarse. Vasos de formas libres, camas de aire,
+          cascadas y contracorriente.
+        </p>
+      </article>
+
+      <article class="w-type">
+        <h3 class="w-type__name">Terapéuticas</h3>
+        <p class="w-type__text">
+          Temperatura estable, hidromasaje y accesos pensados para quien busca
+          alivio, no ejercicio.
+        </p>
+      </article>
+
+      <article class="w-type">
+        <h3 class="w-type__name">Utilitarias</h3>
+        <p class="w-type__text">
+          Carriles y vasos de nado para entrenar, con la contención y el
+          tratamiento justos.
+        </p>
+      </article>
+
+      <article class="w-type">
+        <h3 class="w-type__name">Spas y piletas</h3>
+        <p class="w-type__text">
+          Piletas de contraste, de hidromasaje o de agua fría dentro del circuito
+          wellness.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       EL AGUA
+       ======================================================================== -->
+  <section class="w-water" data-nav="light" aria-labelledby="w-water-title">
+    <h2 class="w-water__title" id="w-water-title">El agua más cuidada</h2>
+
+    <p class="w-water__lead">
+      Lo que no se ve también cuenta. Debajo del vaso hay una instalación que
+      decide si el agua está limpia, a la temperatura correcta y sin olor a
+      piscina municipal.
+    </p>
+
+    <ul class="w-water__list">
+      <li class="w-water__item">
+        <p class="w-water__name">Desinfección</p>
+        <p class="w-water__text">Hidrólisis salina, sin cloro añadido.</p>
+      </li>
+      <li class="w-water__item">
+        <p class="w-water__name">Filtración</p>
+        <p class="w-water__text">Vidrio activado AFM, que retiene partículas de 0,1 micras.</p>
+      </li>
+      <li class="w-water__item">
+        <p class="w-water__name">Temperatura</p>
+        <p class="w-water__text">Cada vaso a la suya, del agua fría de contraste a los 34–38 °C del spa.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ========================================================================
+       MATERIALES
+       ======================================================================== -->
+  <section class="w-materials" data-nav="dark" aria-labelledby="w-materials-title">
+    <h2 class="w-materials__title" id="w-materials-title">Cinco materiales, cinco comportamientos</h2>
+
+    <article class="w-material">
+      <h3 class="w-material__name">Porexpur</h3>
+      <p class="w-material__text">
+        Espuma rígida de alta densidad que se moldea en fábrica. Permite formas
+        que el hormigón no hace, aísla térmicamente y se instala en seco, sin
+        obra húmeda.
+      </p>
+      <ul class="w-material__props">
+        <li>Formas libres</li>
+        <li>Aislamiento térmico</li>
+        <li>Instalación limpia</li>
+        <li>LED RGB+blanco IP69</li>
+      </ul>
+    </article>
+
+    <article class="w-material">
+      <h3 class="w-material__name">Acero inoxidable</h3>
+      <p class="w-material__text">
+        Hasta un 90 % menos peso que el hormigón, sin fugas y con más de treinta
+        años de vida útil. Se monta por piezas y se puede ampliar.
+      </p>
+      <ul class="w-material__props">
+        <li>Ligero</li>
+        <li>Sin fugas</li>
+        <li>Ampliable</li>
+        <li>30+ años</li>
+      </ul>
+    </article>
+
+    <article class="w-material">
+      <h3 class="w-material__name">Obra</h3>
+      <p class="w-material__text">
+        La solidez de siempre, con personalización total. Para volúmenes grandes,
+        formas complejas y reformas de piscinas existentes.
+      </p>
+      <ul class="w-material__props">
+        <li>Personalización total</li>
+        <li>Estanqueidad</li>
+        <li>Reformas</li>
+      </ul>
+    </article>
+
+    <article class="w-material">
+      <h3 class="w-material__name">Piletas de contraste</h3>
+      <p class="w-material__text">
+        Frías a 8–10 °C y calientes a 36–38 °C. El golpe de temperatura que cierra
+        el circuito, en Porexpur para que el frío no se escape.
+      </p>
+      <ul class="w-material__props">
+        <li>Fría 8–10 °C</li>
+        <li>Caliente 36–38 °C</li>
+        <li>Porexpur</li>
+      </ul>
+    </article>
+
+    <article class="w-material">
+      <h3 class="w-material__name">Cubiertas, tarimas y fondos</h3>
+      <p class="w-material__text">
+        La piscina que se transforma: la cubierta aparece, la tarima sube y el
+        fondo se ajusta a la altura de quien entra.
+      </p>
+      <ul class="w-material__props">
+        <li>Cubiertas</li>
+        <li>Tarimas móviles</li>
+        <li>Fondos hidráulicos</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ========================================================================
+       PISCINAS REALES
+       ======================================================================== -->
+  <section class="w-real" data-nav="dark" aria-labelledby="w-real-title">
+    <h2 class="w-real__title" id="w-real-title">Piscinas que ya están en marcha</h2>
+
+    <div class="w-real__grid">
+      <figure class="w-real__item" data-reveal>
+        <img src="assets/img/proyectos/llop-gris/cover.jpg"
+             alt="Piscina del spa Moixaina, en el Hotel Llop Gris"
+             width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>Llop Gris · El Tarter</figcaption>
+      </figure>
+
+      <figure class="w-real__item" data-reveal style="--d: .08s">
+        <img src="assets/img/proyectos/casa-serras/cover.jpg"
+             alt="Piscina del Hotel Casa Serras"
+             width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>Casa Serras · Andorra la Vella</figcaption>
+      </figure>
+
+      <figure class="w-real__item" data-reveal>
+        <img src="assets/img/proyectos/caldea/cover.jpg"
+             alt="Sala termal de Caldea con piscina"
+             width="1600" height="1200" loading="lazy" decoding="async">
+        <figcaption>Caldea · Andorra la Vella</figcaption>
+      </figure>
+
+      <figure class="w-real__item" data-reveal style="--d: .08s">
+        <img src="assets/img/proyectos/costa-adeje/cover.jpg"
+             alt="Piscina del spa de Hovima Cool Costa Adeje"
+             width="1440" height="1920" loading="lazy" decoding="async">
+        <figcaption>Hovima Cool · Costa Adeje</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CIERRE
+       ======================================================================== -->
+  <section class="w-cta" data-nav="light" aria-labelledby="w-cta-title">
+    <p class="w-cta__eyebrow">Siguiente paso</p>
+
+    <h2 class="w-cta__title" id="w-cta-title">
+      ¿Tienes una piscina<br> <em>en mente</em>?
+    </h2>
+
+    <p class="w-cta__text">
+      Cuéntanos dónde va, para qué se va a usar y con qué presupuesto trabajas.
+      Nosotros ponemos el resto.
+    </p>
+
+    <a class="btn btn--dark" href="contacto.html">
+      Hablemos
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     PIE
+     ========================================================================== -->
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------------
+     1. NAVBAR
+     ---------------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* ------------------------------------------------------------------------
+     2. MENÚ MÓVIL
+     ---------------------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* ------------------------------------------------------------------------
+     3. SELECTOR DE IDIOMA (demo)
+     ---------------------------------------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     4. APARICIÓN DE BLOQUES
+     ---------------------------------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. PIE — wordmark y newsletter
+     ---------------------------------------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

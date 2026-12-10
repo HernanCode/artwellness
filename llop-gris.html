@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Spa Moixaina · Hotel Llop Gris | ArtWellness</title>
+<meta name="description" content="Piscina lúdica a 34&nbsp;°C, sauna de Hemlock, baño de vapor y cabina de sal en el spa del Hotel Llop Gris, El Tarter (Andorra).">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
+     · Italianno (acento manuscrito). Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/aw.css">
+
+<link rel="preload" as="image" href="assets/img/proyectos/llop-gris/hero.jpg" fetchpriority="high">
+
+<style>
+/* ==========================================================================
+   FICHA DE PROYECTO — plantilla
+   --------------------------------------------------------------------------
+   Paleta oficial: negro, blanco y su escala de grises.
+   Las fotografías van en color; toda la interfaz de marca va en B/N.
+
+   PARA DUPLICAR ESTA FICHA
+   1. <title> y <meta name="description">
+   2. .f-hero: foto, h1, línea de datos
+   3. .f-story: «El reto» y «La propuesta»
+   4. .f-includes: lista de espacios
+   5. .f-gallery: figuras con data-full y data-alt
+   6. .f-next: enlace, foto y datos del siguiente proyecto
+   ========================================================================== */
+
+/* --- Portada ------------------------------------------------------------- */
+.f-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: min(92svh, 900px);
+  padding: calc(var(--aw-nav-h) + clamp(4rem, 10vh, 7rem)) var(--aw-pad-x) clamp(3rem, 7vh, 5rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.f-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.f-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.f-hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.1) 28%,
+      rgba(0, 0, 0, 0.45) 60%,
+      rgba(0, 0, 0, 0.9) 100%);
+}
+
+.f-hero__inner {
+  position: relative;
+  width: 100%;
+  max-width: 58rem;
+}
+
+.f-hero__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--aw-white);
+  text-wrap: balance;
+}
+
+.f-hero__data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: clamp(1.25rem, 3vh, 1.75rem) 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.f-hero__data span + span::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1px;
+  margin-right: 1.25rem;
+  vertical-align: middle;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* --- El reto y la propuesta ---------------------------------------------- */
+.f-story {
+  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x) 0;
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.f-story__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(2rem, 5vh, 3.25rem) 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.f-story__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.f-story__label {
+  grid-column: 1 / span 3;
+  margin: 0;
+  padding-top: 0.45rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.f-story__lead {
+  grid-column: 4 / span 8;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.f-story__text {
+  grid-column: 4 / span 7;
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Qué incluye --------------------------------------------------------- */
+.f-includes {
+  padding: 0 var(--aw-pad-x) clamp(4.5rem, 10vh, 7.5rem);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.f-includes__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 5vh, 3.25rem);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.f-includes__list {
+  grid-column: 4 / span 9;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-includes__item {
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.f-includes__item:nth-child(1),
+.f-includes__item:nth-child(2) {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.f-includes__name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.f-includes__detail {
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--aw-grey-700);
+}
+
+/* --- Galería ------------------------------------------------------------- */
+.f-gallery {
+  padding: clamp(4rem, 9vh, 7rem) var(--aw-pad-x);
+  background: var(--aw-black);
+}
+
+.f-gallery__title {
+  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.f-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.f-shot {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: #101010;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.f-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  transform: scale(1.01);
+  transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
+  filter: brightness(0.95);
+}
+
+.f-shot:hover img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+.f-shot:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 6px;
+}
+
+/* Mosaico: seis posiciones que se repiten */
+.f-shot:nth-child(6n+1) { grid-column: 1 / span 7; }
+.f-shot:nth-child(6n+2) { grid-column: 8 / span 5; aspect-ratio: 3 / 4; margin-top: clamp(2rem, 6vh, 4rem); }
+.f-shot:nth-child(6n+3) { grid-column: 1 / span 5; }
+.f-shot:nth-child(6n+4) { grid-column: 6 / span 7; aspect-ratio: 16 / 9; }
+.f-shot:nth-child(6n+5) { grid-column: 1 / span 4; aspect-ratio: 3 / 4; }
+.f-shot:nth-child(6n+6) { grid-column: 5 / span 8; }
+
+.f-shot:nth-child(6n+2) img,
+.f-shot:nth-child(6n+5) img { aspect-ratio: 3 / 4; }
+
+.f-shot:nth-child(6n+4) img { aspect-ratio: 16 / 9; }
+
+/* --- Visor de la galería ------------------------------------------------- */
+.f-lightbox {
+  width: fit-content;
+  max-width: 94vw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aw-white);
+}
+
+.f-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.f-lightbox__frame {
+  position: relative;
+  margin: 0;
+  line-height: 0;
+  background: #0a0a0a;
+}
+
+.f-lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 84vh;
+}
+
+.f-lightbox__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(2.5rem, 6vh, 4rem) clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vh, 1.25rem);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 70%);
+  line-height: 1;
+}
+
+.f-lightbox__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.f-lightbox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--aw-white);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.f-lightbox__btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.f-lightbox__btn:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 3px;
+}
+
+.f-lightbox__count {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.f-lightbox__close {
+  width: auto;
+  height: 42px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* --- Siguiente proyecto -------------------------------------------------- */
+.f-next {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(72svh, 680px);
+  padding: clamp(2rem, 5vh, 3rem) var(--aw-pad-x) clamp(2.5rem, 6vh, 4rem);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--aw-white);
+}
+
+.f-next__media {
+  position: absolute;
+  inset: 0;
+}
+
+.f-next__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s var(--aw-ease), filter 0.8s ease;
+  filter: brightness(0.72);
+}
+
+.f-next__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.f-next__body {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.f-next__label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.f-next__name {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.f-next__loc {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.f-next__go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.35rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.f-next__go span { transition: transform 0.4s var(--aw-ease); }
+
+.f-next:hover .f-next__media img { transform: scale(1.04); filter: brightness(0.82); }
+
+.f-next:hover .f-next__go span { transform: translateX(6px); }
+
+.f-next:focus-visible { outline-offset: -8px; }
+
+/* --- Cierre -------------------------------------------------------------- */
+.f-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: clamp(2.5rem, 6vh, 4rem) var(--aw-pad-x);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.f-cta__text {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.f-cta__text em { font-style: italic; }
+
+.btn__arrow { transition: transform 0.4s var(--aw-ease); }
+
+.btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .f-story__lead { grid-column: 4 / span 9; }
+  .f-story__text { grid-column: 4 / span 9; }
+  .f-includes__list { grid-column: 4 / span 9; }
+}
+
+@media (max-width: 760px) {
+  .f-hero {
+    min-height: 78svh;
+    padding-bottom: 2.5rem;
+  }
+
+  .f-hero__title { font-size: clamp(2.25rem, 11vw, 3.25rem); }
+
+  .f-hero__data {
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .f-hero__data span + span::before { display: none; }
+
+  .f-story__row,
+  .f-includes__row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .f-story__label {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .f-story__lead,
+  .f-story__text,
+  .f-includes__list { grid-column: 1 / -1; }
+
+  .f-includes__list { grid-template-columns: 1fr; }
+
+  .f-includes__item:nth-child(2) {
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    padding-top: 1.15rem;
+  }
+
+  .f-gallery__grid { display: block; }
+
+  .f-shot {
+    margin-bottom: 1rem;
+    aspect-ratio: auto;
+  }
+
+  .f-shot img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .f-next {
+    min-height: 60svh;
+    margin: 0;
+  }
+
+  .f-next__body { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+
+  .f-next__go { border-bottom: 0; padding-bottom: 0; }
+
+  .f-cta { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-shot img,
+  .f-next__media img { transition: none; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+    .f-shot { cursor: default; }
+  </style>
+</noscript>
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html" aria-current="page">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html" aria-current="page">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ========================================================================
+       PORTADA — foto, nombre y datos del proyecto
+       ======================================================================== -->
+  <header class="f-hero">
+    <div class="f-hero__media" aria-hidden="true">
+      <img src="assets/img/proyectos/llop-gris/hero.jpg"
+           alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
+      <span class="f-hero__veil"></span>
+    </div>
+
+    <div class="f-hero__inner">
+      <h1 class="f-hero__title">Spa Moixaina</h1>
+
+      <p class="f-hero__data">
+        <span>Hotel Llop Gris</span>
+        <span>El Tarter, Andorra</span>
+        <span>Hotel</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       EL RETO Y LA PROPUESTA
+       ======================================================================== -->
+  <section class="f-story" data-nav="light" aria-label="El reto y la propuesta">
+    <div class="f-story__row">
+      <h2 class="f-story__label">El reto</h2>
+      <p class="f-story__lead">
+        Un spa de hotel en la montaña tiene dos públicos: el que llega de esquiar
+        con el cuerpo cargado y el que busca silencio fuera de temporada. Había
+        que servir a los dos sin que el espacio se sintiera como un parque acuático.
+      </p>
+    </div>
+
+    <div class="f-story__row">
+      <h2 class="f-story__label">La propuesta</h2>
+      <p class="f-story__text">
+        Pusimos el agua en el centro y organizamos el resto alrededor. Una piscina
+        lúdica a 34&nbsp;°C con cuello de cisne, cascada y camas de aire; una pileta fría
+        a 6&nbsp;°C para cerrar el contraste; y un recorrido que pasa por la sauna, el
+        baño de vapor, la sal del Himalaya y el templo de duchas antes de volver al
+        agua. Piedra, madera y luz baja: el espacio desaparece y queda la sensación.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       QUÉ INCLUYE
+       ======================================================================== -->
+  <section class="f-includes" data-nav="light" aria-labelledby="f-includes-title">
+    <div class="f-includes__row">
+      <h2 class="f-story__label" id="f-includes-title">Qué incluye</h2>
+
+      <ul class="f-includes__list">
+        <li class="f-includes__item">
+          <p class="f-includes__name">Piscina lúdica a 34&nbsp;°C</p>
+          <p class="f-includes__detail">Cuello de cisne, cascada, camas de aire, contracorriente, géiser e hidromasaje.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Pileta fría a 6&nbsp;°C</p>
+          <p class="f-includes__detail">El contraste después del calor.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Sauna</p>
+          <p class="f-includes__detail">Hemlock en el exterior, bancos de Ayous.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Baño de vapor</p>
+          <p class="f-includes__detail">Cromoterapia, aromaterapia y musicoterapia.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Cabina de sal del Himalaya</p>
+          <p class="f-includes__detail">Sal retroiluminada para la haloterapia.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Templo de duchas</p>
+          <p class="f-includes__detail">Lluvia, cascada y agua fría.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Tumbonas Oasis</p>
+          <p class="f-includes__detail">Reposo térmico entre baños.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Cabinas de tratamiento</p>
+          <p class="f-includes__detail">Masaje y rituales.</p>
+        </li>
+        <li class="f-includes__item">
+          <p class="f-includes__name">Vestuarios</p>
+          <p class="f-includes__detail">Acceso y taquillas.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       GALERÍA — cada figura abre el visor
+       ======================================================================== -->
+  <section class="f-gallery" data-nav="dark" aria-labelledby="f-gallery-title">
+    <h2 class="f-gallery__title" id="f-gallery-title">El proyecto, en imágenes</h2>
+
+    <div class="f-gallery__grid">
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/01.jpg"
+              data-alt="Sala de la piscina con vigas de madera y bóvedas de piedra">
+        <img src="assets/img/proyectos/llop-gris/01.jpg"
+             alt="Sala de la piscina con vigas de madera y bóvedas de piedra"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/02.jpg"
+              data-alt="Sauna de madera con bancos de Ayous">
+        <img src="assets/img/proyectos/llop-gris/02.jpg"
+             alt="Sauna de madera con bancos de Ayous"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/03.jpg"
+              data-alt="Piscina con hidromasaje y camas de aire">
+        <img src="assets/img/proyectos/llop-gris/03.jpg"
+             alt="Piscina con hidromasaje y camas de aire"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/04.jpg"
+              data-alt="Baño de vapor con bancos de piedra">
+        <img src="assets/img/proyectos/llop-gris/04.jpg"
+             alt="Baño de vapor con bancos de piedra"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/05.jpg"
+              data-alt="Detalle de ducha en el templo de duchas">
+        <img src="assets/img/proyectos/llop-gris/05.jpg"
+             alt="Detalle de ducha en el templo de duchas"
+             width="1400" height="1859" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/06.jpg"
+              data-alt="Piscina y arcos de piedra junto a las ventanas">
+        <img src="assets/img/proyectos/llop-gris/06.jpg"
+             alt="Piscina y arcos de piedra junto a las ventanas"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/07.jpg"
+              data-alt="Piscina con cuello de cisne y cascada">
+        <img src="assets/img/proyectos/llop-gris/07.jpg"
+             alt="Piscina con cuello de cisne y cascada"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/08.jpg"
+              data-alt="Pasillo de acceso con la cabina de sal al fondo">
+        <img src="assets/img/proyectos/llop-gris/08.jpg"
+             alt="Pasillo de acceso con la cabina de sal al fondo"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/09.jpg"
+              data-alt="Pasillo con la sauna tras el vidrio">
+        <img src="assets/img/proyectos/llop-gris/09.jpg"
+             alt="Pasillo con la sauna tras el vidrio"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+
+      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
+              data-full="assets/img/proyectos/llop-gris/10.jpg"
+              data-alt="Sauna vista a través del frontal de vidrio">
+        <img src="assets/img/proyectos/llop-gris/10.jpg"
+             alt="Sauna vista a través del frontal de vidrio"
+             width="1400" height="1050" loading="lazy" decoding="async">
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SIGUIENTE PROYECTO
+       ======================================================================== -->
+  <a class="f-next" href="casa-serras.html" data-nav="dark">
+    <div class="f-next__media" aria-hidden="true">
+      <img src="assets/img/proyectos/casa-serras/cover.jpg"
+           alt="" width="1600" height="1200" loading="lazy" decoding="async">
+      <span class="f-next__veil"></span>
+    </div>
+
+    <div class="f-next__body">
+      <div>
+        <span class="f-next__label">Siguiente proyecto</span>
+        <span class="f-next__name">Hotel Casa Serras</span>
+        <span class="f-next__loc">Andorra la Vella — Hotel</span>
+      </div>
+
+      <span class="f-next__go">Ver proyecto <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+
+  <!-- ========================================================================
+       CIERRE
+       ======================================================================== -->
+  <section class="f-cta" data-nav="dark" aria-label="Contacto">
+    <p class="f-cta__text">¿Tienes un proyecto <em>parecido</em>?</p>
+
+    <a class="btn btn--outline" href="contacto.html">
+      Hablemos
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     PIE
+     ========================================================================== -->
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<dialog class="f-lightbox" id="f-lightbox" aria-label="Galería de fotos">
+  <figure class="f-lightbox__frame">
+    <img class="f-lightbox__img" alt="" width="1400" height="1050" decoding="async">
+
+    <div class="f-lightbox__bar">
+    <div class="f-lightbox__nav">
+      <button class="f-lightbox__btn" type="button" data-dir="-1" aria-label="Foto anterior">←</button>
+      <span class="f-lightbox__count" aria-live="polite"></span>
+      <button class="f-lightbox__btn" type="button" data-dir="1" aria-label="Foto siguiente">→</button>
+    </div>
+
+      <button class="f-lightbox__btn f-lightbox__close" type="button" aria-label="Cerrar la galería">Cerrar</button>
+    </div>
+  </figure>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------------
+     1. NAVBAR
+     ---------------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* ------------------------------------------------------------------------
+     2. MENÚ MÓVIL
+     ---------------------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* ------------------------------------------------------------------------
+     3. SELECTOR DE IDIOMA (demo)
+     ---------------------------------------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     4. APARICIÓN DE BLOQUES
+     ---------------------------------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. VISOR DE LA GALERÍA
+     ---------------------------------------------------------------------- */
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".f-shot"));
+  var lightbox = document.getElementById("f-lightbox");
+  var lbImg = lightbox ? lightbox.querySelector(".f-lightbox__img") : null;
+  var lbCount = lightbox ? lightbox.querySelector(".f-lightbox__count") : null;
+  var current = 0;
+
+  function showShot(index) {
+    if (!shots.length || !lbImg) return;
+
+    current = (index + shots.length) % shots.length;
+
+    var shot = shots[current];
+    var img = shot.querySelector("img");
+
+    lbImg.src = shot.getAttribute("data-full");
+    lbImg.alt = shot.getAttribute("data-alt") || img.alt;
+
+    if (lbCount) {
+      lbCount.textContent = (current + 1) + " / " + shots.length;
+    }
+  }
+
+  if (lightbox && shots.length) {
+    shots.forEach(function (shot, index) {
+      shot.addEventListener("click", function () {
+        showShot(index);
+        lightbox.showModal();
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    /* Clic en el fondo oscuro cierra */
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener("close", function () {
+      document.body.style.overflow = "";
+    });
+
+    lightbox.querySelectorAll("[data-dir]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        showShot(current + Number(button.getAttribute("data-dir")));
+      });
+    });
+
+    lightbox.querySelector(".f-lightbox__close").addEventListener("click", function () {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") showShot(current + 1);
+      if (event.key === "ArrowLeft") showShot(current - 1);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. PIE — wordmark y newsletter
+     ---------------------------------------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

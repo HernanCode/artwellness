@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Nosotros · Más de 20 años creando emociones | ArtWellness</title>
+<meta name="description" content="Más de veinte años diseñando y construyendo spas, piscinas y espacios de bienestar. Equipo propio en Barcelona y Andorra, del primer boceto a la última pieza.">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
+     · Italianno (acento manuscrito). Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/aw.css">
+
+<style>
+/* ==========================================================================
+   NOSOTROS
+   --------------------------------------------------------------------------
+   Paleta oficial: negro, blanco y su escala de grises.
+   Las fotografías van en color; toda la interfaz de marca va en B/N.
+   ========================================================================== */
+
+/* La portada es clara: el velo oscuro de la navbar no tiene sentido aquí */
+.nav::before { display: none; }
+
+/* --- Portada ------------------------------------------------------------- */
+.a-hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(80svh, 780px);
+  padding: calc(var(--aw-nav-h) + clamp(5rem, 12vh, 8rem)) var(--aw-pad-x) clamp(3rem, 8vh, 5rem);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.a-hero__inner {
+  width: 100%;
+  max-width: 64rem;
+}
+
+.a-hero__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.7rem, 6.6vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.a-hero__title .script {
+  font-family: "Italianno", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.38em;
+  line-height: 0.7;
+  letter-spacing: 0;
+}
+
+.a-hero__lead {
+  max-width: 34rem;
+  margin: clamp(1.75rem, 4vh, 2.5rem) 0 0;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Banda de imagen ----------------------------------------------------- */
+.a-band {
+  position: relative;
+  height: clamp(320px, 56vh, 620px);
+  margin: 0;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.a-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.a-band__caption {
+  position: absolute;
+  left: var(--aw-pad-x);
+  bottom: clamp(1rem, 2.5vh, 1.75rem);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* --- Historia ------------------------------------------------------------ */
+.a-history {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.a-history__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.a-label {
+  grid-column: 1 / span 3;
+  margin: 0;
+  padding-top: 0.55rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.a-history__lead {
+  grid-column: 4 / span 9;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.a-history__cols {
+  grid-column: 4 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: clamp(2.25rem, 5vh, 3.25rem);
+  padding-top: clamp(1.75rem, 4vh, 2.5rem);
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.a-history__cols p {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Cifras -------------------------------------------------------------- */
+.a-stats {
+  padding: clamp(4rem, 9vh, 6.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.a-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.a-stat {
+  padding-top: clamp(1rem, 2.5vh, 1.5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.a-stat__num {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5.2vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.a-stat__label {
+  margin: 0.85rem 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Filosofía ----------------------------------------------------------- */
+.a-philosophy {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.a-philosophy__title {
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: calc(var(--aw-nav-h) + clamp(1.5rem, 4vh, 2.5rem));
+  align-self: start;
+  margin: 0;
+  max-width: 13ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.a-philosophy__list {
+  grid-column: 7 / span 6;
+}
+
+.a-idea {
+  padding: clamp(1.5rem, 3.5vh, 2.25rem) 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.a-idea:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.a-idea__name {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.3vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.a-idea__text {
+  margin: 0.65rem 0 0;
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Sostenibilidad ------------------------------------------------------ */
+.a-sustain {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+  scroll-margin-top: var(--aw-nav-h);
+}
+
+.a-sustain__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.a-sustain__title {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.a-sustain__lead {
+  grid-column: 9 / span 4;
+  align-self: end;
+  margin: 0;
+  padding-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.62);
+  text-wrap: pretty;
+}
+
+.a-sustain__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a-sustain__item {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.5rem, 3.5vh, 2.25rem) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.a-sustain__item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+
+.a-sustain__name {
+  grid-column: 1 / span 4;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.a-sustain__text {
+  grid-column: 6 / span 7;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.64);
+  text-wrap: pretty;
+}
+
+/* --- Equipo -------------------------------------------------------------- */
+.a-team {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
+}
+
+.a-team__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.a-team__title {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.a-team__lead {
+  grid-column: 9 / span 4;
+  align-self: end;
+  margin: 0;
+  padding-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.a-team__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a-team__item {
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+  font-size: 0.9375rem;
+  color: var(--aw-grey-700);
+}
+
+.a-team__item:nth-child(1),
+.a-team__item:nth-child(2) {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* --- Visita -------------------------------------------------------------- */
+.a-visit {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.a-visit__body {
+  grid-column: 1 / span 7;
+}
+
+.a-visit__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.a-visit__title .script {
+  font-family: "Italianno", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.3em;
+  line-height: 0.7;
+  letter-spacing: 0;
+}
+
+.a-visit__text {
+  max-width: 30rem;
+  margin: clamp(1.5rem, 3vh, 2rem) 0 0;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.64);
+  text-wrap: pretty;
+}
+
+.a-visit__aside {
+  grid-column: 9 / span 4;
+  align-self: end;
+}
+
+.a-visit__address {
+  margin: 0 0 1.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.a-visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.a-visit__link {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 0.25rem;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.a-visit__link:hover {
+  color: var(--aw-white);
+  border-color: var(--aw-white);
+}
+
+.btn__arrow { transition: transform 0.4s var(--aw-ease); }
+
+.btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .a-history__lead,
+  .a-history__cols { grid-column: 4 / span 9; }
+
+  .a-philosophy { display: block; }
+
+  .a-philosophy__title {
+    position: static;
+    max-width: none;
+    margin-bottom: clamp(2rem, 5vh, 3rem);
+  }
+
+  .a-sustain__head,
+  .a-team__head { display: block; }
+
+  .a-sustain__lead,
+  .a-team__lead {
+    margin-top: 1.25rem;
+    max-width: 32rem;
+  }
+
+  .a-visit { display: block; }
+
+  .a-visit__aside { margin-top: clamp(2rem, 5vh, 3rem); }
+}
+
+@media (max-width: 760px) {
+  .a-hero {
+    min-height: 64svh;
+    padding-bottom: 2.5rem;
+  }
+
+  .a-hero__title { font-size: clamp(2.2rem, 11vw, 3.25rem); }
+
+  .a-history__row { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .a-label {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .a-history__lead,
+  .a-history__cols { grid-column: 1 / -1; }
+
+  .a-band { height: 44svh; }
+
+  .a-stats__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+  .a-stat { padding-top: 1rem; }
+
+  .a-idea { padding: 1.5rem 0; }
+
+  .a-idea:first-child { padding-top: 0; }
+
+  .a-sustain__item {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 0;
+  }
+
+  .a-sustain__name,
+  .a-sustain__text { grid-column: 1 / -1; }
+
+  .a-team__list { grid-template-columns: 1fr; }
+
+  .a-team__item:nth-child(2) {
+    border-top: 1px solid rgba(0, 0, 0, 0.14);
+    padding-top: 1.1rem;
+  }
+
+  .a-team__item { padding: 1rem 0; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html" aria-current="page">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html" aria-current="page">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ========================================================================
+       PORTADA — tipográfica, sin foto
+       ======================================================================== -->
+  <header class="a-hero" data-nav="light">
+    <div class="a-hero__inner">
+      <h1 class="a-hero__title">
+        Más de 20 años<br> creando <em class="script">emociones</em>.
+      </h1>
+
+      <p class="a-hero__lead">
+        Empezamos dibujando una sauna en Barcelona. Hoy proyectamos spas
+        completos en España, Andorra y el Caribe, con el mismo equipo que los
+        construye.
+      </p>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       BANDA — material y oficio
+       ======================================================================== -->
+  <figure class="a-band">
+    <img src="assets/img/nosotros/band.jpg"
+         alt="Detalle de madera y cubo de sauna, con la luz cálida de la bancada"
+         width="2000" height="1500" loading="lazy" decoding="async">
+    <figcaption class="a-band__caption">Madera, piedra, agua y luz</figcaption>
+  </figure>
+
+  <!-- ========================================================================
+       HISTORIA
+       ======================================================================== -->
+  <section class="a-history" data-nav="light" aria-labelledby="a-history-title">
+    <div class="a-history__row">
+      <h2 class="a-label" id="a-history-title">Historia</h2>
+
+      <p class="a-history__lead">
+        Una sauna dibujada en Barcelona. Veinte años después, proyectos
+        llave en mano en tres países.
+      </p>
+
+      <div class="a-history__cols">
+        <p>
+          Empezamos con una sauna. Después llegaron los baños de vapor, las
+          piscinas, los circuitos completos y los spas de hotel. Hoy hacemos
+          proyectos llave en mano: del primer boceto a la última pieza, sin
+          delegar en terceros lo que hemos prometido.
+        </p>
+        <p>
+          Seguimos siendo el mismo equipo. Quien dibuja conoce la sala técnica y
+          quien instala ha estado en la obra desde el primer plano. Por eso los
+          proyectos difíciles no nos asustan: los estudiamos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CIFRAS
+       ======================================================================== -->
+  <section class="a-stats" data-nav="dark" aria-label="Cifras de la empresa">
+    <div class="a-stats__grid">
+      <div class="a-stat" data-reveal>
+        <p class="a-stat__num">+20</p>
+        <p class="a-stat__label">Años de experiencia</p>
+      </div>
+
+      <div class="a-stat" data-reveal style="--d:.08s">
+        <p class="a-stat__num">+5.000</p>
+        <p class="a-stat__label">Proyectos</p>
+      </div>
+
+      <div class="a-stat" data-reveal style="--d:.16s">
+        <p class="a-stat__num">2</p>
+        <p class="a-stat__label">Sedes · Barcelona y Andorra</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FILOSOFÍA
+       ======================================================================== -->
+  <section class="a-philosophy" data-nav="light" aria-labelledby="a-philosophy-title">
+    <h2 class="a-philosophy__title" id="a-philosophy-title">
+      Cuatro ideas que no negociamos
+    </h2>
+
+    <div class="a-philosophy__list">
+      <article class="a-idea">
+        <h3 class="a-idea__name">El bienestar se diseña</h3>
+        <p class="a-idea__text">
+          No es un extra al final. Se decide con la estructura, la luz y el agua,
+          igual que una escalera o una ventana.
+        </p>
+      </article>
+
+      <article class="a-idea">
+        <h3 class="a-idea__name">Espacios que despiertan sentidos</h3>
+        <p class="a-idea__text">
+          El recorrido, la temperatura y el sonido importan tanto como el
+          material. Un spa se recorre con el cuerpo, no con la vista.
+        </p>
+      </article>
+
+      <article class="a-idea">
+        <h3 class="a-idea__name">Materiales que inspiran sensaciones</h3>
+        <p class="a-idea__text">
+          Maderas, piedra y agua elegidas por lo que hacen sentir al tocarlas,
+          no por lo que ocupan en un catálogo.
+        </p>
+      </article>
+
+      <article class="a-idea">
+        <h3 class="a-idea__name">Un servicio que va más allá</h3>
+        <p class="a-idea__text">
+          Del primer plano al último ajuste. Y después, el mantenimiento y las
+          piezas, cuando el spa ya lleva años en marcha.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SOSTENIBILIDAD
+       ======================================================================== -->
+  <section class="a-sustain" id="sostenibilidad" data-nav="dark" aria-labelledby="a-sustain-title">
+    <div class="a-sustain__head">
+      <h2 class="a-sustain__title" id="a-sustain-title">
+        Bienestar que respeta<br> el entorno.
+      </h2>
+
+      <p class="a-sustain__lead">
+        Un spa consume agua y energía. Trabajamos para que lo haga lo menos
+        posible, sin que se note al entrar.
+      </p>
+    </div>
+
+    <ul class="a-sustain__list">
+      <li class="a-sustain__item" data-reveal>
+        <h3 class="a-sustain__name">Agua</h3>
+        <p class="a-sustain__text">
+          Piscinas estancas, filtración AFM de 0,1 micras e hidrólisis salina:
+          menos producto químico, menos pérdidas y el agua más estable.
+        </p>
+      </li>
+
+      <li class="a-sustain__item" data-reveal style="--d:.06s">
+        <h3 class="a-sustain__name">Energía</h3>
+        <p class="a-sustain__text">
+          Porexpur como aislante, cubiertas que retienen el calor y gestión
+          inteligente para que el spa no trabaje cuando no hay nadie.
+        </p>
+      </li>
+
+      <li class="a-sustain__item" data-reveal style="--d:.12s">
+        <h3 class="a-sustain__name">Materiales</h3>
+        <p class="a-sustain__text">
+          Maderas certificadas e inox reciclable, elegidos para durar décadas y
+          no temporadas.
+        </p>
+      </li>
+    </ul>
+    <!-- TODO: certificaciones y datos medidos (pendiente de validar) -->
+  </section>
+
+  <!-- ========================================================================
+       EQUIPO
+       ======================================================================== -->
+  <section class="a-team" data-nav="light" aria-labelledby="a-team-title">
+    <div class="a-team__head">
+      <h2 class="a-team__title" id="a-team-title">
+        Veinte personas,<br> seis departamentos.
+      </h2>
+
+      <p class="a-team__lead">
+        Un mismo equipo del primer plano a la última revisión. Sin
+        subcontratar lo que se promete.
+      </p>
+    </div>
+
+    <ul class="a-team__list">
+      <li class="a-team__item">Dirección General</li>
+      <li class="a-team__item">Administración</li>
+      <li class="a-team__item">Operaciones, logística y compras</li>
+      <li class="a-team__item">Departamento técnico</li>
+      <li class="a-team__item">Departamento comercial</li>
+      <li class="a-team__item">Departamento de proyectos</li>
+    </ul>
+  </section>
+
+  <!-- ========================================================================
+       VISITA — showroom
+       ======================================================================== -->
+  <section class="a-visit" data-nav="dark" aria-labelledby="a-visit-title">
+    <div class="a-visit__body">
+      <h2 class="a-visit__title" id="a-visit-title">
+        Ven a <em class="script">vivirlo</em>.
+      </h2>
+
+      <p class="a-visit__text">
+        En el showroom de Vallirana puedes ver y tocar lo que después
+        instalamos: maderas, piedra, vapor y agua en funcionamiento.
+        Con cita previa.
+      </p>
+    </div>
+
+    <div class="a-visit__aside">
+      <p class="a-visit__address">
+        C/ Major, 361<br>08759 Vallirana, Barcelona
+      </p>
+
+      <div class="a-visit__actions">
+        <a class="btn btn--outline" href="contacto.html">
+          Pedir cita
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="a-visit__link"
+           href="https://www.google.com/maps/search/?api=1&amp;query=C%2F+Major+361+Vallirana"
+           target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     PIE
+     ========================================================================== -->
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------------
+     1. NAVBAR
+     ---------------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* ------------------------------------------------------------------------
+     2. MENÚ MÓVIL
+     ---------------------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* ------------------------------------------------------------------------
+     3. SELECTOR DE IDIOMA (demo)
+     ---------------------------------------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     4. APARICIÓN DE BLOQUES
+     ---------------------------------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. PIE — wordmark y newsletter
+     ---------------------------------------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

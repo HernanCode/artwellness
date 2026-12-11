@@ -725,6 +725,10 @@ select { font: inherit; }
     gap: 1rem;
   }
 
+  /* El menú de escritorio se retira del todo: si solo se oculta su lista,
+     su contenedor sigue ocupando una celda y empuja la hamburguesa a otra fila */
+  .nav > nav { display: none; }
+
   .nav__menu,
   .nav__aside { display: none; }
 

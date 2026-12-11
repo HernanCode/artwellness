@@ -80,6 +80,14 @@
 
 .w-hero__title em { font-style: italic; }
 
+.w-hero__title .script {
+  font-family: "Italianno", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.5em;
+  line-height: 0.7;
+  letter-spacing: 0;
+}
+
 .w-hero__lead {
   max-width: 34rem;
   margin: clamp(1.5rem, 3vh, 2.25rem) auto 0;
@@ -91,7 +99,7 @@
 
 /* --- Entrada ------------------------------------------------------------- */
 .w-intro {
-  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
   background: var(--aw-grey-050);
   color: var(--aw-grey-900);
 }
@@ -105,7 +113,7 @@
 .w-label {
   grid-column: 1 / span 3;
   margin: 0;
-  padding-top: 0.45rem;
+  padding-top: 0.55rem;
   font-family: "Manrope", sans-serif;
   font-size: 0.625rem;
   font-weight: 600;
@@ -115,117 +123,175 @@
 }
 
 .w-intro__lead {
-  grid-column: 4 / span 8;
+  grid-column: 4 / span 9;
   margin: 0;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
-  line-height: 1.32;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   text-wrap: pretty;
 }
 
 .w-intro__cols {
-  display: grid;
-  grid-column: 4 / span 8;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
-  margin-top: clamp(2rem, 5vh, 3rem);
-  padding-top: clamp(2rem, 5vh, 3rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  grid-column: 4 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: clamp(2.25rem, 5vh, 3.25rem);
+  padding-top: clamp(1.75rem, 4vh, 2.5rem);
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .w-intro__cols p {
   margin: 0;
-  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.85;
   color: var(--aw-grey-700);
   text-wrap: pretty;
 }
 
+/* --- Banda de imagen ----------------------------------------------------- */
+.w-band {
+  position: relative;
+  height: clamp(320px, 56vh, 620px);
+  margin: 0;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.w-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.w-band__caption {
+  position: absolute;
+  left: var(--aw-pad-x);
+  bottom: clamp(1rem, 2.5vh, 1.75rem);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
+}
+
 /* --- Tipologías ---------------------------------------------------------- */
 .w-types {
-  padding: clamp(4rem, 9vh, 7rem) var(--aw-pad-x) clamp(4.5rem, 10vh, 7.5rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
   background: var(--aw-black);
 }
 
 .w-types__title {
-  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
-  max-width: 18ch;
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: calc(var(--aw-nav-h) + clamp(1.5rem, 4vh, 2.5rem));
+  align-self: start;
+  margin: 0;
+  max-width: 13ch;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2rem, 4.2vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .w-types__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-column: 7 / span 6;
+  display: block;
+  margin: 0;
+  padding: 0;
 }
 
 .w-type {
-  padding-top: 1.15rem;
+  padding: clamp(1.5rem, 3.5vh, 2.25rem) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.w-type:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .w-type__name {
   margin: 0;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .w-type__text {
-  margin: 0.85rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.7;
+  margin: 0.7rem 0 0;
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
   color: rgba(255, 255, 255, 0.6);
   text-wrap: pretty;
 }
 
 /* --- El agua ------------------------------------------------------------- */
 .w-water {
-  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4rem);
+  row-gap: clamp(1.1rem, 2.5vh, 1.6rem);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
   background: var(--aw-grey-050);
   color: var(--aw-grey-900);
 }
 
 .w-water__title {
+  grid-column: 1 / span 6;
+  grid-row: 1;
   margin: 0;
-  max-width: 16ch;
+  max-width: 12ch;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2rem, 4.4vw, 4rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .w-water__lead {
-  max-width: 38rem;
-  margin: clamp(1.25rem, 3vh, 1.75rem) 0 clamp(3rem, 7vh, 4.5rem);
-  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  grid-column: 1 / span 6;
+  grid-row: 2;
+  max-width: 32rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.85;
   color: var(--aw-grey-700);
   text-wrap: pretty;
 }
 
 .w-water__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-column: 8 / span 5;
+  grid-row: 1 / span 2;
+  align-self: start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .w-water__item {
-  padding-top: 1.15rem;
+  padding: clamp(1.1rem, 2.6vh, 1.6rem) 0;
   border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.w-water__item:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .w-water__name {
@@ -238,73 +304,75 @@
   color: var(--aw-grey-500);
 }
 
+.nowrap { white-space: nowrap; }
+
 .w-water__text {
-  margin: 0.85rem 0 0;
-  font-size: clamp(1rem, 1.3vw, 1.1875rem);
-  line-height: 1.6;
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
 /* --- Materiales ---------------------------------------------------------- */
 .w-materials {
-  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x) clamp(4.5rem, 10vh, 7rem);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x) clamp(4.5rem, 10vh, 7rem);
   background: var(--aw-black);
 }
 
 .w-materials__title {
-  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
-  max-width: 17ch;
+  margin: 0 0 clamp(2.75rem, 6vh, 4.25rem);
+  max-width: 20ch;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2rem, 4.2vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .w-material {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0.75rem clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(1.75rem, 4vh, 2.5rem) 0;
+  gap: 0.6rem clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(2rem, 5vh, 3rem) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .w-material:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 
 .w-material__name {
-  grid-column: 1 / span 4;
+  grid-column: 1 / span 5;
   margin: 0;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 .w-material__text {
-  grid-column: 5 / span 5;
+  grid-column: 6 / span 6;
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.66);
   text-wrap: pretty;
 }
 
 .w-material__props {
-  grid-column: 10 / span 3;
-  margin: 0;
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
   font-family: "Manrope", sans-serif;
   font-size: 0.5625rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.42);
 }
 
 /* --- Piscinas reales ----------------------------------------------------- */
@@ -314,13 +382,14 @@
 }
 
 .w-real__title {
-  margin: 0 0 clamp(2rem, 5vh, 3rem);
+  margin: 0 0 clamp(2.5rem, 6vh, 3.5rem);
   padding-top: clamp(3.5rem, 8vh, 5rem);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .w-real__grid {
@@ -417,14 +486,24 @@
 
 /* --- Responsive ---------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .w-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
   .w-intro__lead,
   .w-intro__cols { grid-column: 4 / span 9; }
 
-  .w-material__name { grid-column: 1 / span 5; }
-  .w-material__text { grid-column: 6 / span 7; }
-  .w-material__props { grid-column: 6 / span 7; flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.35rem; }
+  .w-types { display: block; }
+
+  .w-types__title {
+    position: static;
+    max-width: none;
+    margin-bottom: clamp(2rem, 5vh, 3rem);
+  }
+
+  .w-types__grid { display: block; }
+
+  .w-water { display: block; }
+
+  .w-water__lead { margin-top: clamp(1.25rem, 3vh, 1.75rem); }
+
+  .w-water__list { margin-top: clamp(2.25rem, 5vh, 3rem); }
 }
 
 @media (max-width: 760px) {
@@ -445,31 +524,26 @@
   .w-intro__lead,
   .w-intro__cols { grid-column: 1 / -1; }
 
-  .w-intro__cols { grid-template-columns: 1fr; }
+  .w-band { height: 46svh; }
 
-  .w-types__grid { grid-template-columns: 1fr; gap: 0; }
+  .w-types { padding-top: 4.5rem; }
 
-  .w-type { padding: 1.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .w-type { padding: 1.5rem 0; }
 
-  .w-type:first-child { border-top: 0; padding-top: 0; }
+  .w-type:first-child { padding-top: 0; }
 
-  .w-water__list { grid-template-columns: 1fr; gap: 0; }
+  .w-water { padding-top: 4.5rem; }
 
   .w-water__item { padding: 1.25rem 0; }
 
-  .w-water__item:first-child { border-top: 0; padding-top: 0; }
-
   .w-material {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    padding: 1.5rem 0;
+    display: block;
+    padding: 1.75rem 0;
   }
 
-  .w-material__name,
-  .w-material__text,
-  .w-material__props { grid-column: 1 / -1; }
+  .w-material__name { margin-bottom: 0.6rem; }
 
-  .w-material__props { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .w-material__props { margin-top: 0.75rem; gap: 0.5rem 1.25rem; }
 
   .w-real__grid { display: block; }
 
@@ -481,7 +555,6 @@
   .w-real__item img,
   .w-real__item:nth-child(2) img { aspect-ratio: 4 / 3; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .w-real__item img { transition: none; }
 }
@@ -583,7 +656,7 @@
 
     <div class="w-hero__inner">
       <h1 class="w-hero__title">
-        También somos<br> <em>piscinas</em>.
+        También somos<br> <em class="script">piscinas</em>.
       </h1>
 
       <p class="w-hero__lead">
@@ -620,6 +693,16 @@
       </div>
     </div>
   </section>
+
+  <!-- ========================================================================
+       BANDA — imagen a sangre entre la entrada y las tipologías
+       ======================================================================== -->
+  <figure class="w-band">
+    <img src="assets/img/proyectos/llop-gris/01.jpg"
+         alt="Sala de la piscina del spa Moixaina, con vigas de madera y bóvedas de piedra"
+         width="1400" height="1050" loading="lazy" decoding="async">
+    <figcaption class="w-band__caption">Llop Gris · El Tarter</figcaption>
+  </figure>
 
   <!-- ========================================================================
        TIPOLOGÍAS
@@ -685,7 +768,7 @@
       </li>
       <li class="w-water__item">
         <p class="w-water__name">Temperatura</p>
-        <p class="w-water__text">Cada vaso a la suya, del agua fría de contraste a los 34–38 °C del spa.</p>
+        <p class="w-water__text">Cada vaso a la suya, del agua fría de contraste a los <span class="nowrap">34–38&nbsp;°C</span> del spa.</p>
       </li>
     </ul>
   </section>

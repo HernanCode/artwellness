@@ -962,36 +962,13 @@ body.is-revealed .hero__bar {
 /* --- 1. Cierre emocional -------------------------------------------------- */
 .x-close {
   position: relative;
-  min-height: 100svh;
+  min-height: 86svh;
   display: flex;
   align-items: center;
   overflow: hidden;
-  isolation: isolate;
   padding: clamp(6rem, 14vh, 9rem) var(--aw-pad-x);
-  background: var(--aw-black);
-  color: var(--aw-white);
-}
-
-.x-close__media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.x-close__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.08) saturate(0.9) brightness(0.85);
-}
-
-.x-close__veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg,
-    rgba(0, 0, 0, 0.6) 0%,
-    rgba(0, 0, 0, 0.35) 42%,
-    rgba(0, 0, 0, 0.82) 100%);
+  background: var(--aw-grey-050);
+  color: var(--aw-grey-900);
 }
 
 .x-close__content {
@@ -1006,7 +983,6 @@ body.is-revealed .hero__bar {
   font-size: clamp(2.75rem, 8.2vw, 8.5rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
-  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.45);
 }
 
 .x-close__title em { font-style: italic; }
@@ -1029,7 +1005,7 @@ body.is-revealed .hero__bar {
 .x-close__ask {
   margin: 0 0 1rem;
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--aw-grey-700);
   opacity: 0;
   transform: translateY(1rem);
   transition:
@@ -1064,12 +1040,12 @@ body.is-revealed .hero__bar {
 .x-chip {
   display: inline-block;
   padding: 0.6rem 1.15rem;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   border-radius: 999px;
   font-family: "Manrope", sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--aw-white);
+  color: var(--aw-grey-900);
   text-decoration: none;
   transition:
     background-color 0.35s ease,
@@ -1079,13 +1055,13 @@ body.is-revealed .hero__bar {
 
 .x-chip:hover,
 .x-chip:focus-visible {
-  background: var(--aw-white);
-  border-color: var(--aw-white);
-  color: var(--aw-black);
+  background: var(--aw-black);
+  border-color: var(--aw-black);
+  color: var(--aw-white);
 }
 
 .x-chip:focus-visible {
-  outline: 2px solid var(--aw-white);
+  outline: 2px solid var(--aw-black);
   outline-offset: 4px;
 }
 
@@ -1108,8 +1084,8 @@ body.is-revealed .hero__bar {
   gap: 0.7rem;
   padding: 1.05rem 2.2rem;
   border-radius: 999px;
-  background: var(--aw-white);
-  color: var(--aw-black);
+  background: var(--aw-black);
+  color: var(--aw-white);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1122,11 +1098,11 @@ body.is-revealed .hero__bar {
 }
 
 .x-close__cta:hover {
-  background: var(--aw-grey-100);
+  background: var(--aw-grey-900);
 }
 
 .x-close__cta:focus-visible {
-  outline: 2px solid var(--aw-white);
+  outline: 2px solid var(--aw-black);
   outline-offset: 5px;
 }
 
@@ -1782,7 +1758,46 @@ body.is-revealed .hero__bar {
   </section>
 
   <!-- ========================================================================
-       LOS SEIS ELEMENTOS · respiro claro entre el manifiesto y las puertas
+       04 · DOS PUERTAS · hospitality / residencial
+       ======================================================================== -->
+  <section class="doors" data-nav="dark" aria-label="Dos formas de trabajar con nosotros">
+
+    <a class="door" href="proyectos.html">
+      <img class="door__img" src="assets/img/door-hotel.jpg"
+           alt="Ducha de lluvia en un spa de hotel"
+           width="1600" height="1200" loading="lazy" decoding="async">
+      <span class="door__veil"></span>
+      <div class="door__body">
+        <p class="kicker kicker--light">Hospitality</p>
+        <h2 class="door__title">Hoteles, resorts y grandes proyectos</h2>
+        <p class="door__text">
+          Espacios con identidad propia que fidelizan, atraen nuevos huéspedes y
+          se convierten en la mejor herramienta de marketing del establecimiento.
+        </p>
+        <span class="door__cta">Descubrir</span>
+      </div>
+    </a>
+
+    <a class="door" href="proyectos.html">
+      <img class="door__img" src="assets/img/door-home.jpg"
+           alt="Sala de bienestar en una vivienda privada"
+           width="1600" height="1200" loading="lazy" decoding="async">
+      <span class="door__veil"></span>
+      <div class="door__body">
+        <p class="kicker kicker--light">Residencial</p>
+        <h2 class="door__title">Residencial privado</h2>
+        <p class="door__text">
+          Para quien quiere en casa algo que no existe en ningún catálogo.
+          Spas, piscinas y espacios de bienestar a su medida, sin límites.
+        </p>
+        <span class="door__cta">Descubrir</span>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- ========================================================================
+       LOS SEIS ELEMENTOS · respiro claro entre las puertas y las piscinas
        ======================================================================== -->
   <section class="x-elements" data-nav="light" aria-labelledby="x-elements-title">
     <div class="x-elements__head">
@@ -1827,45 +1842,6 @@ body.is-revealed .hero__bar {
         <span class="x-element__name">Acabados</span>
       </li>
     </ol>
-  </section>
-
-  <!-- ========================================================================
-       04 · DOS PUERTAS · hospitality / residencial
-       ======================================================================== -->
-  <section class="doors" data-nav="dark" aria-label="Dos formas de trabajar con nosotros">
-
-    <a class="door" href="proyectos.html">
-      <img class="door__img" src="assets/img/door-hotel.jpg"
-           alt="Ducha de lluvia en un spa de hotel"
-           width="1600" height="1200" loading="lazy" decoding="async">
-      <span class="door__veil"></span>
-      <div class="door__body">
-        <p class="kicker kicker--light">Hospitality</p>
-        <h2 class="door__title">Hoteles, resorts y grandes proyectos</h2>
-        <p class="door__text">
-          Espacios con identidad propia que fidelizan, atraen nuevos huéspedes y
-          se convierten en la mejor herramienta de marketing del establecimiento.
-        </p>
-        <span class="door__cta">Descubrir</span>
-      </div>
-    </a>
-
-    <a class="door" href="proyectos.html">
-      <img class="door__img" src="assets/img/door-home.jpg"
-           alt="Sala de bienestar en una vivienda privada"
-           width="1600" height="1200" loading="lazy" decoding="async">
-      <span class="door__veil"></span>
-      <div class="door__body">
-        <p class="kicker kicker--light">Residencial</p>
-        <h2 class="door__title">Residencial privado</h2>
-        <p class="door__text">
-          Para quien quiere en casa algo que no existe en ningún catálogo.
-          Spas, piscinas y espacios de bienestar a su medida, sin límites.
-        </p>
-        <span class="door__cta">Descubrir</span>
-      </div>
-    </a>
-
   </section>
 
   <!-- ========================================================================
@@ -1929,12 +1905,7 @@ body.is-revealed .hero__bar {
   <!-- ========================================================================
        CIERRE · 1. Cierre emocional
        ======================================================================== -->
-  <section class="x-close" data-nav="dark" aria-labelledby="x-close-title">
-    <div class="x-close__media" aria-hidden="true">
-      <img src="assets/img/closing.jpg" alt=""
-           width="2000" height="1500" loading="lazy" decoding="async">
-      <span class="x-close__veil"></span>
-    </div>
+  <section class="x-close" data-nav="light" aria-labelledby="x-close-title">
 
     <div class="x-close__content">
       <h2 class="x-close__title" id="x-close-title">

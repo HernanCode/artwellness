@@ -2441,6 +2441,7 @@ body.is-revealed .hero__bar {
   var curtainPanel = document.querySelector(".curtain__panel");
   var curtainPhoto = document.querySelector(".curtain__photo");
   var curtainVideo = document.querySelector(".curtain__video");
+  var firstProject = document.querySelector(".project");
   var curtainGrain = document.querySelector(".curtain__grain");
   var curtainVeil = document.querySelector(".curtain__veil");
   var curtainTitle = document.querySelector(".curtain__title");
@@ -2494,7 +2495,12 @@ function updateScrub() {
     if (heroVideo && !heroVideo.paused) stopRotation();
 
     if (curtainVideo) {
-      if (p >= 0.96 || reduceMotion.matches) {
+      /* Solo se pausa cuando el primer proyecto ya tapa toda la cortina */
+      var curtainCovered = firstProject
+        ? firstProject.getBoundingClientRect().top <= 0
+        : p >= 1;
+
+      if (curtainCovered || reduceMotion.matches) {
         curtainVideo.pause();
       } else if (curtainVideo.paused) {
         var curtainPlayed = curtainVideo.play();

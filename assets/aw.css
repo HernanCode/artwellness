@@ -29,8 +29,11 @@
   --aw-accent:   #000000;
 
   /* Tipografías serif (el panel de pruebas del hero puede cambiarlas) */
-  --aw-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --aw-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --aw-script: var(--aw-serif);
+
+  /* Titulares y textos display: misma jerarquía en toda la web (92 px desktop) */
+  --aw-display: clamp(2.4rem, 8vw, 5.75rem);
 
   /* Composición */
   --aw-nav-h: 84px;
@@ -128,7 +131,7 @@ select { font: inherit; }
   margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+  font-size: var(--aw-display);
   line-height: 0.99;
   letter-spacing: -0.025em;
 }

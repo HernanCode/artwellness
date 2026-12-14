@@ -8,11 +8,11 @@
 <title>ArtWellness | Diseño y desarrollo integral de spas y piscinas</title>
 <meta name="description" content="Proyectos wellness singulares para hoteles, resorts y residencias exclusivas. Spas, piscinas y espacios sensoriales llave en mano, del concepto a la última pieza.">
 
-<!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
+<!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
      Son las únicas dependencias externas. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&family=Petrona:wght@100..900&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/aw.css">
 
@@ -143,7 +143,7 @@ body.is-intro { background: var(--aw-white); }
   padding: calc(var(--aw-nav-h) + 1.5rem) var(--aw-pad-x) clamp(8.5rem, 17vh, 11rem);
 }
 
-/* Fondo: vídeo + dos imágenes en carrusel ----------------------------- */
+/* Fondo en vídeo en loop --------------------------------------------------- */
 .hero__media {
   position: absolute;
   inset: 0;
@@ -155,42 +155,12 @@ body.is-intro { background: var(--aw-white); }
 
 body.is-revealed .hero__media { transform: scale(1); }
 
-.hero__video,
-.hero__slide {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.hero__video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity var(--aw-fade) ease-in-out;
-  backface-visibility: hidden;
-}
-
-.hero__video { background: var(--aw-grey-900); }
-
-/* La capa que entra se apila por encima durante el fundido */
-.hero__video.is-active,
-.hero__slide.is-active {
-  opacity: 1;
-  z-index: 2;
-}
-
-.hero__video.is-entering,
-.hero__slide.is-entering { z-index: 3; }
-
-/* Ken Burns: las imágenes siguen moviéndose mientras están visibles,
-   para que no se note la parada entre el vídeo y el carrusel */
-.hero__slide.is-active {
-  animation: aw-kenburns 6.8s ease-out forwards;
-  will-change: transform;
-}
-
-@keyframes aw-kenburns {
-  from { transform: scale(1); }
-  to   { transform: scale(1.06); }
+  background: var(--aw-grey-900);
 }
 
 /* Overlay para legibilidad (aprox. 35 % de opacidad) + refuerzo central */
@@ -237,7 +207,7 @@ body.is-revealed .hero__inner {
   /* Serif de alto contraste, coherente con el logotipo */
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 6.6vw, 6.25rem);
+  font-size: var(--aw-display);
   line-height: 1.02;
   letter-spacing: -0.015em;
   color: var(--aw-grey-050);
@@ -428,7 +398,6 @@ body.is-revealed .hero__bar {
 }
 
 @media (max-width: 560px) {
-  .hero__title { font-size: clamp(2.25rem, 9.4vw, 3.25rem); }
   .hero__sub { font-size: 0.9375rem; line-height: 1.8; }
 }
 
@@ -440,8 +409,6 @@ body.is-revealed .hero__bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__slide.is-active { animation: none; transform: scale(1); }
-
   .intro { display: none !important; }
   body.is-intro { overflow: auto; }
   .hero__media { transform: none; }
@@ -500,7 +467,9 @@ body.is-revealed .hero__bar {
   will-change: clip-path;
 }
 
-.curtain__photo img {
+.curtain__photo img,
+.curtain__photo video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -544,16 +513,10 @@ body.is-revealed .hero__bar {
   opacity: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.4rem, 7vw, 7rem);
+  font-size: var(--aw-display);
   line-height: 0.96;
   letter-spacing: -0.035em;
   will-change: transform, opacity;
-}
-
-.curtain__info {
-  opacity: 0;
-  pointer-events: none;
-  will-change: opacity, transform;
 }
 
 /* --- 02 · Proyectos: paneles a pantalla completa apilados ----------------- */
@@ -721,7 +684,7 @@ body.is-revealed .hero__bar {
   margin: 0;
   max-width: 18ch;
   font-family: var(--aw-serif);
-  font-size: clamp(2.9rem, 9vw, 8.75rem);
+  font-size: var(--aw-display);
   font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.03em;
@@ -751,83 +714,118 @@ body.is-revealed .hero__bar {
   color: var(--aw-mint);
 }
 
-.manifesto__close .script {
-  display: inline;
-  font-size: 1em;
-  line-height: inherit;
-  color: var(--aw-white);
-  transform: none;
-}
-
 /* --- 04 · Dos puertas ----------------------------------------------------- */
 .doors {
-  display: flex;
-  min-height: 100svh;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+  padding: clamp(3rem, 7vh, 5rem) var(--aw-pad-x);
   background: var(--aw-black);
+  color: var(--aw-white);
 }
 
 .door {
   position: relative;
-  flex: 1 1 50%;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vh, 4rem);
+  min-height: clamp(480px, 66svh, 720px);
+  padding: clamp(1.75rem, 3.5vw, 3.5rem);
   overflow: hidden;
-  isolation: isolate;
+  border-radius: clamp(10px, 1.2vw, 16px);
+  background: #0d0d0d;
   color: var(--aw-white);
   text-decoration: none;
-  transition: flex-grow 0.9s var(--aw-ease);
+  isolation: isolate;
 }
 
-.door:hover,
-.door:focus-visible { flex-grow: 1.5; }
+.door--hotel { --door-tex: url("assets/img/textures/stone-grey-cartago.jpg"); }
+.door--residencial { --door-tex: url("assets/img/textures/wood-teak.jpg"); }
 
-.door__img {
+/* Textura real de piedra / madera, nítida y a tamaño completo */
+.door::before {
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.4s var(--aw-ease);
+  background-image: var(--door-tex);
+  background-size: cover;
+  background-position: center;
+  filter: var(--door-filter);
+  transform: scale(1);
+  transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
 }
 
-.door:hover .door__img,
-.door:focus-visible .door__img { transform: scale(1.05); }
+.door--hotel {
+  --door-filter: contrast(1.05) brightness(0.82);
+  --door-filter-hover: contrast(1.05) brightness(0.95);
+}
 
-.door__veil {
+/* La madera necesita más contraste para que la veta pese como la piedra */
+.door--residencial {
+  --door-filter: contrast(1.32) brightness(0.78) saturate(0.88);
+  --door-filter-hover: contrast(1.32) brightness(0.9) saturate(0.95);
+}
+
+/* Oscurecido suave para que el texto se lea sobre la textura */
+.door::after {
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
   background: linear-gradient(180deg,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 0.25) 45%,
-    rgba(0, 0, 0, 0.78) 100%);
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.2) 35%,
+    rgba(0, 0, 0, 0.48) 58%,
+    rgba(0, 0, 0, 0.9) 100%);
 }
 
+.door:hover::before,
+.door:focus-visible::before {
+  transform: scale(1.05);
+  filter: var(--door-filter-hover);
+}
+
+.door__top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.door__num {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.door .kicker { margin: 0; color: rgba(255, 255, 255, 0.8); }
+
 .door__body {
-  align-self: stretch;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  width: 100%;
+  align-items: flex-start;
   max-width: 34rem;
-  padding: clamp(1.75rem, 4vw, 4rem);
 }
 
 .door__title {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   font-family: var(--aw-serif);
-  font-size: clamp(1.85rem, 3vw, 3.25rem);
+  font-size: clamp(2.2rem, 4vw, 4rem);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .door__text {
-  margin: 0 0 1.75rem;
-  max-width: 25rem;
+  margin: 0 0 1.6rem;
+  max-width: 26rem;
   font-size: clamp(0.9375rem, 1vw, 1.0625rem);
-  line-height: 1.7;
+  line-height: 1.75;
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -835,22 +833,20 @@ body.is-revealed .hero__bar {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  font-family: "Manrope", sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.door__cta::after {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  transition: width 0.5s var(--aw-ease);
+.door__arrow {
+  display: inline-block;
+  transition: transform 0.45s var(--aw-ease);
 }
 
-.door:hover .door__cta::after,
-.door:focus-visible .door__cta::after { width: 4rem; }
+.door:hover .door__arrow,
+.door:focus-visible .door__arrow { transform: translateX(6px); }
 
 /* --- 05 · Piscinas -------------------------------------------------------- */
 .pools {
@@ -870,11 +866,11 @@ body.is-revealed .hero__bar {
   z-index: -2;
 }
 
-.pools__media img {
+.pools__media video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  will-change: transform;
 }
 
 .pools__veil {
@@ -889,7 +885,7 @@ body.is-revealed .hero__bar {
 
 .pools__body { max-width: 56rem; }
 
-.pools__title { font-size: clamp(2.5rem, 6.4vw, 6.5rem); }
+.pools__title { font-size: var(--aw-display); }
 
 .pools__text {
   margin: 1.5rem 0 2.25rem;
@@ -916,7 +912,7 @@ body.is-revealed .hero__bar {
 .closing__title {
   margin: 0;
   font-family: var(--aw-serif);
-  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-size: var(--aw-display);
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.03em;
@@ -933,10 +929,14 @@ body.is-revealed .hero__bar {
 }
 
 /* --- Responsive de las secciones ----------------------------------------- */
-@media (max-width: 1024px) {
-  .doors { flex-direction: column; }
+@media (max-width: 900px) {
+  .doors {
+    grid-template-columns: 1fr;
+    gap: clamp(12px, 2vw, 16px);
+    padding-block: clamp(2.5rem, 6vh, 4rem);
+  }
 
-  .door { flex: none; min-height: 72svh; }
+  .door { min-height: clamp(400px, 58svh, 560px); }
 }
 
 /* --- Proyectos en móvil: nombre más pequeño ------------------------------ */
@@ -948,7 +948,6 @@ body.is-revealed .hero__bar {
 }
 
 @media (max-width: 640px) {
-  .manifesto__lead { font-size: clamp(2.5rem, 11vw, 3.5rem); }
   .manifesto__text { font-size: clamp(1.2rem, 5vw, 1.5rem); }
   .closing { min-height: auto; padding-block: 5rem; }
 }
@@ -963,22 +962,26 @@ body.is-revealed .hero__bar {
   min-height: 86svh;
   display: flex;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
   padding: clamp(6rem, 14vh, 9rem) var(--aw-pad-x);
   background: var(--aw-mint);
   color: var(--aw-grey-900);
+  text-align: center;
 }
 
 .x-close__content {
   position: relative;
+  width: 100%;
   max-width: 60rem;
+  margin-inline: auto;
 }
 
 .x-close__title {
   margin: 0 0 clamp(1.75rem, 5vh, 3rem);
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.75rem, 8.2vw, 8.5rem);
+  font-size: var(--aw-display);
   line-height: 0.94;
   letter-spacing: -0.03em;
 }
@@ -1019,6 +1022,7 @@ body.is-revealed .hero__bar {
 .x-close__chips {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.6rem;
   margin: 0 0 clamp(2rem, 5vh, 3rem);
   padding: 0;
@@ -1064,6 +1068,8 @@ body.is-revealed .hero__bar {
 }
 
 .x-close__actions {
+  display: flex;
+  justify-content: center;
   opacity: 0;
   transform: translateY(1rem);
   transition:
@@ -1106,14 +1112,20 @@ body.is-revealed .hero__bar {
 
 /* --- Franja de confianza -------------------------------------------------- */
 .x-trust {
-  padding: clamp(3rem, 7vh, 4.5rem) var(--aw-pad-x);
+  padding: clamp(6.25rem, 11vh, 7.5rem) var(--aw-pad-x);
   background: var(--aw-black);
   color: var(--aw-white);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.x-trust__inner {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
 .x-trust__label {
-  margin: 0 0 clamp(1.5rem, 3.5vh, 2.25rem);
+  margin: 0 0 clamp(1.75rem, 4vh, 2.5rem);
   font-family: "Manrope", sans-serif;
   font-size: 0.625rem;
   font-weight: 600;
@@ -1128,7 +1140,7 @@ body.is-revealed .hero__bar {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 4.5vw, 4rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1143,40 +1155,64 @@ body.is-revealed .hero__bar {
   height: clamp(18px, 1.8vw, 24px);
   width: auto;
   filter: brightness(0) invert(1);
-  opacity: 0.5;
+  opacity: 0.65;
   transition: opacity 0.3s ease;
 }
 
 .x-trust__img--mid {
   height: clamp(40px, 3.6vw, 50px);
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .x-trust__img--tall { height: clamp(46px, 4.4vw, 60px); }
 
 .x-trust__list li:hover .x-trust__img { opacity: 0.95; }
 
+/* Bloque inferior: cifras + cita separadas por línea vertical */
+.x-trust__bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(5rem, 10vh, 5.5rem);
+}
+
+.x-trust__bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
 /* Cifras */
 .x-trust__stats {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  align-self: center;
   justify-content: center;
-  gap: clamp(2.5rem, 6vw, 6rem);
-  margin: clamp(2.5rem, 6vh, 4rem) 0 0;
+  gap: 72px;
+  margin: 0;
+  text-align: left;
 }
 
 .x-stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
 }
 
 .x-stat__num {
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+  font-size: clamp(3rem, 4vw, 3.5rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: var(--aw-white);
@@ -1184,28 +1220,35 @@ body.is-revealed .hero__bar {
 
 .x-stat__label {
   font-family: "Manrope", sans-serif;
-  font-size: 0.5625rem;
+  font-size: 0.625rem;
   font-weight: 600;
+  line-height: 1.4;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 /* Cita única */
 .x-quote {
-  max-width: 44rem;
-  margin: clamp(3rem, 7vh, 5rem) auto 0;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 152px;
+  margin: 0;
+  padding-left: 48px;
+  text-align: left;
 }
 
 .x-quote__text {
+  max-width: 34ch;
   margin: 0 0 1.25rem;
   font-family: var(--aw-serif);
   font-style: normal;
   font-weight: 400;
-  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.9);
   text-wrap: pretty;
 }
 
@@ -1214,14 +1257,35 @@ body.is-revealed .hero__bar {
   font-family: "Manrope", sans-serif;
   font-size: 0.625rem;
   font-weight: 600;
+  line-height: 1.4;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.45);
 }
 
+@media (max-width: 800px) {
+  .x-trust__bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .x-trust__bottom::before { display: none; }
+
+  .x-quote {
+    align-items: center;
+    min-height: 0;
+    padding-top: 2.25rem;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+}
+
 @media (max-width: 560px) {
   .x-trust__stats { gap: 2rem; }
-  .x-stat__num { font-size: 2.1rem; }
+  .x-stat__num { font-size: clamp(2.5rem, 12vw, 3.25rem); }
 }
 
 .x-elements {
@@ -1243,7 +1307,7 @@ body.is-revealed .hero__bar {
   max-width: 15ch;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 5.6vw, 5.75rem);
+  font-size: var(--aw-display);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
@@ -1339,37 +1403,64 @@ body.is-revealed .hero__bar {
 
 /* --- 2. Contacto y showroom ---------------------------------------------- */
 .x-contact {
-  padding: clamp(5rem, 12vh, 9rem) var(--aw-pad-x);
+  display: flex;
+  align-items: center;
+  padding: clamp(5rem, 10vh, 7rem) var(--aw-pad-x) clamp(6.25rem, 12vh, 7.5rem);
   background: var(--aw-black);
   color: var(--aw-white);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.x-contact__inner {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
 .x-contact__grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+.x-contact__title {
+  margin: 0 0 48px;
+  font-family: var(--aw-serif);
+  font-size: var(--aw-display);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--aw-white);
+  text-wrap: balance;
+}
+
+.x-contact__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
 }
 
 .x-contact__col { min-width: 0; }
-
-.x-contact__col--right { padding-left: clamp(0rem, 3vw, 3rem); }
 
 .x-contact__big {
   display: block;
   width: -moz-fit-content;
   width: fit-content;
-  margin-bottom: 0.35rem;
+  margin: 0;
   font-family: var(--aw-serif);
-  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  font-size: clamp(24px, 2.4vw, 32px);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--aw-white);
   text-decoration: none;
+  white-space: nowrap;
   transition: opacity 0.3s ease;
 }
+
+.x-contact__big + .x-contact__big { margin-top: 10px; }
 
 .x-contact__big:hover { opacity: 0.6; }
 
@@ -1378,19 +1469,11 @@ body.is-revealed .hero__bar {
   outline-offset: 5px;
 }
 
-.x-contact__h {
-  margin: 0 0 1rem;
-  font-family: var(--aw-serif);
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
 .x-contact__addr {
   margin: 0 0 1.5rem;
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .x-contact__link {
@@ -1417,18 +1500,44 @@ body.is-revealed .hero__bar {
   outline-offset: 5px;
 }
 
+/* Foto como bloque a la derecha, sin fondo a sangre */
+.x-contact__media {
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(8px, 1vw, 14px);
+  background: #111;
+}
+
+.x-contact__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* --- Responsive ----------------------------------------------------------- */
-@media (max-width: 900px) {
+@media (max-width: 800px) {
+  .x-contact {
+    align-items: flex-start;
+    padding-top: clamp(4rem, 10vh, 6rem);
+  }
+
   .x-contact__grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 
-  .x-contact__col--right { padding-left: 0; }
+  .x-contact__media {
+    height: auto;
+  }
+
+  .x-contact__media img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (max-width: 640px) {
-  .x-close__title { font-size: clamp(2.4rem, 11vw, 3.4rem); }
 }
 
 /* --- Movimiento reducido -------------------------------------------------- */
@@ -1476,147 +1585,10 @@ body.is-revealed .hero__bar {
     text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
   }
 
-  .curtain__info {
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
-  }
-
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .manifesto__text .w { opacity: 1 !important; }
-
-  .door:hover { flex-grow: 1; }
 }
 
-/* --------------------------------------------------------------------------
-   PANEL DE PRUEBAS TIPOGRÁFICAS (solo landing, temporal)
-   Cambia las variables --aw-serif / --aw-script de la página.
-   -------------------------------------------------------------------------- */
-html[data-test-font="newsreader"] {
-  --aw-serif: "Newsreader", Georgia, serif;
-  --aw-script: "Newsreader", Georgia, serif;
-}
-html[data-test-font="petrona"] {
-  --aw-serif: "Petrona", Georgia, serif;
-  --aw-script: "Petrona", Georgia, serif;
-}
-@font-face {
-  font-family: "Self Modern";
-  src: url("assets/fonts/self-modern/self-modern-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-html[data-test-font="selfmodern"] {
-  --aw-serif: "Self Modern", Georgia, serif;
-  --aw-script: "Self Modern", Georgia, serif;
-}
-@font-face {
-  font-family: "Sabon LT Std";
-  src: url("assets/fonts/sabon/sabon-roman.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Sabon LT Std";
-  src: url("assets/fonts/sabon/sabon-bold.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-html[data-test-font="sabon"] {
-  --aw-serif: "Sabon LT Std", Georgia, serif;
-  --aw-script: "Sabon LT Std", Georgia, serif;
-}
-@font-face {
-  font-family: "ITC Century Std";
-  src: url("assets/fonts/itc-century/itc-century-bold-condensed.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-html[data-test-font="itc"] {
-  --aw-serif: "ITC Century Std", Georgia, serif;
-  --aw-script: "ITC Century Std", Georgia, serif;
-}
-
-.font-lab {
-  position: absolute;
-  top: calc(var(--aw-nav-h) + 1rem);
-  right: var(--aw-pad-x);
-  z-index: 6;
-  width: min(13.5rem, calc(100vw - 2 * var(--aw-pad-x)));
-  padding: 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.55);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-  color: #fff;
-  text-align: left;
-}
-.font-lab[data-open="false"] { width: auto; }
-
-.font-lab__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #fff;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.font-lab__chevron {
-  display: inline-block;
-  font-size: 0.625rem;
-  line-height: 1;
-  transition: transform 0.3s var(--aw-ease);
-}
-.font-lab[data-open="false"] .font-lab__chevron { transform: rotate(-90deg); }
-
-.font-lab__body {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 0.75rem;
-}
-.font-lab[data-open="false"] .font-lab__body { display: none; }
-
-.font-lab__opt {
-  width: 100%;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 8px;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.82);
-  font-family: "Manrope", sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1.3;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-.font-lab__opt:hover { border-color: #fff; color: #fff; }
-.font-lab__opt[aria-pressed="true"] {
-  background: var(--aw-mint);
-  border-color: var(--aw-mint);
-  color: #000;
-}
-.font-lab__opt:focus-visible { outline-color: #fff; }
-
-@media (max-width: 640px) {
-  .font-lab { top: calc(var(--aw-nav-h) + 0.5rem); padding: 0.75rem; }
-}
 </style>
 
 <noscript>
@@ -1736,16 +1708,12 @@ html[data-test-font="itc"] {
     <div class="scrub">
   <section class="hero" aria-label="Portada">
 
-    <!-- Fondo: vídeo una vez → dos imágenes → vuelve el vídeo (decorativo) -->
+    <!-- Fondo en vídeo en loop (decorativo) -->
     <div class="hero__media" aria-hidden="true">
-      <video class="hero__video is-active" autoplay muted playsinline preload="auto"
+      <video class="hero__video" autoplay muted loop playsinline preload="auto"
              poster="assets/img/hero-1.jpg">
-        <source src="assets/video/hero-spout-ripples.mp4" type="video/mp4">
+        <source src="assets/video/hero-indoor-pool-loop.mp4" type="video/mp4">
       </video>
-      <img class="hero__slide" src="assets/img/hero-2.jpg" alt="" width="1920" height="1446"
-           loading="lazy" decoding="async">
-      <img class="hero__slide" src="assets/img/hero-4.jpg" alt="" width="1920" height="1440"
-           loading="lazy" decoding="async">
 
       <div class="hero__overlay"></div>
     </div>
@@ -1784,42 +1752,21 @@ html[data-test-font="itc"] {
       </a>
     </div>
 
-    <!-- Panel temporal de pruebas tipográficas -->
-    <aside class="font-lab" data-open="true" aria-label="Panel de pruebas de tipografía">
-      <button class="font-lab__toggle" type="button" aria-expanded="true" aria-controls="font-lab-body">
-        <span>Probar tipografía</span>
-        <span class="font-lab__chevron" aria-hidden="true">▾</span>
-      </button>
-      <div class="font-lab__body" id="font-lab-body">
-        <button class="font-lab__opt" type="button" data-font="current" aria-pressed="true">Actual · Playfair Display</button>
-        <button class="font-lab__opt" type="button" data-font="newsreader" aria-pressed="false">Newsreader</button>
-        <button class="font-lab__opt" type="button" data-font="petrona" aria-pressed="false">Petrona</button>
-        <button class="font-lab__opt" type="button" data-font="selfmodern" aria-pressed="false">Self Modern (trial)</button>
-        <button class="font-lab__opt" type="button" data-font="sabon" aria-pressed="false">Sabon LT Std</button>
-        <button class="font-lab__opt" type="button" data-font="itc" aria-pressed="false">ITC Century Bold Cond.</button>
-      </div>
-    </aside>
-
   </section>
       <!-- Escenario de entrada: la foto crece desde un recuadro y aparece el titular -->
       <div class="curtain" aria-hidden="false">
         <div class="curtain__panel"></div>
 
         <div class="curtain__photo">
-          <img src="assets/img/proj-1.jpg"
-               alt="Piscina interior con bóvedas de piedra en el spa Moixaina"
-               width="1400" height="1050" decoding="async">
+          <video class="curtain__video" autoplay muted loop playsinline preload="metadata"
+                 poster="assets/img/curtain-sauna.jpg" aria-label="Banco de sauna de madera">
+            <source src="assets/video/curtain-sauna-loop.mp4" type="video/mp4">
+          </video>
           <span class="curtain__veil"></span>
           <span class="curtain__grain"></span>
         </div>
 
         <h2 class="curtain__title"><span>Ningún proyecto<br>se parece a otro</span></h2>
-
-        <div class="project__body curtain__info">
-          <h3 class="project__name">Llop Gris · Spa Moixaina</h3>
-          <p class="project__meta">El Tarter, Andorra · Hotel</p>
-          <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
-        </div>
       </div>
 
     </div><!-- /.scrub -->
@@ -1894,35 +1841,33 @@ html[data-test-font="itc"] {
        ======================================================================== -->
   <section class="doors" data-nav="dark" aria-label="Dos formas de trabajar con nosotros">
 
-    <a class="door" href="proyectos.html">
-      <img class="door__img" src="assets/img/door-hotel.jpg"
-           alt="Ducha de lluvia en un spa de hotel"
-           width="1600" height="1200" loading="lazy" decoding="async">
-      <span class="door__veil"></span>
+    <a class="door door--hotel" href="proyectos.html">
+      <div class="door__top">
+        <span class="door__num">01</span>
+        <span class="kicker kicker--light">Hospitality</span>
+      </div>
       <div class="door__body">
-        <p class="kicker kicker--light">Hospitality</p>
         <h2 class="door__title">Hoteles, resorts y grandes proyectos</h2>
         <p class="door__text">
           Espacios con identidad propia que fidelizan, atraen nuevos huéspedes y
           se convierten en la mejor herramienta de marketing del establecimiento.
         </p>
-        <span class="door__cta">Descubrir</span>
+        <span class="door__cta">Descubrir <span class="door__arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <a class="door" href="proyectos.html">
-      <img class="door__img" src="assets/img/door-home.jpg"
-           alt="Sala de bienestar en una vivienda privada"
-           width="1600" height="1200" loading="lazy" decoding="async">
-      <span class="door__veil"></span>
+    <a class="door door--residencial" href="proyectos.html">
+      <div class="door__top">
+        <span class="door__num">02</span>
+        <span class="kicker kicker--light">Residencial</span>
+      </div>
       <div class="door__body">
-        <p class="kicker kicker--light">Residencial</p>
         <h2 class="door__title">Residencial privado</h2>
         <p class="door__text">
           Para quien quiere en casa algo que no existe en ningún catálogo.
           Spas, piscinas y espacios de bienestar a su medida, sin límites.
         </p>
-        <span class="door__cta">Descubrir</span>
+        <span class="door__cta">Descubrir <span class="door__arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
@@ -1981,8 +1926,10 @@ html[data-test-font="itc"] {
        ======================================================================== -->
   <section class="pools" id="piscinas" data-nav="dark" aria-labelledby="piscinas-title">
     <div class="pools__media">
-      <img src="assets/img/pool.jpg" alt="Piscina interior con vasos de contraste"
-           width="1920" height="1440" loading="lazy" decoding="async" data-parallax>
+      <video class="pools__video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/img/pool.jpg" aria-label="Agua en movimiento en una piscina">
+        <source src="assets/video/hero-spout-ripples-loop.mp4" type="video/mp4">
+      </video>
     </div>
     <span class="pools__veil"></span>
 
@@ -2003,35 +1950,39 @@ html[data-test-font="itc"] {
        CONFIANZA · franja de clientes
        ======================================================================== -->
   <section class="x-trust" data-nav="dark" aria-label="Clientes">
-    <p class="x-trust__label">Han confiado en ArtWellness</p>
+    <div class="x-trust__inner">
+      <p class="x-trust__label">Han confiado en ArtWellness</p>
 
-    <ul class="x-trust__list">
-      <li><img class="x-trust__img" src="assets/logos/hyatt.svg" alt="Hyatt" loading="lazy"></li>
-      <li><img class="x-trust__img" src="assets/logos/melia.svg" alt="Meliá" loading="lazy"></li>
-      <li><img class="x-trust__img x-trust__img--tall" src="assets/logos/mandarin.svg" alt="Mandarin Oriental" loading="lazy"></li>
-      <li><img class="x-trust__img" src="assets/logos/pullman.svg" alt="Pullman" loading="lazy"></li>
-      <li><img class="x-trust__img x-trust__img--mid" src="assets/logos/barcelo.svg" alt="Barceló" loading="lazy"></li>
-    </ul>
+      <ul class="x-trust__list">
+        <li><img class="x-trust__img" src="assets/logos/hyatt.svg" alt="Hyatt" loading="lazy"></li>
+        <li><img class="x-trust__img" src="assets/logos/melia.svg" alt="Meliá" loading="lazy"></li>
+        <li><img class="x-trust__img x-trust__img--tall" src="assets/logos/mandarin.svg" alt="Mandarin Oriental" loading="lazy"></li>
+        <li><img class="x-trust__img" src="assets/logos/pullman.svg" alt="Pullman" loading="lazy"></li>
+        <li><img class="x-trust__img x-trust__img--mid" src="assets/logos/barcelo.svg" alt="Barceló" loading="lazy"></li>
+      </ul>
 
-    <p class="x-trust__stats">
-      <span class="x-stat">
-        <span class="x-stat__num">+20</span>
-        <span class="x-stat__label">Años de experiencia</span>
-      </span>
-      <span class="x-stat">
-        <span class="x-stat__num">+5.000</span>
-        <span class="x-stat__label">Proyectos</span>
-      </span>
-    </p>
+      <div class="x-trust__bottom">
+        <p class="x-trust__stats">
+          <span class="x-stat">
+            <span class="x-stat__num">+20</span>
+            <span class="x-stat__label">Años de experiencia</span>
+          </span>
+          <span class="x-stat">
+            <span class="x-stat__num">+5.000</span>
+            <span class="x-stat__label">Proyectos</span>
+          </span>
+        </p>
 
-    <!-- TODO: testimonios de maqueta pendientes de publicar.
-         Las otras dos citas se reutilizarán en nosotros.html / proyectos.html. -->
-    <blockquote class="x-quote">
-      <p class="x-quote__text">
-        “No hubo una sola pregunta que respondieran con un ‘no se puede’.”
-      </p>
-      <footer class="x-quote__author">Propietario de una vivienda privada</footer>
-    </blockquote>
+        <!-- TODO: testimonios de maqueta pendientes de publicar.
+             Las otras dos citas se reutilizarán en nosotros.html / proyectos.html. -->
+        <blockquote class="x-quote">
+          <p class="x-quote__text">
+            “Te asesoran en todo momento haciendo que cada uno de sus trabajos sean únicos.”
+          </p>
+          <footer class="x-quote__author">Cliente de ArtWellness</footer>
+        </blockquote>
+      </div>
+    </div>
   </section>
 
   <!-- ========================================================================
@@ -2066,28 +2017,38 @@ html[data-test-font="itc"] {
        CIERRE · 2. Contacto y showroom
        ======================================================================== -->
   <section class="x-contact" data-nav="dark" aria-labelledby="x-contact-title">
-    <h2 class="sr-only" id="x-contact-title">Contacto y showroom</h2>
+    <div class="x-contact__inner">
+      <div class="x-contact__grid">
+        <div class="x-contact__content">
+          <h2 class="x-contact__title" id="x-contact-title">Ven a vivir nuestro showroom</h2>
 
-    <div class="x-contact__grid">
-      <div class="x-contact__col">
-        <a class="x-contact__big" href="tel:+34936834381">+34 93 683 43 81</a>
-        <a class="x-contact__big" href="mailto:info@artwellness.com">info@artwellness.com</a>
-        <a class="x-contact__big" href="https://wa.me/34936834381"
-           target="_blank" rel="noopener">WhatsApp</a>
-      </div>
+          <div class="x-contact__info">
+            <div class="x-contact__col">
+              <a class="x-contact__big" href="tel:+34936834381">+34 93 683 43 81</a>
+              <a class="x-contact__big" href="mailto:info@artwellness.com">info@artwellness.com</a>
+              <a class="x-contact__big" href="https://wa.me/34936834381"
+                 target="_blank" rel="noopener">WhatsApp</a>
+            </div>
 
-      <div class="x-contact__col x-contact__col--right">
-        <h3 class="x-contact__h">Ven a vivirlo</h3>
-        <p class="x-contact__addr">
-          C/ Major, 361<br>
-          08759 Vallirana, Barcelona
-        </p>
-        <a class="x-contact__link"
-           href="https://www.google.com/maps/search/?api=1&amp;query=C%2F+Major+361+Vallirana"
-           target="_blank" rel="noopener">
-          Cómo llegar <span aria-hidden="true">→</span>
-        </a>
-        <!-- TODO: horario del showroom -->
+            <div class="x-contact__col">
+              <p class="x-contact__addr">
+                C/ Major, 361 · 08759 Vallirana, Barcelona
+              </p>
+              <a class="x-contact__link"
+                 href="https://www.google.com/maps/search/?api=1&amp;query=C%2F+Major+361+Vallirana"
+                 target="_blank" rel="noopener">
+                Cómo llegar <span aria-hidden="true">→</span>
+              </a>
+              <!-- TODO: horario del showroom -->
+            </div>
+          </div>
+        </div>
+
+        <div class="x-contact__media">
+          <img src="assets/img/showroom.jpg"
+               alt="Interior del showroom de ArtWellness"
+               width="800" height="600" loading="lazy" decoding="async">
+        </div>
       </div>
     </div>
   </section>
@@ -2305,115 +2266,58 @@ html[data-test-font="itc"] {
   updateNav();
 
   /* ------------------------------------------------------------------------
-     2. FONDO: VÍDEO → DOS IMÁGENES → VUELVE EL VÍDEO
+     2. FONDO EN VÍDEO (loop ping-pong)
      ---------------------------------------------------------------------- */
   var heroVideo = document.querySelector(".hero__video");
-  var heroSlides = Array.prototype.slice.call(
-    document.querySelectorAll(".hero__slide")
-  );
+  var heroVisible = true;
 
-  if (heroVideo && heroSlides.length) {
-    var HERO_IMAGE_MS = 6000;   // tiempo visible de cada imagen
-    var FADE_MS = 1000;         // debe coincidir con --aw-fade del CSS
-    var heroLayers = [heroVideo].concat(heroSlides);
-    var heroCurrent = 0;        // 0 = vídeo, 1..n = imágenes
-    var heroTimer = null;
-    var heroFadeTimer = null;
+  var playHeroVideo = function () {
+    if (!heroVideo || reduceMotion.matches || document.hidden || !heroVisible) return;
+    var played = heroVideo.play();
+    if (played && typeof played.catch === "function") {
+      played.catch(function () {});   // autoplay bloqueado por el navegador
+    }
+  };
 
-    var playHeroVideo = function () {
-      if (reduceMotion.matches || document.hidden) {
-        heroVideo.pause();
-        return;
-      }
-      var played = heroVideo.play();
-      if (played && typeof played.catch === "function") {
-        played.catch(function () {});   // autoplay bloqueado por el navegador
-      }
-    };
+  var stopRotation = function () {
+    if (heroVideo) heroVideo.pause();
+  };
 
-    var showHeroLayer = function (next) {
-      if (next === heroCurrent) return;
+  var startRotation = function () {
+    playHeroVideo();
+  };
 
-      var prev = heroLayers[heroCurrent];
-      var incoming = heroLayers[next];
+  if (heroVideo) {
+    startRotation();
 
-      window.clearTimeout(heroFadeTimer);
-      heroLayers.forEach(function (layer) {
-        layer.classList.remove("is-entering");
-        if (layer !== prev) layer.classList.remove("is-active");
+    /* El vídeo del hero solo se reproduce mientras el hero está en pantalla */
+    if ("IntersectionObserver" in window) {
+      var heroVideoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          heroVisible = entry.isIntersecting;
+          if (heroVisible) startRotation();
+          else stopRotation();
+        });
+      }, { threshold: 0.05 });
+
+      heroVideoObserver.observe(heroVideo);
+    }
+
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", function () {
+        if (reduceMotion.matches) stopRotation();
+        else startRotation();
       });
+    }
 
-      incoming.classList.add("is-entering");
-      incoming.classList.add("is-active");
-      heroCurrent = next;
-
-      heroFadeTimer = window.setTimeout(function () {
-        prev.classList.remove("is-active");
-        incoming.classList.remove("is-entering");
-      }, FADE_MS + 60);
-    };
-
-    var clearHeroTimer = function () {
-      if (heroTimer !== null) {
-        window.clearTimeout(heroTimer);
-        heroTimer = null;
-      }
-    };
-
-    var scheduleHeroStep = function () {
-      clearHeroTimer();
-      if (reduceMotion.matches || document.hidden) return;
-
-      if (heroCurrent === 0) return;   // el vídeo avanza solo con "ended"
-
-      heroTimer = window.setTimeout(function () {
-        if (heroCurrent < heroSlides.length) {
-          showHeroLayer(heroCurrent + 1);
-          scheduleHeroStep();
-        } else {
-          heroVideo.currentTime = 0;
-          showHeroLayer(0);
-          playHeroVideo();
-        }
-      }, HERO_IMAGE_MS);
-    };
-
-    /* Cuando termina el vídeo, pasa a la primera imagen */
-    heroVideo.addEventListener("ended", function () {
-      if (reduceMotion.matches || document.hidden) return;
-      showHeroLayer(1);
-      scheduleHeroStep();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopRotation();
+      else startRotation();
     });
 
     /* Si el navegador bloquea el autoplay, arranca al primer toque/scroll */
-    var kickHeroVideo = function () {
-      if (heroCurrent !== 0) return;
-      playHeroVideo();
-    };
-    window.addEventListener("pointerdown", kickHeroVideo, { passive: true });
-    window.addEventListener("scroll", kickHeroVideo, { passive: true });
-
-    var syncHeroCycle = function () {
-      if (reduceMotion.matches) {
-        clearHeroTimer();
-        heroVideo.pause();
-        return;
-      }
-      if (document.hidden) {
-        clearHeroTimer();
-        heroVideo.pause();
-        return;
-      }
-      if (heroCurrent === 0) playHeroVideo();
-      else scheduleHeroStep();
-    };
-
-    if (reduceMotion.addEventListener) {
-      reduceMotion.addEventListener("change", syncHeroCycle);
-    }
-    document.addEventListener("visibilitychange", syncHeroCycle);
-
-    playHeroVideo();
+    window.addEventListener("pointerdown", startRotation, { passive: true });
+    window.addEventListener("scroll", startRotation, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -2498,7 +2402,7 @@ html[data-test-font="itc"] {
   var manifesto = document.getElementById("manifiesto");
   var manifestoText = document.getElementById("manifesto-text");
   var pools = document.querySelector(".pools");
-  var poolsImg = document.querySelector(".pools__media img");
+  var poolsImg = document.querySelector(".pools__media video");
 
   var words = [];
   var frameRequested = false;
@@ -2537,51 +2441,14 @@ html[data-test-font="itc"] {
   var curtain = document.querySelector(".curtain");
   var curtainPanel = document.querySelector(".curtain__panel");
   var curtainPhoto = document.querySelector(".curtain__photo");
+  var curtainVideo = document.querySelector(".curtain__video");
   var curtainGrain = document.querySelector(".curtain__grain");
   var curtainVeil = document.querySelector(".curtain__veil");
   var curtainTitle = document.querySelector(".curtain__title");
   var curtainTitleInner = document.querySelector(".curtain__title span");
-  var curtainInfo = document.querySelector(".curtain__info");
   var heroInner = document.querySelector(".hero__inner");
   var heroBar = document.querySelector(".hero__bar");
   var heroMedia = document.querySelector(".hero__media");
-  /* Panel de pruebas tipográficas del hero */
-  var fontLab = document.querySelector(".font-lab");
-  if (fontLab) {
-    var fontOpts = fontLab.querySelectorAll(".font-lab__opt");
-    var fontToggle = fontLab.querySelector(".font-lab__toggle");
-    var fontKey = "awTestFont";
-    var fontValid = ["current", "newsreader", "petrona", "selfmodern", "sabon", "itc"];
-
-    var applyTestFont = function (font) {
-      if (fontValid.indexOf(font) === -1) font = "current";
-      if (font === "current") {
-        document.documentElement.removeAttribute("data-test-font");
-      } else {
-        document.documentElement.setAttribute("data-test-font", font);
-      }
-      Array.prototype.forEach.call(fontOpts, function (btn) {
-        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-font") === font));
-      });
-      try { localStorage.setItem(fontKey, font); } catch (e) {}
-    };
-
-    Array.prototype.forEach.call(fontOpts, function (btn) {
-      btn.addEventListener("click", function () {
-        applyTestFont(btn.getAttribute("data-font"));
-      });
-    });
-
-    fontToggle.addEventListener("click", function () {
-      var isOpen = fontLab.getAttribute("data-open") !== "false";
-      fontLab.setAttribute("data-open", isOpen ? "false" : "true");
-      fontToggle.setAttribute("aria-expanded", String(!isOpen));
-    });
-
-    var storedFont = "current";
-    try { storedFont = localStorage.getItem(fontKey) || "current"; } catch (e) {}
-    applyTestFont(storedFont);
-  }
   var heroPrepared = false;
 
   /* Progreso de un tramo: 0 antes de "a", 1 después de "b" */
@@ -2602,6 +2469,8 @@ function updateScrub() {
     /* Arriba del todo: el hero vuelve a su estado normal */
     if (p <= 0) {
       curtain.style.visibility = "hidden";
+      if (curtainVideo) curtainVideo.pause();
+      if (heroVideo && heroVideo.paused) startRotation();
 
       if (heroPrepared) {
         if (heroInner) {
@@ -2622,6 +2491,20 @@ function updateScrub() {
 
     curtain.style.visibility = "visible";
 
+    /* Durante la cortina el vídeo del hero ya no se ve: lo pausamos */
+    if (heroVideo && !heroVideo.paused) stopRotation();
+
+    if (curtainVideo) {
+      if (p >= 0.96 || reduceMotion.matches) {
+        curtainVideo.pause();
+      } else if (curtainVideo.paused) {
+        var curtainPlayed = curtainVideo.play();
+        if (curtainPlayed && typeof curtainPlayed.catch === "function") {
+          curtainPlayed.catch(function () {});
+        }
+      }
+    }
+
     /* Anulamos la animación de entrada del hero en cuanto empieza el scrub */
     if (!heroPrepared) {
       heroPrepared = true;
@@ -2635,7 +2518,6 @@ function updateScrub() {
     var t3 = seg(p, 0.42, 0.6);    /* la foto crece */
     var t5 = seg(p, 0.44, 0.54);   /* el titular aparece con el recuadro */
     var tOut = seg(p, 0.78, 0.96); /* el titular se marcha hacia abajo */
-    var tI = seg(p, 0.86, 0.92);   /* aparece la ficha del proyecto */
 
     /* 1. El hero sube, se desvanece, se oscurece y hace zoom */
     if (heroInner) {
@@ -2683,14 +2565,6 @@ function updateScrub() {
         "translate3d(0," + (14 * tOut).toFixed(2) + "vh,0) " +
         "scale(" + (1 - 0.04 * tOut).toFixed(3) + ")";
     }
-
-    /* 5. Ficha del primer proyecto */
-    if (curtainInfo) {
-      curtainInfo.style.opacity = tI.toFixed(3);
-      curtainInfo.style.transform =
-        "translate3d(0," + (22 * (1 - tI)).toFixed(1) + "px,0)";
-      curtainInfo.style.pointerEvents = tI > 0.5 ? "auto" : "none";
-    }
   }
 
   /* --- Cálculo por frame -------------------------------------------------- */
@@ -2716,15 +2590,24 @@ function updateScrub() {
       }
     }
 
-    /* Parallax de la sección de piscinas */
-    if (poolsImg && pools && !reduceMotion.matches) {
-      var poolRect = pools.getBoundingClientRect();
+  }
 
-      if (poolRect.bottom > 0 && poolRect.top < vh) {
-        var shift = (poolRect.top - vh / 2) * -0.06;
-        poolsImg.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)";
-      }
-    }
+  /* --- Vídeo de piscinas: solo se reproduce cuando está a la vista ------ */
+  if (poolsImg && "IntersectionObserver" in window) {
+    var poolVideoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !reduceMotion.matches && !document.hidden) {
+          var poolPlayed = poolsImg.play();
+          if (poolPlayed && typeof poolPlayed.catch === "function") {
+            poolPlayed.catch(function () {});
+          }
+        } else {
+          poolsImg.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+
+    poolVideoObserver.observe(poolsImg);
   }
 
   function requestScrollFrame() {

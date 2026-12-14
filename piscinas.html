@@ -9,10 +9,10 @@
 <meta name="description" content="Piscinas lúdicas, terapéuticas y de contraste en Porexpur, acero inoxidable u obra. Diseño, construcción y puesta en marcha llave en mano.">
 
 <!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
-     · Italianno (acento manuscrito). Son las únicas dependencias externas. -->
+     Son las únicas dependencias externas. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/aw.css">
 
@@ -78,14 +78,14 @@
   text-wrap: balance;
 }
 
-.w-hero__title em { font-style: italic; }
+.w-hero__title em { font-style: normal; }
 
 .w-hero__title .script {
-  font-family: "Italianno", "Brush Script MT", cursive;
+  font-family: inherit;
   font-style: normal;
-  font-size: 1.5em;
-  line-height: 0.7;
-  letter-spacing: 0;
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .w-hero__lead {
@@ -100,7 +100,7 @@
 /* --- Entrada ------------------------------------------------------------- */
 .w-intro {
   padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
 }
 
@@ -247,7 +247,7 @@
   column-gap: clamp(2rem, 5vw, 4rem);
   row-gap: clamp(1.1rem, 2.5vh, 1.6rem);
   padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
 }
 
@@ -443,7 +443,7 @@
 /* --- Cierre -------------------------------------------------------------- */
 .w-cta {
   padding: clamp(4.5rem, 11vh, 8rem) var(--aw-pad-x);
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
   text-align: center;
 }
@@ -469,7 +469,7 @@
   text-wrap: balance;
 }
 
-.w-cta__title em { font-style: italic; }
+.w-cta__title em { font-style: normal; }
 
 .w-cta__text {
   max-width: 32rem;

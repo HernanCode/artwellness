@@ -22,8 +22,15 @@
   --aw-grey-050: #f2f2f2;   /* tono claro de la escala (sustituye al "crema") */
   --aw-white:    #ffffff;
 
+  /* Acento menta muy suave: fondos claros y pequeños detalles de marca */
+  --aw-mint:     #e8f3eb;
+
   /* Acento de marca: el negro puro sobre fondo claro */
   --aw-accent:   #000000;
+
+  /* Tipografías serif (el panel de pruebas del hero puede cambiarlas) */
+  --aw-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --aw-script: var(--aw-serif);
 
   /* Composición */
   --aw-nav-h: 84px;
@@ -77,6 +84,11 @@ a { color: inherit; }
 button,
 select { font: inherit; }
 
+::selection {
+  background: var(--aw-mint);
+  color: var(--aw-black);
+}
+
 /* Foco visible y coherente en toda la página */
 :focus-visible {
   outline: 2px solid var(--aw-white);
@@ -114,18 +126,18 @@ select { font: inherit; }
 
 .display {
   margin: 0;
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(2.6rem, 6.4vw, 6.75rem);
   line-height: 0.99;
   letter-spacing: -0.025em;
 }
 
-.display em { font-style: italic; }
+.display em { font-style: normal; }
 
-/* Acento manuscrito, igual que en el hero */
+/* Palabra destacada: misma serif, sin cursiva */
 .script {
-  font-family: "Italianno", "Brush Script MT", cursive;
+  font-family: var(--aw-serif);
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
@@ -300,8 +312,8 @@ select { font: inherit; }
 
 .nav__contact:hover,
 .nav__contact:focus-visible {
-  background: var(--aw-white);
-  border-color: var(--aw-white);
+  background: var(--aw-mint);
+  border-color: var(--aw-mint);
   color: var(--aw-black);
 }
 
@@ -686,7 +698,7 @@ select { font: inherit; }
   margin-top: clamp(2rem, 6vh, 4rem);
   margin-inline: calc(var(--aw-pad-x) * -1);
   margin-bottom: -0.17em;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: 18vw;
   font-weight: 400;
   line-height: 0.78;

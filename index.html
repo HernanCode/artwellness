@@ -9,10 +9,10 @@
 <meta name="description" content="Proyectos wellness singulares para hoteles, resorts y residencias exclusivas. Spas, piscinas y espacios sensoriales llave en mano, del concepto a la última pieza.">
 
 <!-- Tipografías: Manrope (marca, interfaz) · Playfair Display (titular, serif)
-     · Italianno (acento manuscrito). Son las únicas dependencias externas. -->
+     Son las únicas dependencias externas. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&family=Petrona:wght@100..900&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/aw.css">
 
@@ -143,7 +143,7 @@ body.is-intro { background: var(--aw-white); }
   padding: calc(var(--aw-nav-h) + 1.5rem) var(--aw-pad-x) clamp(8.5rem, 17vh, 11rem);
 }
 
-/* Fondo rotativo ------------------------------------------------------ */
+/* Fondo: vídeo + dos imágenes en carrusel ----------------------------- */
 .hero__media {
   position: absolute;
   inset: 0;
@@ -155,37 +155,37 @@ body.is-intro { background: var(--aw-white); }
 
 body.is-revealed .hero__media { transform: scale(1); }
 
+.hero__video,
 .hero__slide {
   position: absolute;
   inset: 0;
   z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
   transition: opacity var(--aw-fade) ease-in-out;
-  will-change: opacity;
   backface-visibility: hidden;
 }
 
+.hero__video { background: var(--aw-grey-900); }
+
+/* La capa que entra se apila por encima durante el fundido */
+.hero__video.is-active,
 .hero__slide.is-active {
   opacity: 1;
   z-index: 2;
 }
 
-/* La diapositiva que entra se apila por encima durante el fundido:
-   así la anterior queda debajo, siempre opaca, y nunca se ve el fondo
-   negro entre las dos imágenes (que era lo que provocaba el parpadeo). */
+.hero__video.is-entering,
 .hero__slide.is-entering { z-index: 3; }
 
-.hero__slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1);
+/* Ken Burns: las imágenes siguen moviéndose mientras están visibles,
+   para que no se note la parada entre el vídeo y el carrusel */
+.hero__slide.is-active {
+  animation: aw-kenburns 6.8s ease-out forwards;
   will-change: transform;
-}
-
-/* Ken Burns: 1.00 -> 1.06 durante los 6 s visibles */
-.hero__slide.is-active img {
-  animation: aw-kenburns 6.5s ease-out forwards;
 }
 
 @keyframes aw-kenburns {
@@ -235,7 +235,7 @@ body.is-revealed .hero__inner {
 .hero__title {
   margin: 0;
   /* Serif de alto contraste, coherente con el logotipo */
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(2.5rem, 6.6vw, 6.25rem);
   line-height: 1.02;
@@ -248,17 +248,16 @@ body.is-revealed .hero__inner {
 
 .hero__title-line { display: block; }
 
-/* Acento manuscrito sobre una palabra */
+/* Palabra destacada del titular (sin cursiva) */
 .hero__accent {
-  display: inline-block;
-  font-family: "Italianno", "Brush Script MT", cursive;
+  display: inline;
+  font-family: inherit;
   font-style: normal;
-  font-weight: 400;
-  font-size: 1.55em;
-  line-height: 0.72;
-  letter-spacing: 0;
+  font-weight: inherit;
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
   color: var(--aw-white);
-  transform: translateY(0.08em);
 }
 
 /* Subtexto cercano, en bloque */
@@ -291,7 +290,7 @@ body.is-revealed .hero__inner {
   align-items: center;
   gap: 1.25rem;
   padding: 0.5rem 0.5rem 0.5rem 1.5rem;
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
   border-radius: 999px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
@@ -381,7 +380,8 @@ body.is-revealed .hero__bar {
 
 .hero__cta:hover,
 .hero__cta:focus-visible {
-  background: var(--aw-grey-900);
+  background: var(--aw-mint);
+  color: var(--aw-black);
   transform: translateY(-1px);
 }
 
@@ -430,7 +430,6 @@ body.is-revealed .hero__bar {
 @media (max-width: 560px) {
   .hero__title { font-size: clamp(2.25rem, 9.4vw, 3.25rem); }
   .hero__sub { font-size: 0.9375rem; line-height: 1.8; }
-  .hero__accent { font-size: 1.3em; }
 }
 
 /* Pantallas muy bajas (movil apaisado) */
@@ -441,8 +440,7 @@ body.is-revealed .hero__bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__slide { transition: none; }
-  .hero__slide.is-active img { animation: none; transform: scale(1); }
+  .hero__slide.is-active { animation: none; transform: scale(1); }
 
   .intro { display: none !important; }
   body.is-intro { overflow: auto; }
@@ -544,7 +542,7 @@ body.is-revealed .hero__bar {
   color: var(--aw-white);
   mix-blend-mode: difference;
   opacity: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(2.4rem, 7vw, 7rem);
   line-height: 0.96;
@@ -624,7 +622,7 @@ body.is-revealed .hero__bar {
 
 .project__name {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(1.35rem, 5.1vw, 4.9rem);
   line-height: 1;
@@ -722,19 +720,19 @@ body.is-revealed .hero__bar {
 .manifesto__lead {
   margin: 0;
   max-width: 18ch;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(2.9rem, 9vw, 8.75rem);
   font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.03em;
 }
 
-.manifesto__lead em { font-style: italic; color: var(--aw-grey-300); }
+.manifesto__lead em { font-style: normal; color: var(--aw-grey-300); }
 
 .manifesto__text {
   margin: 0;
   max-width: 60rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(1.3rem, 2.5vw, 2.25rem);
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -750,15 +748,15 @@ body.is-revealed .hero__bar {
   max-width: 46rem;
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   line-height: 1.7;
-  color: var(--aw-grey-300);
+  color: var(--aw-mint);
 }
 
 .manifesto__close .script {
-  display: inline-block;
-  font-size: 1.9em;
-  line-height: 0.8;
+  display: inline;
+  font-size: 1em;
+  line-height: inherit;
   color: var(--aw-white);
-  transform: translateY(0.12em);
+  transform: none;
 }
 
 /* --- 04 · Dos puertas ----------------------------------------------------- */
@@ -818,7 +816,7 @@ body.is-revealed .hero__bar {
 
 .door__title {
   margin: 0 0 1rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(1.85rem, 3vw, 3.25rem);
   font-weight: 400;
   line-height: 1.02;
@@ -910,21 +908,21 @@ body.is-revealed .hero__bar {
   justify-content: center;
   gap: 1.5rem;
   padding: clamp(5rem, 14vh, 10rem) var(--aw-pad-x);
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
   text-align: center;
 }
 
 .closing__title {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(2.6rem, 8vw, 7rem);
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.03em;
 }
 
-.closing__title em { font-style: italic; }
+.closing__title em { font-style: normal; }
 
 .closing__text {
   margin: 0;
@@ -967,7 +965,7 @@ body.is-revealed .hero__bar {
   align-items: center;
   overflow: hidden;
   padding: clamp(6rem, 14vh, 9rem) var(--aw-pad-x);
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
 }
 
@@ -978,14 +976,14 @@ body.is-revealed .hero__bar {
 
 .x-close__title {
   margin: 0 0 clamp(1.75rem, 5vh, 3rem);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(2.75rem, 8.2vw, 8.5rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
 }
 
-.x-close__title em { font-style: italic; }
+.x-close__title em { font-style: normal; }
 
 /* Cada línea se revela desde abajo */
 .x-close__line {
@@ -1176,7 +1174,7 @@ body.is-revealed .hero__bar {
 }
 
 .x-stat__num {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(2.5rem, 3.6vw, 3.5rem);
   line-height: 0.95;
@@ -1202,8 +1200,8 @@ body.is-revealed .hero__bar {
 
 .x-quote__text {
   margin: 0 0 1.25rem;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
+  font-family: var(--aw-serif);
+  font-style: normal;
   font-weight: 400;
   font-size: clamp(1.15rem, 1.8vw, 1.55rem);
   line-height: 1.5;
@@ -1228,7 +1226,7 @@ body.is-revealed .hero__bar {
 
 .x-elements {
   padding: clamp(6rem, 14vh, 10rem) var(--aw-pad-x);
-  background: var(--aw-grey-050);
+  background: var(--aw-mint);
   color: var(--aw-grey-900);
 }
 
@@ -1243,7 +1241,7 @@ body.is-revealed .hero__bar {
 .x-elements__title {
   margin: 0;
   max-width: 15ch;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(2.5rem, 5.6vw, 5.75rem);
   line-height: 0.98;
@@ -1313,7 +1311,7 @@ body.is-revealed .hero__bar {
 }
 
 .x-element__name {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(1.9rem, 3.6vw, 3.6rem);
   font-weight: 400;
   line-height: 1;
@@ -1363,7 +1361,7 @@ body.is-revealed .hero__bar {
   width: -moz-fit-content;
   width: fit-content;
   margin-bottom: 0.35rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(1.6rem, 3.2vw, 3rem);
   font-weight: 400;
   line-height: 1.15;
@@ -1382,7 +1380,7 @@ body.is-revealed .hero__bar {
 
 .x-contact__h {
   margin: 0 0 1rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--aw-serif);
   font-size: clamp(1.4rem, 2vw, 1.9rem);
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -1488,6 +1486,136 @@ body.is-revealed .hero__bar {
   .manifesto__text .w { opacity: 1 !important; }
 
   .door:hover { flex-grow: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   PANEL DE PRUEBAS TIPOGRÁFICAS (solo landing, temporal)
+   Cambia las variables --aw-serif / --aw-script de la página.
+   -------------------------------------------------------------------------- */
+html[data-test-font="newsreader"] {
+  --aw-serif: "Newsreader", Georgia, serif;
+  --aw-script: "Newsreader", Georgia, serif;
+}
+html[data-test-font="petrona"] {
+  --aw-serif: "Petrona", Georgia, serif;
+  --aw-script: "Petrona", Georgia, serif;
+}
+@font-face {
+  font-family: "Self Modern";
+  src: url("assets/fonts/self-modern/self-modern-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+html[data-test-font="selfmodern"] {
+  --aw-serif: "Self Modern", Georgia, serif;
+  --aw-script: "Self Modern", Georgia, serif;
+}
+@font-face {
+  font-family: "Sabon LT Std";
+  src: url("assets/fonts/sabon/sabon-roman.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sabon LT Std";
+  src: url("assets/fonts/sabon/sabon-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+html[data-test-font="sabon"] {
+  --aw-serif: "Sabon LT Std", Georgia, serif;
+  --aw-script: "Sabon LT Std", Georgia, serif;
+}
+@font-face {
+  font-family: "ITC Century Std";
+  src: url("assets/fonts/itc-century/itc-century-bold-condensed.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+html[data-test-font="itc"] {
+  --aw-serif: "ITC Century Std", Georgia, serif;
+  --aw-script: "ITC Century Std", Georgia, serif;
+}
+
+.font-lab {
+  position: absolute;
+  top: calc(var(--aw-nav-h) + 1rem);
+  right: var(--aw-pad-x);
+  z-index: 6;
+  width: min(13.5rem, calc(100vw - 2 * var(--aw-pad-x)));
+  padding: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  text-align: left;
+}
+.font-lab[data-open="false"] { width: auto; }
+
+.font-lab__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.font-lab__chevron {
+  display: inline-block;
+  font-size: 0.625rem;
+  line-height: 1;
+  transition: transform 0.3s var(--aw-ease);
+}
+.font-lab[data-open="false"] .font-lab__chevron { transform: rotate(-90deg); }
+
+.font-lab__body {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.font-lab[data-open="false"] .font-lab__body { display: none; }
+
+.font-lab__opt {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.font-lab__opt:hover { border-color: #fff; color: #fff; }
+.font-lab__opt[aria-pressed="true"] {
+  background: var(--aw-mint);
+  border-color: var(--aw-mint);
+  color: #000;
+}
+.font-lab__opt:focus-visible { outline-color: #fff; }
+
+@media (max-width: 640px) {
+  .font-lab { top: calc(var(--aw-nav-h) + 0.5rem); padding: 0.75rem; }
 }
 </style>
 
@@ -1608,28 +1736,16 @@ body.is-revealed .hero__bar {
     <div class="scrub">
   <section class="hero" aria-label="Portada">
 
-    <!-- Fondo rotativo (decorativo) -->
+    <!-- Fondo: vídeo una vez → dos imágenes → vuelve el vídeo (decorativo) -->
     <div class="hero__media" aria-hidden="true">
-      <div class="hero__slide is-active">
-        <img src="assets/img/hero-1.jpg" alt="" width="1920" height="1440"
-             fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero__slide">
-        <img src="assets/img/hero-2.jpg" alt="" width="1920" height="1446"
-             loading="lazy" decoding="async">
-      </div>
-      <div class="hero__slide">
-        <img src="assets/img/hero-3.jpg" alt="" width="1920" height="1440"
-             loading="lazy" decoding="async">
-      </div>
-      <div class="hero__slide">
-        <img src="assets/img/hero-4.jpg" alt="" width="1920" height="1440"
-             loading="lazy" decoding="async">
-      </div>
-      <div class="hero__slide">
-        <img src="assets/img/hero-5.jpg" alt="" width="1920" height="1440"
-             loading="lazy" decoding="async">
-      </div>
+      <video class="hero__video is-active" autoplay muted playsinline preload="auto"
+             poster="assets/img/hero-1.jpg">
+        <source src="assets/video/hero-spout-ripples.mp4" type="video/mp4">
+      </video>
+      <img class="hero__slide" src="assets/img/hero-2.jpg" alt="" width="1920" height="1446"
+           loading="lazy" decoding="async">
+      <img class="hero__slide" src="assets/img/hero-4.jpg" alt="" width="1920" height="1440"
+           loading="lazy" decoding="async">
 
       <div class="hero__overlay"></div>
     </div>
@@ -1667,6 +1783,22 @@ body.is-revealed .hero__bar {
         </svg>
       </a>
     </div>
+
+    <!-- Panel temporal de pruebas tipográficas -->
+    <aside class="font-lab" data-open="true" aria-label="Panel de pruebas de tipografía">
+      <button class="font-lab__toggle" type="button" aria-expanded="true" aria-controls="font-lab-body">
+        <span>Probar tipografía</span>
+        <span class="font-lab__chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="font-lab__body" id="font-lab-body">
+        <button class="font-lab__opt" type="button" data-font="current" aria-pressed="true">Actual · Playfair Display</button>
+        <button class="font-lab__opt" type="button" data-font="newsreader" aria-pressed="false">Newsreader</button>
+        <button class="font-lab__opt" type="button" data-font="petrona" aria-pressed="false">Petrona</button>
+        <button class="font-lab__opt" type="button" data-font="selfmodern" aria-pressed="false">Self Modern (trial)</button>
+        <button class="font-lab__opt" type="button" data-font="sabon" aria-pressed="false">Sabon LT Std</button>
+        <button class="font-lab__opt" type="button" data-font="itc" aria-pressed="false">ITC Century Bold Cond.</button>
+      </div>
+    </aside>
 
   </section>
       <!-- Escenario de entrada: la foto crece desde un recuadro y aparece el titular -->
@@ -2173,100 +2305,116 @@ body.is-revealed .hero__bar {
   updateNav();
 
   /* ------------------------------------------------------------------------
-     2. FONDO ROTATIVO
+     2. FONDO: VÍDEO → DOS IMÁGENES → VUELVE EL VÍDEO
      ---------------------------------------------------------------------- */
-  var slides = Array.prototype.slice.call(
+  var heroVideo = document.querySelector(".hero__video");
+  var heroSlides = Array.prototype.slice.call(
     document.querySelectorAll(".hero__slide")
   );
-  var SLIDE_MS = 6000;      // tiempo visible de cada imagen
-  var FADE_MS = 1000;       // debe coincidir con --aw-fade del CSS
-  var current = 0;
-  var timer = null;
-  var fadeTimer = null;
 
-  /* Precarga y decodifica la imagen siguiente para que no parpadee */
-  var preloaded = {};
-  function preload(index) {
-    var slide = slides[index];
-    if (!slide) return;
+  if (heroVideo && heroSlides.length) {
+    var HERO_IMAGE_MS = 6000;   // tiempo visible de cada imagen
+    var FADE_MS = 1000;         // debe coincidir con --aw-fade del CSS
+    var heroLayers = [heroVideo].concat(heroSlides);
+    var heroCurrent = 0;        // 0 = vídeo, 1..n = imágenes
+    var heroTimer = null;
+    var heroFadeTimer = null;
 
-    var img = slide.querySelector("img");
-    if (!img) return;
-
-    var key = img.currentSrc || img.src;
-    if (!key || preloaded[key]) return;
-    preloaded[key] = true;
-
-    /* Que el navegador la tenga descargada Y decodificada */
-    img.loading = "eager";
-    if (typeof img.decode === "function") {
-      img.decode().catch(function () {});
-    }
-
-    var preloadImg = new Image();
-    preloadImg.src = img.src;
-  }
-
-  /* Fundido "en capas": la imagen nueva se apila encima de la anterior,
-     que permanece opaca debajo. Así nunca se cuela el fondo negro. */
-  function show(index) {
-    var next = (index + slides.length) % slides.length;
-    if (next === current) return;
-
-    var prev = slides[current];
-    var incoming = slides[next];
-
-    /* Limpia restos de un fundido anterior, si lo hubiera */
-    window.clearTimeout(fadeTimer);
-    slides.forEach(function (slide) {
-      slide.classList.remove("is-entering");
-      if (slide !== prev && slide.classList.contains("is-active")) {
-        slide.classList.remove("is-active");
+    var playHeroVideo = function () {
+      if (reduceMotion.matches || document.hidden) {
+        heroVideo.pause();
+        return;
       }
+      var played = heroVideo.play();
+      if (played && typeof played.catch === "function") {
+        played.catch(function () {});   // autoplay bloqueado por el navegador
+      }
+    };
+
+    var showHeroLayer = function (next) {
+      if (next === heroCurrent) return;
+
+      var prev = heroLayers[heroCurrent];
+      var incoming = heroLayers[next];
+
+      window.clearTimeout(heroFadeTimer);
+      heroLayers.forEach(function (layer) {
+        layer.classList.remove("is-entering");
+        if (layer !== prev) layer.classList.remove("is-active");
+      });
+
+      incoming.classList.add("is-entering");
+      incoming.classList.add("is-active");
+      heroCurrent = next;
+
+      heroFadeTimer = window.setTimeout(function () {
+        prev.classList.remove("is-active");
+        incoming.classList.remove("is-entering");
+      }, FADE_MS + 60);
+    };
+
+    var clearHeroTimer = function () {
+      if (heroTimer !== null) {
+        window.clearTimeout(heroTimer);
+        heroTimer = null;
+      }
+    };
+
+    var scheduleHeroStep = function () {
+      clearHeroTimer();
+      if (reduceMotion.matches || document.hidden) return;
+
+      if (heroCurrent === 0) return;   // el vídeo avanza solo con "ended"
+
+      heroTimer = window.setTimeout(function () {
+        if (heroCurrent < heroSlides.length) {
+          showHeroLayer(heroCurrent + 1);
+          scheduleHeroStep();
+        } else {
+          heroVideo.currentTime = 0;
+          showHeroLayer(0);
+          playHeroVideo();
+        }
+      }, HERO_IMAGE_MS);
+    };
+
+    /* Cuando termina el vídeo, pasa a la primera imagen */
+    heroVideo.addEventListener("ended", function () {
+      if (reduceMotion.matches || document.hidden) return;
+      showHeroLayer(1);
+      scheduleHeroStep();
     });
 
-    incoming.classList.add("is-entering");
-    incoming.classList.add("is-active");
-    current = next;
+    /* Si el navegador bloquea el autoplay, arranca al primer toque/scroll */
+    var kickHeroVideo = function () {
+      if (heroCurrent !== 0) return;
+      playHeroVideo();
+    };
+    window.addEventListener("pointerdown", kickHeroVideo, { passive: true });
+    window.addEventListener("scroll", kickHeroVideo, { passive: true });
 
-    fadeTimer = window.setTimeout(function () {
-      prev.classList.remove("is-active");
-      incoming.classList.remove("is-entering");
-    }, FADE_MS + 60);
+    var syncHeroCycle = function () {
+      if (reduceMotion.matches) {
+        clearHeroTimer();
+        heroVideo.pause();
+        return;
+      }
+      if (document.hidden) {
+        clearHeroTimer();
+        heroVideo.pause();
+        return;
+      }
+      if (heroCurrent === 0) playHeroVideo();
+      else scheduleHeroStep();
+    };
 
-    preload((current + 1) % slides.length);
-  }
-
-  function startRotation() {
-    if (reduceMotion.matches) return;   // sin animaciones: imagen fija
-    stopRotation();
-    timer = window.setInterval(function () {
-      show(current + 1);
-    }, SLIDE_MS);
-  }
-
-  function stopRotation() {
-    if (timer !== null) {
-      window.clearInterval(timer);
-      timer = null;
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", syncHeroCycle);
     }
+    document.addEventListener("visibilitychange", syncHeroCycle);
+
+    playHeroVideo();
   }
-
-  /* Pausa la rotación si la pestaña deja de estar visible */
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      stopRotation();
-    } else {
-      startRotation();
-    }
-  });
-
-  if (reduceMotion.addEventListener) {
-    reduceMotion.addEventListener("change", startRotation);
-  }
-
-  preload(1);
-  startRotation();
 
   /* ------------------------------------------------------------------------
      3. MENÚ MÓVIL
@@ -2397,6 +2545,43 @@ body.is-revealed .hero__bar {
   var heroInner = document.querySelector(".hero__inner");
   var heroBar = document.querySelector(".hero__bar");
   var heroMedia = document.querySelector(".hero__media");
+  /* Panel de pruebas tipográficas del hero */
+  var fontLab = document.querySelector(".font-lab");
+  if (fontLab) {
+    var fontOpts = fontLab.querySelectorAll(".font-lab__opt");
+    var fontToggle = fontLab.querySelector(".font-lab__toggle");
+    var fontKey = "awTestFont";
+    var fontValid = ["current", "newsreader", "petrona", "selfmodern", "sabon", "itc"];
+
+    var applyTestFont = function (font) {
+      if (fontValid.indexOf(font) === -1) font = "current";
+      if (font === "current") {
+        document.documentElement.removeAttribute("data-test-font");
+      } else {
+        document.documentElement.setAttribute("data-test-font", font);
+      }
+      Array.prototype.forEach.call(fontOpts, function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-font") === font));
+      });
+      try { localStorage.setItem(fontKey, font); } catch (e) {}
+    };
+
+    Array.prototype.forEach.call(fontOpts, function (btn) {
+      btn.addEventListener("click", function () {
+        applyTestFont(btn.getAttribute("data-font"));
+      });
+    });
+
+    fontToggle.addEventListener("click", function () {
+      var isOpen = fontLab.getAttribute("data-open") !== "false";
+      fontLab.setAttribute("data-open", isOpen ? "false" : "true");
+      fontToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    var storedFont = "current";
+    try { storedFont = localStorage.getItem(fontKey) || "current"; } catch (e) {}
+    applyTestFont(storedFont);
+  }
   var heroPrepared = false;
 
   /* Progreso de un tramo: 0 antes de "a", 1 después de "b" */

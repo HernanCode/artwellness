@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Saunas, baños de vapor y circuitos termales a medida | ArtWellness</title>
+<meta name="description" content="Saunas, baños de vapor, SteamPool, cabinas de sal, duchas sensoriales y zonas de relax diseñadas a medida para hoteles, spas y residencias.">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
+     Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/aw.css">
+
+<style>
+/* ==========================================================================
+   ESPACIOS WELLNESS — página principal
+   ========================================================================== */
+
+/* --- Portada ------------------------------------------------------------- */
+.ew-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(6.5rem, 15vh, 9rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-black);
+  text-align: center;
+}
+
+.ew-hero__media { position: absolute; inset: 0; z-index: -2; }
+
+.ew-hero__media img,
+.ew-hero__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: brightness(0.72);
+}
+
+.ew-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.25) 42%,
+      rgba(0, 0, 0, 0.48) 72%,
+      rgba(0, 0, 0, 0.65) 88%,
+      var(--aw-black) 100%),
+    rgba(0, 0, 0, 0.35);
+}
+
+.ew-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.ew-hero .kicker {
+  justify-content: center;
+  margin: 0 0 clamp(1.25rem, 2.5vh, 1.75rem);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ew-hero__title {
+  margin: 0 auto;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--aw-white);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.ew-hero__sub {
+  max-width: 30rem;
+  margin: clamp(1.15rem, 2.4vh, 1.65rem) auto 0;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.ew-hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 4.5vh, 3rem);
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translateX(-50%);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ew-hero__scroll:hover,
+.ew-hero__scroll:focus-visible { color: var(--aw-white); }
+
+.ew-hero__scroll span:last-child {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1;
+  animation: ew-scroll-cue 2s ease-in-out infinite;
+}
+
+@keyframes ew-scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* --- Introducción -------------------------------------------------------- */
+.ew-intro {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.ew-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.ew-intro__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 3vw, 3rem); }
+
+.ew-label {
+  grid-column: 1 / span 3;
+  margin: 0;
+  padding-top: 0.55rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.ew-intro__lead {
+  grid-column: 4 / span 9;
+  margin: 0;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.ew-intro__text {
+  grid-column: 4 / span 7;
+  margin: clamp(1.5rem, 3vh, 2rem) 0 0;
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Los espacios -------------------------------------------------------- */
+.ew-spaces {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.ew-spaces__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 7vh, 4.5rem);
+}
+
+.ew-spaces__title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ew-spaces__note {
+  margin: 0;
+  max-width: 22rem;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.58);
+  text-align: right;
+  text-wrap: pretty;
+}
+
+.ew-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.75rem, 5.5vw, 5rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+.ew-space {
+  display: flex;
+  flex-direction: column;
+}
+
+.ew-space__media {
+  margin: 0 0 1.4rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.2vw, 16px);
+  background: #101010;
+}
+
+.ew-space__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transform: scale(1.01);
+  transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
+}
+
+.ew-space:hover .ew-space__media img {
+  transform: scale(1.045);
+  filter: brightness(1);
+}
+
+.ew-space__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ew-space__title {
+  margin: 0 0 0.8rem;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.ew-space__text {
+  margin: 0 0 1.15rem;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.64);
+  text-wrap: pretty;
+}
+
+.ew-space__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ew-space__details li {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.ew-space__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ew-space__link span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  transition: transform 0.4s var(--aw-ease), border-color 0.35s ease;
+}
+
+.ew-space:hover .ew-space__link,
+.ew-space__link:focus-visible { color: var(--aw-white); }
+
+.ew-space:hover .ew-space__link span { transform: translateX(5px); border-color: var(--aw-white); }
+
+.ew-space:focus-within { outline: none; }
+
+/* --- Otras soluciones ---------------------------------------------------- */
+.ew-other {
+  padding: 0 var(--aw-pad-x) clamp(5rem, 12vh, 8rem);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.ew-other__inner {
+  padding-top: clamp(3rem, 7vh, 4.5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ew-other__title {
+  margin: 0 0 1.75rem;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.ew-other__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ew-other__item {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* --- Cierre -------------------------------------------------------------- */
+.ew-cta {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+  text-align: center;
+}
+
+.ew-cta__eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.ew-cta__title {
+  margin: 0 auto clamp(1.5rem, 3vh, 2rem);
+  max-width: 20ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ew-cta__text {
+  max-width: 32rem;
+  margin: 0 auto clamp(2.25rem, 5vh, 3rem);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.8;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.ew-cta .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+.ew-cta .btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ew-hero__scroll span:last-child { animation: none; }
+}
+
+@media (max-width: 960px) {
+  .ew-spaces__head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .ew-spaces__note { text-align: left; }
+  .ew-other__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .ew-hero__title { font-size: clamp(2.1rem, 9vw, 3.5rem); line-height: 1.02; }
+
+  .ew-intro__row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .ew-label { grid-column: 1 / -1; padding-top: 0; }
+  .ew-intro__lead, .ew-intro__text { grid-column: 1 / -1; }
+
+  .ew-grid { grid-template-columns: 1fr; }
+
+  .ew-other__list { grid-template-columns: 1fr; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body class="aw-page-enter">
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html" aria-current="page">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html" aria-current="page">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ========================================================================
+       PORTADA
+       ======================================================================== -->
+  <section class="ew-hero" data-nav="dark" aria-labelledby="ew-hero-title">
+    <div class="ew-hero__media" aria-hidden="true">
+      <video class="ew-hero__video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/img/espacios-wellness-poster.jpg">
+        <source src="assets/video/espacios-wellness-hero-loop.mp4" type="video/mp4">
+      </video>
+      <span class="ew-hero__veil"></span>
+    </div>
+
+    <div class="ew-hero__inner">
+      <p class="kicker kicker--light">Espacios wellness</p>
+      <h1 class="ew-hero__title" id="ew-hero-title">Espacios que despiertan<br>los sentidos</h1>
+      <p class="ew-hero__sub">Agua, calor, vapor, luz, aroma y acabados. Un recorrido sensorial completo.</p>
+    </div>
+
+    <a class="ew-hero__scroll" href="#ew-intro" aria-label="Descubre más">
+      <span>Descubre más</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+  </section>
+
+  <!-- ========================================================================
+       INTRODUCCIÓN
+       ======================================================================== -->
+  <section class="ew-intro" id="ew-intro" data-nav="light" aria-label="Introducción">
+    <div class="ew-wrap">
+      <div class="ew-intro__row">
+        <h2 class="ew-label">Los seis elementos</h2>
+
+        <p class="ew-intro__lead" data-reveal>
+          Agua, calor, vapor, luz, aroma y acabados. Combinamos los seis elementos
+          del bienestar para crear recorridos sensoriales completos, donde cada
+          espacio prepara el siguiente.
+        </p>
+
+        <p class="ew-intro__text" data-reveal style="--d:.1s">
+          No te pediremos que elijas entre modelos de catálogo: diseñamos cada
+          espacio para el lugar y la experiencia que buscas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       LOS ESPACIOS
+       ======================================================================== -->
+  <section class="ew-spaces" data-nav="dark" aria-labelledby="ew-spaces-title">
+    <div class="ew-wrap">
+      <div class="ew-spaces__head">
+        <div>
+          <p class="kicker kicker--light">Los espacios</p>
+          <h2 class="ew-spaces__title" id="ew-spaces-title" data-reveal>Ocho espacios, un mismo recorrido</h2>
+        </div>
+        <p class="ew-spaces__note" data-reveal style="--d:.1s">
+          Cada espacio tiene su propia temperatura, su propia luz y su propio ritmo.
+          Juntos forman una experiencia completa.
+        </p>
+      </div>
+
+      <div class="ew-grid">
+        <article class="ew-space" data-reveal>
+          <figure class="ew-space__media">
+            <img src="assets/img/proyectos/llop-gris/02.jpg"
+                 alt="Interior de una sauna de madera con bancos y luz cálida"
+                 width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Saunas a medida</h3>
+            <p class="ew-space__text">
+              El calor seco, la madera y el silencio. Un ritual con miles de años
+              de historia, diseñado para tu espacio.
+            </p>
+            <ul class="ew-space__details">
+              <li>Maderas nórdicas</li>
+              <li>Bancos a medida</li>
+              <li>Luz integrada</li>
+              <li>Control WiFi</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal style="--d:.05s">
+          <figure class="ew-space__media">
+            <img src="assets/img/proyectos/llop-gris/04.jpg"
+                 alt="Sala de vapor revestida en piedra clara con bancos"
+                 width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Baños de vapor</h3>
+            <p class="ew-space__text">
+              Humedad al 100 %, una temperatura suave y una atmósfera envolvente
+              que abraza el cuerpo y aquieta la mente.
+            </p>
+            <ul class="ew-space__details">
+              <li>Forma libre</li>
+              <li>Bancos ergonómicos</li>
+              <li>Ducha Kneipp</li>
+              <li>Aromas y luz</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal>
+          <figure class="ew-space__media">
+            <img src="assets/img/hero-2.jpg"
+                 alt="Piscina interior en penumbra con vegetación y luz cálida"
+                 width="1920" height="1446" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">SteamPool</h3>
+            <p class="ew-space__text">
+              Una piscina dentro de un baño de vapor. El vapor a 45–47 °C se
+              encuentra con el agua templada a 36–38 °C. Un templo para los sentidos.
+            </p>
+            <ul class="ew-space__details">
+              <li>45–47 °C · 100 % humedad</li>
+              <li>Agua a 36–38 °C</li>
+              <li>Concepto pionero</li>
+              <li>Gestión con IA</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal style="--d:.05s">
+          <figure class="ew-space__media">
+            <img src="assets/img/proyectos/llop-gris/05.jpg"
+                 alt="Cabina de sal con pared iluminada y tumbona"
+                 width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Cabinas de sal</h3>
+            <p class="ew-space__text">
+              Paredes de sal del Himalaya retroiluminadas y un microclima suave.
+              Un espacio para respirar despacio, rodeado de luz y calma.
+            </p>
+            <ul class="ew-space__details">
+              <li>Sal retroiluminada</li>
+              <li>Haloterapia</li>
+              <li>Calefactor Rocher</li>
+              <li>Tumbonas térmicas</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal>
+          <figure class="ew-space__media">
+            <img src="assets/img/hero-5.jpg"
+                 alt="Duchas de pared en piedra con chorros de agua"
+                 width="1920" height="1440" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Templos de duchas</h3>
+            <p class="ew-space__text">
+              La ducha deja de ser un trámite para convertirse en una experiencia.
+              Agua que cambia de forma, de temperatura y de color.
+            </p>
+            <ul class="ew-space__details">
+              <li>Secuencias bitérmicas</li>
+              <li>Lluvia tropical</li>
+              <li>Agua nebulizada</li>
+              <li>Aromas y cromoterapia</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal style="--d:.05s">
+          <figure class="ew-space__media">
+            <img src="assets/img/proyectos/llop-gris/06.jpg"
+                 alt="Detalle de pared en piedra clara en una zona de contraste"
+                 width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Fuentes de hielo</h3>
+            <p class="ew-space__text">
+              El contraste más intenso, convertido en escultura. El hielo cierra
+              los poros, tonifica y despierta el cuerpo después del calor.
+            </p>
+            <ul class="ew-space__details">
+              <li>Acero inoxidable</li>
+              <li>Iluminación LED</li>
+              <li>Hielo siempre a punto</li>
+              <li>Pared o de pie</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal>
+          <figure class="ew-space__media">
+            <img src="assets/img/proyectos/llop-gris/09.jpg"
+                 alt="Bancos y tumbonas de madera integrados en una zona de descanso"
+                 width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Tumbonas y bancos térmicos</h3>
+            <p class="ew-space__text">
+              El descanso también se diseña. Entre un espacio y otro, el cuerpo
+              encuentra su temperatura y prolonga la calma.
+            </p>
+            <ul class="ew-space__details">
+              <li>Tumbona Oasis</li>
+              <li>Bancos calefactados</li>
+              <li>30–37 °C</li>
+              <li>Porexpur a medida</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="ew-space" data-reveal style="--d:.05s">
+          <figure class="ew-space__media">
+            <img src="assets/img/proyectos/casa-serras/cover.jpg"
+                 alt="Sala interior de descanso con tumbonas junto a la piscina"
+                 width="1600" height="1200" loading="lazy" decoding="async">
+          </figure>
+          <div class="ew-space__body">
+            <h3 class="ew-space__title">Cabinas de tratamiento e hidroterapia</h3>
+            <p class="ew-space__text">
+              El lugar más íntimo del spa, pensado para quien recibe el tratamiento
+              y para quien lo da.
+            </p>
+            <ul class="ew-space__details">
+              <li>Camillas eléctricas</li>
+              <li>Hidroterapia</li>
+              <li>Mobiliario de cabina</li>
+              <li>Vestuarios y taquillas</li>
+            </ul>
+            <a class="ew-space__link" href="espacios-wellness-saunas.html">Descubrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       OTRAS SOLUCIONES
+       ======================================================================== -->
+  <section class="ew-other" aria-labelledby="ew-other-title">
+    <div class="ew-wrap">
+      <div class="ew-other__inner">
+        <h2 class="ew-other__title" id="ew-other-title" data-reveal>Otras soluciones</h2>
+        <ul class="ew-other__list">
+          <li class="ew-other__item" data-reveal>Cabinas de infrarrojos</li>
+          <li class="ew-other__item" data-reveal style="--d:.05s">Caminos de sensaciones y pediluvios</li>
+          <li class="ew-other__item" data-reveal style="--d:.1s">Cabinas de hielo y nieve</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CIERRE
+       ======================================================================== -->
+  <section class="ew-cta" data-nav="light" aria-labelledby="ew-cta-title">
+    <p class="ew-cta__eyebrow">Siguiente paso</p>
+
+    <h2 class="ew-cta__title" id="ew-cta-title">Hablemos de tu proyecto</h2>
+
+    <p class="ew-cta__text">
+      Cuéntanos qué imaginas. Nosotros nos encargamos del resto.
+    </p>
+
+    <a class="btn btn--dark" href="contacto.html">
+      Contactar
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 1. NAVBAR ------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* 2. MENÚ MÓVIL --------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* 3. SELECTOR DE IDIOMA (demo) ----------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* 4. APARICIÓN DE BLOQUES ---------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* 5. PIE — wordmark y newsletter --------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var video = document.querySelector(".ew-hero__video");
+  if (!video) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var sync = function () {
+    if (reduce.matches || document.hidden) { video.pause(); return; }
+    var played = video.play();
+    if (played && typeof played.catch === "function") played.catch(function () {});
+  };
+  sync();
+  if (reduce.addEventListener) reduce.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+})();
+</script>
+</body>
+</html>

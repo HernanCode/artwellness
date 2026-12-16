@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 
-<title>Proyectos de spa y wellness | ArtWellness</title>
-<meta name="description" content="Spas, piscinas y circuitos termales diseñados y construidos llave en mano. Proyectos singulares para hoteles, thalassos y viviendas privadas en Andorra, España y el Caribe.">
+<title>Proyectos de spa, wellness y piscinas | ArtWellness</title>
+<meta name="description" content="Hoteles, thalassos, clubs deportivos y residencias exclusivas. Descubre los proyectos wellness que hemos diseñado y desarrollado llave en mano.">
 
 <!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
      Son las únicas dependencias externas. -->
@@ -22,80 +22,160 @@
 /* ==========================================================================
    PROYECTOS — listado
    --------------------------------------------------------------------------
-   Paleta oficial: negro, blanco y su escala de grises.
-   Las fotografías van en color; toda la interfaz de marca va en B/N.
+   Hero full screen · Introducción · Filtros · Rejilla editorial · Otros · CTA
    ========================================================================== */
 
 /* --- Portada ------------------------------------------------------------- */
 .p-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: min(82svh, 820px);
-  padding: calc(var(--aw-nav-h) + clamp(4rem, 10vh, 7rem)) var(--aw-pad-x) clamp(3rem, 7vh, 5rem);
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(6.5rem, 15vh, 9rem);
   overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-black);
+  text-align: center;
 }
 
 .p-hero__media {
   position: absolute;
   inset: 0;
+  z-index: -2;
 }
 
 .p-hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 55%;
+  object-position: center 50%;
+  filter: brightness(0.72);
 }
 
 .p-hero__veil {
   position: absolute;
   inset: 0;
+  z-index: -1;
   background:
     linear-gradient(180deg,
-      rgba(0, 0, 0, 0.62) 0%,
-      rgba(0, 0, 0, 0.14) 30%,
-      rgba(0, 0, 0, 0.5) 62%,
-      rgba(0, 0, 0, 0.9) 100%);
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.25) 42%,
+      rgba(0, 0, 0, 0.48) 72%,
+      rgba(0, 0, 0, 0.65) 88%,
+      var(--aw-black) 100%),
+    rgba(0, 0, 0, 0.35);
 }
 
 .p-hero__inner {
   position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 60rem;
-  margin: 0 auto;
-  text-align: center;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.p-hero__kicker {
+  justify-content: center;
+  margin: 0 0 clamp(1.25rem, 2.5vh, 1.75rem);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .p-hero__title {
-  margin: 0;
+  margin: 0 auto;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.6rem, 6.6vw, 6.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: var(--aw-display);
+  line-height: 1;
+  letter-spacing: -0.025em;
   color: var(--aw-white);
   text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-.p-hero__title em { font-style: normal; }
-
-.p-hero__lead {
-  max-width: 32rem;
-  margin: clamp(1.5rem, 3vh, 2.25rem) auto 0;
+.p-hero__sub {
+  max-width: 30rem;
+  margin: clamp(1.15rem, 2.4vh, 1.65rem) auto 0;
   font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.76);
-  text-wrap: pretty;
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.p-hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 4.5vh, 3rem);
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translateX(-50%);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.p-hero__scroll:hover,
+.p-hero__scroll:focus-visible { color: var(--aw-white); }
+
+.p-hero__scroll span:last-child {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1;
+  animation: p-scroll-cue 2s ease-in-out infinite;
+}
+
+@keyframes p-scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* --- Introducción -------------------------------------------------------- */
+.p-intro {
+  padding: clamp(4.5rem, 10vh, 7rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+  text-align: center;
+}
+
+.p-intro__text {
+  max-width: 56rem;
+  margin: 0 auto;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 /* --- Filtros ------------------------------------------------------------- */
 .p-filters {
+  padding: 0 var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.p-filters__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(1.5rem, 4vw, 3rem);
-  padding: clamp(1.75rem, 3.5vh, 2.5rem) var(--aw-pad-x);
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vh, 2.5rem) 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -162,14 +242,17 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.42);
 }
 
 /* --- Rejilla editorial --------------------------------------------------- */
 .p-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(2.5rem, 6vh, 5rem) clamp(1.5rem, 3vw, 4rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
   padding: clamp(3.5rem, 8vh, 6rem) var(--aw-pad-x) clamp(5rem, 12vh, 9rem);
 }
 
@@ -182,108 +265,125 @@
 
 .p-card[hidden] { display: none; }
 
-.p-card--a { grid-column: 1 / span 7; }
-.p-card--b { grid-column: 8 / span 5; margin-top: clamp(3rem, 10vh, 8rem); }
-.p-card--c { grid-column: 1 / span 5; }
-.p-card--d { grid-column: 7 / span 6; margin-top: clamp(2rem, 7vh, 5rem); }
-.p-card--e { grid-column: 3 / span 8; margin-top: clamp(2rem, 9vh, 6.5rem); }
+.p-card--featured { grid-column: 1 / -1; }
 
 .p-card__media {
   position: relative;
   margin: 0;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: clamp(10px, 1.2vw, 16px);
   background: #101010;
+}
+
+.p-card--featured .p-card__media {
+  aspect-ratio: 16 / 9;
 }
 
 .p-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
+  transform: scale(1.01);
+  filter: brightness(0.92);
   transition: transform 1.3s var(--aw-ease), filter 0.8s ease;
-  filter: brightness(0.94);
 }
-
-.p-card--a .p-card__media { aspect-ratio: 4 / 3; }
-.p-card--b .p-card__media { aspect-ratio: 3 / 4; }
-.p-card--c .p-card__media { aspect-ratio: 4 / 5; }
-.p-card--d .p-card__media { aspect-ratio: 5 / 4; }
-.p-card--e .p-card__media { aspect-ratio: 16 / 9; }
-
-.p-card--d .p-card__media img { object-position: center 42%; }
 
 .p-card__body {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-top: 1.15rem;
-  margin-top: 1.15rem;
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.p-card__meta {
+  margin: 0 0 0.55rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
 }
 
 .p-card__name {
   margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
-  line-height: 1.1;
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.p-card__meta {
-  margin: 0.55rem 0 0;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+.p-card--featured .p-card__name {
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
 }
 
 .p-card__go {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 0.2rem;
-  margin-top: 0.35rem;
+  gap: 0.6rem;
+  margin-bottom: 0.15rem;
   font-family: "Manrope", sans-serif;
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.6);
   white-space: nowrap;
-  transition: color 0.35s ease, border-color 0.35s ease;
+  transition: color 0.35s ease;
 }
 
 .p-card__go span {
-  display: inline-block;
-  transition: transform 0.4s var(--aw-ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  transition: transform 0.4s var(--aw-ease), border-color 0.35s ease;
 }
 
 .p-card:hover .p-card__media img {
-  transform: scale(1.055);
+  transform: scale(1.05);
   filter: brightness(1);
 }
 
 .p-card:hover .p-card__go,
-.p-card:focus-visible .p-card__go {
-  color: var(--aw-white);
-  border-color: rgba(255, 255, 255, 0.7);
-}
+.p-card:focus-visible .p-card__go { color: var(--aw-white); }
 
-.p-card:hover .p-card__go span { transform: translateX(5px); }
+.p-card:hover .p-card__go span { transform: translateX(5px); border-color: var(--aw-white); }
 
 .p-card:focus-visible {
   outline: 2px solid var(--aw-white);
   outline-offset: 8px;
 }
 
+.p-empty {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 var(--aw-pad-x) clamp(4rem, 10vh, 7rem);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.p-empty[hidden] { display: none; }
+
 /* --- Otros proyectos ----------------------------------------------------- */
 .p-others {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
   padding: 0 var(--aw-pad-x) clamp(5rem, 12vh, 9rem);
 }
 
@@ -311,7 +411,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.42);
   text-align: right;
 }
 
@@ -344,13 +444,13 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.36);
   white-space: nowrap;
 }
 
 /* --- Cierre de la página ------------------------------------------------- */
 .p-cta {
-  padding: clamp(4.5rem, 11vh, 8rem) var(--aw-pad-x);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
   background: var(--aw-mint);
   color: var(--aw-grey-900);
   text-align: center;
@@ -371,13 +471,11 @@
   max-width: 20ch;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.4rem, 5.6vw, 4.75rem);
-  line-height: 1;
+  font-size: var(--aw-display);
+  line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-
-.p-cta__title em { font-style: normal; }
 
 .p-cta__text {
   max-width: 32rem;
@@ -393,46 +491,40 @@
 .btn:hover .btn__arrow { transform: translateX(5px); }
 
 /* --- Responsive ---------------------------------------------------------- */
-@media (max-width: 1024px) {
-  .p-grid { gap: clamp(2rem, 5vh, 3.5rem) 1.5rem; }
-
-  .p-card--c { grid-column: 1 / span 6; }
-  .p-card--d { grid-column: 7 / span 6; margin-top: 0; }
-  .p-card--e { grid-column: 2 / span 10; }
+@media (prefers-reduced-motion: reduce) {
+  .p-hero__scroll span:last-child { animation: none; }
 }
 
 @media (max-width: 760px) {
-  .p-hero {
-    min-height: 72svh;
-    padding-bottom: 2.5rem;
+  .p-hero__title {
+    font-size: clamp(2.1rem, 9vw, 3.5rem);
+    line-height: 1.02;
   }
 
-  .p-hero__media img { object-position: center 50%; }
+  .p-intro__text {
+    font-size: clamp(1.3rem, 5.4vw, 1.75rem);
+    line-height: 1.45;
+  }
 
-  .p-filters {
+  .p-filters__inner {
     flex-direction: column;
     align-items: stretch;
     gap: 1rem;
-    padding-top: 1.25rem;
-    padding-bottom: 1.25rem;
+    padding-top: 1.35rem;
+    padding-bottom: 1.35rem;
   }
 
   .p-filters__count { display: none; }
 
   .p-grid {
-    display: block;
-    padding-top: 2.5rem;
+    grid-template-columns: 1fr;
+    padding-top: 2.75rem;
   }
 
-  .p-card { margin: 0 0 3rem; }
+  .p-card--featured .p-card__media,
+  .p-card__media { aspect-ratio: 4 / 3; }
 
-  .p-card--a .p-card__media,
-  .p-card--b .p-card__media,
-  .p-card--c .p-card__media,
-  .p-card--d .p-card__media,
-  .p-card--e .p-card__media { aspect-ratio: 4 / 3; }
-
-  .p-card__body { padding-top: 0.9rem; margin-top: 0.9rem; }
+  .p-card__body { align-items: flex-start; }
 
   .p-card__go { display: none; }
 
@@ -440,14 +532,68 @@
   .p-others__note { text-align: left; }
 
   .p-others__list { grid-template-columns: 1fr; }
-
-  .p-others__item { grid-template-columns: 1fr auto; gap: 0.75rem; }
 }
 
 @media (max-width: 420px) {
   .p-others__loc { display: none; }
   .p-others__item { grid-template-columns: 1fr; }
 }
+
+/* --- Enlaces a landings por sector --------------------------------------- */
+.p-sectors {
+  padding: 0 var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.p-sectors__inner {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vh, 2.5rem) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.p-sectors__label {
+  margin: 0 0 1rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.p-sectors__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p-sectors__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.p-sectors__list a:hover {
+  color: var(--aw-white);
+  border-color: var(--aw-white);
+}
+
 </style>
 
 <noscript>
@@ -457,7 +603,7 @@
 </noscript>
 </head>
 
-<body>
+<body class="aw-page-enter">
 
 <!-- ==========================================================================
      NAVBAR
@@ -537,7 +683,7 @@
   <!-- ========================================================================
        PORTADA
        ======================================================================== -->
-  <header class="p-hero">
+  <section class="p-hero" data-nav="dark" aria-labelledby="p-hero-title">
     <div class="p-hero__media" aria-hidden="true">
       <img src="assets/img/proyectos/hero.jpg"
            alt="" width="2200" height="1650" fetchpriority="high" decoding="async">
@@ -545,30 +691,43 @@
     </div>
 
     <div class="p-hero__inner">
-      <h1 class="p-hero__title">
-        Proyectos que no<br> <em>se repiten</em>.
-      </h1>
-
-      <p class="p-hero__lead">
-        Hoteles, thalassos y viviendas privadas. Cada uno con su propio clima,
-        su propia luz y su propia manera de entender el bienestar.
-      </p>
+      <p class="kicker kicker--light p-hero__kicker">Proyectos</p>
+      <h1 class="p-hero__title" id="p-hero-title">Proyectos que<br>nos definen</h1>
+      <p class="p-hero__sub">Hoteles, thalassos, clubs y residencias exclusivas.</p>
     </div>
-  </header>
+
+    <a class="p-hero__scroll" href="#intro" aria-label="Descubre más">
+      <span>Descubre más</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+  </section>
+
+  <!-- ========================================================================
+       INTRODUCCIÓN
+       ======================================================================== -->
+  <section class="p-intro" id="intro" data-nav="light" aria-label="Introducción">
+    <p class="p-intro__text" data-reveal>
+      Cada proyecto es único porque cada cliente lo es. Aquí no encontrarás
+      soluciones estándar, sino espacios pensados desde cero para un lugar,
+      una forma de vivir y una experiencia concreta.
+    </p>
+  </section>
 
   <!-- ========================================================================
        FILTROS
        ======================================================================== -->
   <div class="p-filters" data-nav="dark">
-    <ul class="p-filters__list">
-      <li><button class="p-filter" type="button" data-filter="todos" aria-pressed="true">Todos</button></li>
-      <li><button class="p-filter" type="button" data-filter="hotel" aria-pressed="false">Hoteles y resorts</button></li>
-      <li><button class="p-filter" type="button" data-filter="residencial" aria-pressed="false">Residencial</button></li>
-      <li><button class="p-filter" type="button" data-filter="thalasso" aria-pressed="false">Thalassos y balnearios</button></li>
-      <!-- TODO: filtro «Clubs deportivos» cuando haya proyectos publicables -->
-    </ul>
+    <div class="p-filters__inner">
+      <ul class="p-filters__list">
+        <li><button class="p-filter" type="button" data-filter="todos" aria-pressed="true">Todos</button></li>
+        <li><button class="p-filter" type="button" data-filter="hotel" aria-pressed="false">Hoteles y resorts</button></li>
+        <li><button class="p-filter" type="button" data-filter="residencial" aria-pressed="false">Residencial</button></li>
+        <li><button class="p-filter" type="button" data-filter="thalasso" aria-pressed="false">Thalassos y balnearios</button></li>
+        <li><button class="p-filter" type="button" data-filter="club" aria-pressed="false">Clubs deportivos</button></li>
+      </ul>
 
-    <p class="p-filters__count" aria-live="polite">5 proyectos</p>
+      <p class="p-filters__count" aria-live="polite">5 proyectos</p>
+    </div>
   </div>
 
   <!-- ========================================================================
@@ -576,7 +735,7 @@
        ======================================================================== -->
   <section class="p-grid" aria-label="Proyectos">
 
-    <a class="p-card p-card--a" href="llop-gris.html" data-type="hotel" data-reveal>
+    <a class="p-card p-card--featured" href="llop-gris.html" data-type="hotel" data-reveal>
       <figure class="p-card__media">
         <img src="assets/img/proyectos/llop-gris/cover.jpg"
              alt="Piscina interior del spa Moixaina, con cuello de cisne y bóvedas de piedra"
@@ -584,14 +743,14 @@
       </figure>
       <div class="p-card__body">
         <div>
-          <h2 class="p-card__name">Llop Gris · Spa Moixaina</h2>
           <p class="p-card__meta">El Tarter, Andorra — Hotel</p>
+          <h2 class="p-card__name">Llop Gris · Spa Moixaina</h2>
         </div>
         <span class="p-card__go">Ver proyecto <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <a class="p-card p-card--b" href="casa-serras.html" data-type="hotel" data-reveal style="--d: .08s">
+    <a class="p-card" href="casa-serras.html" data-type="hotel" data-reveal style="--d: .05s">
       <figure class="p-card__media">
         <img src="assets/img/proyectos/casa-serras/cover.jpg"
              alt="Piscina interior de Casa Serras con tumbonas junto al agua"
@@ -599,14 +758,14 @@
       </figure>
       <div class="p-card__body">
         <div>
-          <h2 class="p-card__name">Hotel Casa Serras</h2>
           <p class="p-card__meta">Andorra la Vella — Hotel</p>
+          <h2 class="p-card__name">Hotel Casa Serras</h2>
         </div>
         <span class="p-card__go">Ver proyecto <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <a class="p-card p-card--c" href="caldea.html" data-type="thalasso" data-reveal>
+    <a class="p-card" href="caldea.html" data-type="thalasso" data-reveal style="--d: .1s">
       <figure class="p-card__media">
         <img src="assets/img/proyectos/caldea/cover.jpg"
              alt="Sala termal de Caldea con piscina, piedra y vegetación"
@@ -614,14 +773,14 @@
       </figure>
       <div class="p-card__body">
         <div>
-          <h2 class="p-card__name">Caldea</h2>
           <p class="p-card__meta">Andorra la Vella — Thalasso</p>
+          <h2 class="p-card__name">Caldea</h2>
         </div>
         <span class="p-card__go">Ver proyecto <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <a class="p-card p-card--d" href="costa-adeje.html" data-type="hotel" data-reveal style="--d: .08s">
+    <a class="p-card" href="costa-adeje.html" data-type="hotel" data-reveal style="--d: .05s">
       <figure class="p-card__media">
         <img src="assets/img/proyectos/costa-adeje/cover.jpg"
              alt="Piscina del spa de Hovima Cool Costa Adeje, iluminada en azul"
@@ -629,14 +788,14 @@
       </figure>
       <div class="p-card__body">
         <div>
-          <h2 class="p-card__name">Hovima Cool Costa Adeje</h2>
           <p class="p-card__meta">Costa Adeje, Tenerife — Hotel</p>
+          <h2 class="p-card__name">Hovima Cool Costa Adeje</h2>
         </div>
         <span class="p-card__go">Ver proyecto <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <a class="p-card p-card--e" href="arbre-del-tarter.html" data-type="residencial" data-reveal>
+    <a class="p-card" href="arbre-del-tarter.html" data-type="residencial" data-reveal style="--d: .1s">
       <figure class="p-card__media">
         <img src="assets/img/proyectos/arbre-del-tarter/cover.jpg"
              alt="Sauna de madera de una vivienda privada en el Tarter"
@@ -644,14 +803,29 @@
       </figure>
       <div class="p-card__body">
         <div>
-          <h2 class="p-card__name">Arbres del Tarter</h2>
           <p class="p-card__meta">El Tarter, Andorra — Residencial</p>
+          <h2 class="p-card__name">Arbres del Tarter</h2>
         </div>
         <span class="p-card__go">Ver proyecto <span aria-hidden="true">→</span></span>
       </div>
     </a>
 
   </section>
+
+  <p class="p-empty" hidden>Todavía no hay proyectos publicados en esta categoría.</p>
+
+  <!-- Enlaces a landings SEO por sector -->
+  <nav class="p-sectors" aria-label="Proyectos por sector">
+    <div class="p-sectors__inner">
+      <p class="p-sectors__label">Proyectos por sector</p>
+      <ul class="p-sectors__list">
+        <li><a href="proyectos-spa-para-hoteles-resorts.html">Hoteles y resorts</a></li>
+        <li><a href="proyectos-balnearios-centros-termales.html">Thalassos y balnearios</a></li>
+        <li><a href="proyectos-gimnasios-centros-deportivos.html">Clubs deportivos</a></li>
+        <li><a href="proyectos-wellness-residencial-lujo.html">Residencial</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- ========================================================================
        OTROS PROYECTOS
@@ -684,9 +858,7 @@
   <section class="p-cta" data-nav="light" aria-labelledby="p-cta-title">
     <p class="p-cta__eyebrow">Siguiente paso</p>
 
-    <h2 class="p-cta__title" id="p-cta-title">
-      ¿Tienes un proyecto<br> <em>en mente</em>?
-    </h2>
+    <h2 class="p-cta__title" id="p-cta-title">¿Tienes un proyecto<br>en mente?</h2>
 
     <p class="p-cta__text">
       Cuéntanos qué espacio tienes y qué quieres que ocurra en él.
@@ -725,6 +897,7 @@
         <li><a href="que-hacemos.html">Qué hacemos</a></li>
         <li><a href="piscinas.html">Piscinas</a></li>
         <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="profesionales.html">Profesionales</a></li>
       </ul>
@@ -885,6 +1058,7 @@
   var filters = Array.prototype.slice.call(document.querySelectorAll(".p-filter"));
   var cards = Array.prototype.slice.call(document.querySelectorAll(".p-card"));
   var count = document.querySelector(".p-filters__count");
+  var empty = document.querySelector(".p-empty");
 
   function applyFilter(value) {
     var shown = 0;
@@ -909,6 +1083,8 @@
     if (count) {
       count.textContent = shown + (shown === 1 ? " proyecto" : " proyectos");
     }
+
+    if (empty) empty.hidden = shown !== 0;
   }
 
   filters.forEach(function (button) {

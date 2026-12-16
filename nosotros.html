@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 
-<title>Nosotros · Más de 20 años creando emociones | ArtWellness</title>
+<title>Sobre ArtWellness | Más de 20 años creando espacios wellness</title>
 <meta name="description" content="Más de veinte años diseñando y construyendo spas, piscinas y espacios de bienestar. Equipo propio en Barcelona y Andorra, del primer boceto a la última pieza.">
 
 <!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
@@ -29,73 +29,62 @@
 
 /* --- Portada ------------------------------------------------------------- */
 .a-hero {
-  display: flex;
-  align-items: flex-end;
-  min-height: min(80svh, 780px);
-  padding: calc(var(--aw-nav-h) + clamp(5rem, 12vh, 8rem)) var(--aw-pad-x) clamp(3rem, 8vh, 5rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: 92svh;
+  padding: calc(var(--aw-nav-h) + clamp(3.5rem, 8vh, 5.5rem)) var(--aw-pad-x) clamp(3.5rem, 8vh, 5.5rem);
   background: var(--aw-mint);
   color: var(--aw-grey-900);
 }
 
 .a-hero__inner {
+  grid-column: 1 / span 7;
   width: 100%;
-  max-width: 64rem;
+}
+
+.a-hero__kicker {
+  margin: 0 0 clamp(1.25rem, 2.5vh, 1.75rem);
+  color: var(--aw-grey-700);
 }
 
 .a-hero__title {
   margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.7rem, 6.6vw, 6.75rem);
-  line-height: 0.96;
+  font-size: var(--aw-display);
+  line-height: 0.95;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.a-hero__title .script {
-  font-family: inherit;
-  font-style: normal;
-  font-size: 1em;
-  line-height: inherit;
-  letter-spacing: inherit;
-}
-
 .a-hero__lead {
-  max-width: 34rem;
-  margin: clamp(1.75rem, 4vh, 2.5rem) 0 0;
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  max-width: 31rem;
+  margin: clamp(1.5rem, 3.5vh, 2.25rem) 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.85;
   color: var(--aw-grey-700);
   text-wrap: pretty;
 }
 
-/* --- Banda de imagen ----------------------------------------------------- */
-.a-band {
-  position: relative;
-  height: clamp(320px, 56vh, 620px);
+.a-hero__media {
+  grid-column: 8 / span 5;
   margin: 0;
   overflow: hidden;
-  background: #0d0d0d;
+  border-radius: clamp(12px, 1.4vw, 20px);
+  background: #101010;
+  aspect-ratio: 4 / 5;
+  max-height: 68svh;
 }
 
-.a-band img {
+.a-hero__media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
-}
-
-.a-band__caption {
-  position: absolute;
-  left: var(--aw-pad-x);
-  bottom: clamp(1rem, 2.5vh, 1.75rem);
-  font-family: "Manrope", sans-serif;
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
+  filter: brightness(0.95);
 }
 
 /* --- Historia ------------------------------------------------------------ */
@@ -465,6 +454,20 @@
 
 /* --- Responsive ---------------------------------------------------------- */
 @media (max-width: 1024px) {
+  .a-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 2.5rem;
+  }
+
+  .a-hero__inner,
+  .a-hero__media { grid-column: 1 / -1; }
+
+  .a-hero__media {
+    aspect-ratio: 16 / 10;
+    max-height: 48svh;
+  }
+
   .a-history__lead,
   .a-history__cols { grid-column: 4 / span 9; }
 
@@ -492,11 +495,13 @@
 
 @media (max-width: 760px) {
   .a-hero {
-    min-height: 64svh;
-    padding-bottom: 2.5rem;
+    padding-top: calc(var(--aw-nav-h) + 2.5rem);
+    padding-bottom: 2.75rem;
   }
 
-  .a-hero__title { font-size: clamp(2.2rem, 11vw, 3.25rem); }
+  .a-hero__title { font-size: clamp(2.2rem, 11vw, 3.25rem); line-height: 0.98; }
+
+  .a-hero__media { aspect-ratio: 4 / 3; max-height: 42svh; }
 
   .a-history__row { grid-template-columns: 1fr; gap: 0.75rem; }
 
@@ -507,8 +512,6 @@
 
   .a-history__lead,
   .a-history__cols { grid-column: 1 / -1; }
-
-  .a-band { height: 44svh; }
 
   .a-stats__grid { grid-template-columns: 1fr; gap: 1.5rem; }
 
@@ -544,7 +547,7 @@
 </noscript>
 </head>
 
-<body>
+<body class="aw-page-enter">
 
 <!-- ==========================================================================
      NAVBAR
@@ -626,27 +629,22 @@
        ======================================================================== -->
   <header class="a-hero" data-nav="light">
     <div class="a-hero__inner">
+      <p class="kicker a-hero__kicker">Nosotros</p>
       <h1 class="a-hero__title">
-        Más de 20 años<br> creando <em class="script">emociones</em>.
+        Más de 20 años<br>creando emociones.
       </h1>
-
       <p class="a-hero__lead">
-        Empezamos dibujando una sauna en Barcelona. Hoy proyectamos spas
-        completos en España, Andorra y el Caribe, con el mismo equipo que los
-        construye.
+        Una sauna dibujada en Barcelona y una idea: emocionar. Hoy, proyectos
+        integrales llave en mano en España, Andorra y fuera de nuestras fronteras.
       </p>
     </div>
-  </header>
 
-  <!-- ========================================================================
-       BANDA — material y oficio
-       ======================================================================== -->
-  <figure class="a-band">
-    <img src="assets/img/nosotros/band.jpg"
-         alt="Detalle de madera y cubo de sauna, con la luz cálida de la bancada"
-         width="2000" height="1500" loading="lazy" decoding="async">
-    <figcaption class="a-band__caption">Madera, piedra, agua y luz</figcaption>
-  </figure>
+    <figure class="a-hero__media">
+      <img src="assets/img/nosotros/band.jpg"
+           alt="Detalle de madera y luz cálida en el interior de una sauna"
+           width="2000" height="1500" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
 
   <!-- ========================================================================
        HISTORIA
@@ -656,21 +654,22 @@
       <h2 class="a-label" id="a-history-title">Historia</h2>
 
       <p class="a-history__lead">
-        Una sauna dibujada en Barcelona. Veinte años después, proyectos
-        llave en mano en tres países.
+        Todo empezó en 1999, cuando nuestro fundador dibujó su primera sauna en
+        Barcelona con una idea: emocionar.
       </p>
 
       <div class="a-history__cols">
         <p>
-          Empezamos con una sauna. Después llegaron los baños de vapor, las
-          piscinas, los circuitos completos y los spas de hotel. Hoy hacemos
-          proyectos llave en mano: del primer boceto a la última pieza, sin
-          delegar en terceros lo que hemos prometido.
+          Desde 2005, los mejores constructores de piscinas y spas confiaron en
+          nosotros para hacer lo que nadie más sabía hacer. Hoy trabajamos también
+          directamente con hoteles, promotores y particulares, desarrollando
+          proyectos integrales llave en mano en toda España, Andorra y fuera de
+          nuestras fronteras.
         </p>
         <p>
-          Seguimos siendo el mismo equipo. Quien dibuja conoce la sala técnica y
-          quien instala ha estado en la obra desde el primer plano. Por eso los
-          proyectos difíciles no nos asustan: los estudiamos.
+          Lo que no ha cambiado es nuestra esencia: un espíritu inconformista, que
+          busca enriquecer el wellness tradicional con experiencias nuevas, y la
+          convicción de que cada cliente merece un proyecto único.
         </p>
       </div>
     </div>
@@ -708,34 +707,30 @@
 
     <div class="a-philosophy__list">
       <article class="a-idea">
-        <h3 class="a-idea__name">El bienestar se diseña</h3>
+        <h3 class="a-idea__name">El bienestar también se diseña</h3>
         <p class="a-idea__text">
-          No es un extra al final. Se decide con la estructura, la luz y el agua,
-          igual que una escalera o una ventana.
+          Cada decisión de diseño, arquitectura y planificación cambia la experiencia.
         </p>
       </article>
 
       <article class="a-idea">
-        <h3 class="a-idea__name">Espacios que despiertan sentidos</h3>
+        <h3 class="a-idea__name">Espacios que despiertan los sentidos</h3>
         <p class="a-idea__text">
-          El recorrido, la temperatura y el sonido importan tanto como el
-          material. Un spa se recorre con el cuerpo, no con la vista.
+          Recorridos completos donde todo tiene un porqué.
         </p>
       </article>
 
       <article class="a-idea">
         <h3 class="a-idea__name">Materiales que inspiran sensaciones</h3>
         <p class="a-idea__text">
-          Maderas, piedra y agua elegidas por lo que hacen sentir al tocarlas,
-          no por lo que ocupan en un catálogo.
+          Texturas, acabados y materiales elegidos uno a uno.
         </p>
       </article>
 
       <article class="a-idea">
         <h3 class="a-idea__name">Un servicio que va más allá</h3>
         <p class="a-idea__text">
-          Del primer plano al último ajuste. Y después, el mantenimiento y las
-          piezas, cuando el spa ya lleva años en marcha.
+          Acompañamiento integral y equipo especializado.
         </p>
       </article>
     </div>
@@ -751,8 +746,9 @@
       </h2>
 
       <p class="a-sustain__lead">
-        Un spa consume agua y energía. Trabajamos para que lo haga lo menos
-        posible, sin que se note al entrar.
+        Ampliar el mundo del wellness no tiene sentido si no se hace con respeto
+        por la naturaleza. Por eso diseñamos cada proyecto pensando también en el
+        agua, en la energía y en los materiales.
       </p>
     </div>
 
@@ -760,24 +756,28 @@
       <li class="a-sustain__item" data-reveal>
         <h3 class="a-sustain__name">Agua</h3>
         <p class="a-sustain__text">
-          Piscinas estancas, filtración AFM de 0,1 micras e hidrólisis salina:
-          menos producto químico, menos pérdidas y el agua más estable.
+          Piscinas estancas y sin fugas. Filtración de velocidad variable con AFM,
+          capaz de retener partículas de 0,1 micras, y tratamiento por hidrólisis
+          salina, que produce de forma natural peróxido de hidrógeno, ozono y cloro
+          natural: un agua impecable con menos productos químicos.
         </p>
       </li>
 
       <li class="a-sustain__item" data-reveal style="--d:.06s">
         <h3 class="a-sustain__name">Energía</h3>
         <p class="a-sustain__text">
-          Porexpur como aislante, cubiertas que retienen el calor y gestión
-          inteligente para que el spa no trabaje cuando no hay nadie.
+          Nuestros vasos en Porexpur son un gran aislante térmico: mantienen la
+          temperatura del agua (fría o caliente) con un ahorro importante de
+          suministros. A ello se suman la gestión inteligente de los equipos y las
+          cubiertas, para consumir solo lo necesario.
         </p>
       </li>
 
       <li class="a-sustain__item" data-reveal style="--d:.12s">
         <h3 class="a-sustain__name">Materiales</h3>
         <p class="a-sustain__text">
-          Maderas certificadas e inox reciclable, elegidos para durar décadas y
-          no temporadas.
+          Maderas de origen certificado, acero inoxidable reciclable y materiales
+          elegidos para durar. No hacemos saunas con madera de palé.
         </p>
       </li>
     </ul>
@@ -790,12 +790,13 @@
   <section class="a-team" data-nav="light" aria-labelledby="a-team-title">
     <div class="a-team__head">
       <h2 class="a-team__title" id="a-team-title">
-        Veinte personas,<br> seis departamentos.
+        Las personas detrás de cada proyecto
       </h2>
 
       <p class="a-team__lead">
-        Un mismo equipo del primer plano a la última revisión. Sin
-        subcontratar lo que se promete.
+        Arquitectos, interioristas, ingenieros, técnicos especialistas y un equipo
+        comercial y de gestión, más de 20 personas que ponen el rigor y la pasión
+        en cada reto.
       </p>
     </div>
 
@@ -804,7 +805,7 @@
       <li class="a-team__item">Administración</li>
       <li class="a-team__item">Operaciones, logística y compras</li>
       <li class="a-team__item">Departamento técnico</li>
-      <li class="a-team__item">Departamento comercial</li>
+      <li class="a-team__item">Dirección comercial</li>
       <li class="a-team__item">Departamento de proyectos</li>
     </ul>
   </section>
@@ -815,13 +816,12 @@
   <section class="a-visit" data-nav="dark" aria-labelledby="a-visit-title">
     <div class="a-visit__body">
       <h2 class="a-visit__title" id="a-visit-title">
-        Ven a <em class="script">vivirlo</em>.
+        Ven a vivirlo.
       </h2>
 
       <p class="a-visit__text">
-        En el showroom de Vallirana puedes ver y tocar lo que después
-        instalamos: maderas, piedra, vapor y agua en funcionamiento.
-        Con cita previa.
+        En nuestro showroom de Vallirana (Barcelona) puedes ver, tocar y sentir
+        los materiales y espacios antes de decidir.
       </p>
     </div>
 
@@ -869,6 +869,7 @@
         <li><a href="que-hacemos.html">Qué hacemos</a></li>
         <li><a href="piscinas.html">Piscinas</a></li>
         <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="profesionales.html">Profesionales</a></li>
       </ul>

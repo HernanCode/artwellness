@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 
-<title>Piscinas de diseño y spas a medida | ArtWellness</title>
-<meta name="description" content="Piscinas lúdicas, terapéuticas y de contraste en Porexpur, acero inoxidable u obra. Diseño, construcción y puesta en marcha llave en mano.">
+<title>Piscinas de diseño, wellness y spa a medida | ArtWellness</title>
+<meta name="description" content="Piscinas lúdicas, terapéuticas y desbordantes en Porexpur, acero inoxidable u obra. Diseño, construcción y gestión autónoma para hoteles y viviendas exclusivas.">
 
 <!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
      Son las únicas dependencias externas. -->
@@ -30,71 +30,122 @@
 .w-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  min-height: min(84svh, 840px);
-  padding: calc(var(--aw-nav-h) + clamp(4rem, 10vh, 7rem)) var(--aw-pad-x) clamp(3rem, 7vh, 5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(6.5rem, 15vh, 9rem);
   overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-black);
   text-align: center;
 }
 
 .w-hero__media {
   position: absolute;
   inset: 0;
+  z-index: -2;
 }
 
-.w-hero__media img {
+.w-hero__media img,
+.w-hero__video {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
+  filter: brightness(0.72);
 }
 
 .w-hero__veil {
   position: absolute;
   inset: 0;
+  z-index: -1;
   background:
     linear-gradient(180deg,
-      rgba(0, 0, 0, 0.62) 0%,
-      rgba(0, 0, 0, 0.14) 30%,
-      rgba(0, 0, 0, 0.5) 62%,
-      rgba(0, 0, 0, 0.9) 100%);
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.25) 42%,
+      rgba(0, 0, 0, 0.48) 72%,
+      rgba(0, 0, 0, 0.65) 88%,
+      var(--aw-black) 100%),
+    rgba(0, 0, 0, 0.35);
 }
 
 .w-hero__inner {
   position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 58rem;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.w-hero .kicker {
+  justify-content: center;
+  margin: 0 0 clamp(1.25rem, 2.5vh, 1.75rem);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .w-hero__title {
-  margin: 0;
+  margin: 0 auto;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.6rem, 6.8vw, 6.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: var(--aw-display);
+  line-height: 1;
+  letter-spacing: -0.025em;
   color: var(--aw-white);
   text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .w-hero__title em { font-style: normal; }
 
-.w-hero__title .script {
-  font-family: inherit;
-  font-style: normal;
-  font-size: 1em;
-  line-height: inherit;
-  letter-spacing: inherit;
+.w-hero__sub {
+  max-width: 30rem;
+  margin: clamp(1.15rem, 2.4vh, 1.65rem) auto 0;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-.w-hero__lead {
-  max-width: 34rem;
-  margin: clamp(1.5rem, 3vh, 2.25rem) auto 0;
-  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.76);
-  text-wrap: pretty;
+.w-hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 4.5vh, 3rem);
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translateX(-50%);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.w-hero__scroll:hover,
+.w-hero__scroll:focus-visible { color: var(--aw-white); }
+
+.w-hero__scroll span:last-child {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1;
+  animation: w-scroll-cue 2s ease-in-out infinite;
+}
+
+@keyframes w-scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
 }
 
 /* --- Entrada ------------------------------------------------------------- */
@@ -130,25 +181,6 @@
   font-size: clamp(1.85rem, 3.4vw, 3.15rem);
   line-height: 1.22;
   letter-spacing: -0.025em;
-  text-wrap: pretty;
-}
-
-.w-intro__cols {
-  grid-column: 4 / span 7;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: clamp(2.25rem, 5vh, 3.25rem);
-  padding-top: clamp(1.75rem, 4vh, 2.5rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.14);
-}
-
-.w-intro__cols p {
-  margin: 0;
-  max-width: 36rem;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.85;
-  color: var(--aw-grey-700);
   text-wrap: pretty;
 }
 
@@ -375,6 +407,33 @@
   color: rgba(255, 255, 255, 0.42);
 }
 
+.w-material__link {
+  grid-column: 6 / span 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  justify-self: start;
+  margin-top: 0.6rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.w-material__link span {
+  display: inline-block;
+  transition: transform 0.4s var(--aw-ease);
+}
+
+.w-material:hover .w-material__link,
+.w-material__link:focus-visible { color: var(--aw-white); }
+
+.w-material:hover .w-material__link span { transform: translateX(5px); }
+
 /* --- Piscinas reales ----------------------------------------------------- */
 .w-real {
   padding: 0 var(--aw-pad-x) clamp(4.5rem, 10vh, 7rem);
@@ -463,8 +522,8 @@
   max-width: 20ch;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.4rem, 5.6vw, 4.75rem);
-  line-height: 1;
+  font-size: var(--aw-display);
+  line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -486,8 +545,7 @@
 
 /* --- Responsive ---------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .w-intro__lead,
-  .w-intro__cols { grid-column: 4 / span 9; }
+  .w-intro__lead { grid-column: 4 / span 9; }
 
   .w-types { display: block; }
 
@@ -507,12 +565,10 @@
 }
 
 @media (max-width: 760px) {
-  .w-hero {
-    min-height: 76svh;
-    padding-bottom: 2.5rem;
+  .w-hero__title {
+    font-size: clamp(2.1rem, 9vw, 3.5rem);
+    line-height: 1.02;
   }
-
-  .w-hero__title { font-size: clamp(2.25rem, 11vw, 3.25rem); }
 
   .w-intro__row { grid-template-columns: 1fr; gap: 0.75rem; }
 
@@ -521,8 +577,7 @@
     padding-top: 0;
   }
 
-  .w-intro__lead,
-  .w-intro__cols { grid-column: 1 / -1; }
+  .w-intro__lead { grid-column: 1 / -1; }
 
   .w-band { height: 46svh; }
 
@@ -556,6 +611,7 @@
   .w-real__item:nth-child(2) img { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .w-hero__scroll span:last-child { animation: none; }
   .w-real__item img { transition: none; }
 }
 </style>
@@ -567,7 +623,7 @@
 </noscript>
 </head>
 
-<body>
+<body class="aw-page-enter">
 
 <!-- ==========================================================================
      NAVBAR
@@ -647,50 +703,40 @@
   <!-- ========================================================================
        PORTADA
        ======================================================================== -->
-  <header class="w-hero">
+  <section class="w-hero" data-nav="dark" aria-labelledby="w-hero-title">
     <div class="w-hero__media" aria-hidden="true">
-      <img src="assets/img/pool.jpg"
-           alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
+      <video class="w-hero__video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/img/pool.jpg">
+        <source src="assets/video/piscinas-hero-loop.mp4" type="video/mp4">
+      </video>
       <span class="w-hero__veil"></span>
     </div>
 
     <div class="w-hero__inner">
-      <h1 class="w-hero__title">
-        También somos<br> <em class="script">piscinas</em>.
-      </h1>
-
-      <p class="w-hero__lead">
-        Desde siempre. Lúdicas, terapéuticas o de contraste, en Porexpur,
-        acero inoxidable u obra.
-      </p>
+      <p class="kicker kicker--light">Piscinas</p>
+      <h1 class="w-hero__title" id="w-hero-title">Piscinas que se diseñan,<br>no se eligen</h1>
+      <p class="w-hero__sub">En Porexpur, acero inoxidable u obra. A la altura de la arquitectura que las rodea.</p>
     </div>
-  </header>
+
+    <a class="w-hero__scroll" href="#w-intro" aria-label="Descubre más">
+      <span>Descubre más</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+  </section>
 
   <!-- ========================================================================
        ENTRADA
        ======================================================================== -->
-  <section class="w-intro" data-nav="light" aria-label="Cómo entendemos la piscina">
+  <section class="w-intro" id="w-intro" data-nav="light" aria-label="Cómo entendemos la piscina">
     <div class="w-intro__row">
       <h2 class="w-label">La piscina</h2>
 
-      <p class="w-intro__lead">
-        El agua es el centro de todo lo que hacemos. Una piscina se decide antes
-        de excavar: la temperatura, la profundidad, la luz y el sonido del agua
-        dicen cómo se va a usar.
+      <p class="w-intro__lead" data-reveal>
+        Empezamos haciendo piscinas y nunca hemos dejado de hacerlo. Hoy diseñamos
+        y construimos piscinas lúdicas, terapéuticas y utilitarias, interiores y
+        exteriores, con desbordante oculto, visto o infinito, siempre integradas en
+        la arquitectura que las rodea.
       </p>
-
-      <div class="w-intro__cols">
-        <p>
-          Por eso la proyectamos con el mismo equipo que después la construye.
-          Quien dibuja el vaso conoce la sala técnica, y quien instala la
-          depuradora ha estado en la obra desde el primer plano.
-        </p>
-        <p>
-          No hay dos piscinas iguales porque no hay dos formas de bañarse iguales.
-          Hay quien quiere nadar, quien quiere flotar y quien busca el contraste
-          de frío y calor. El diseño empieza por ahí.
-        </p>
-      </div>
     </div>
   </section>
 
@@ -714,32 +760,30 @@
       <article class="w-type">
         <h3 class="w-type__name">Lúdicas</h3>
         <p class="w-type__text">
-          Para jugar, flotar y quedarse. Vasos de formas libres, camas de aire,
-          cascadas y contracorriente.
+          Cascadas, cuellos de cisne, camas de aire, chorros y contracorriente para
+          disfrutar del agua.
         </p>
       </article>
 
       <article class="w-type">
         <h3 class="w-type__name">Terapéuticas</h3>
         <p class="w-type__text">
-          Temperatura estable, hidromasaje y accesos pensados para quien busca
-          alivio, no ejercicio.
+          Agua a la temperatura exacta y elementos de hidroterapia para cuidar el
+          cuerpo.
         </p>
       </article>
 
       <article class="w-type">
         <h3 class="w-type__name">Utilitarias</h3>
         <p class="w-type__text">
-          Carriles y vasos de nado para entrenar, con la contención y el
-          tratamiento justos.
+          Piscinas para nadar, entrenar o recuperarse, con el máximo rendimiento.
         </p>
       </article>
 
       <article class="w-type">
         <h3 class="w-type__name">Spas y piletas</h3>
         <p class="w-type__text">
-          Piletas de contraste, de hidromasaje o de agua fría dentro del circuito
-          wellness.
+          Vasos de contraste frío y calor para completar el circuito wellness.
         </p>
       </article>
     </div>
@@ -752,23 +796,24 @@
     <h2 class="w-water__title" id="w-water-title">El agua más cuidada</h2>
 
     <p class="w-water__lead">
-      Lo que no se ve también cuenta. Debajo del vaso hay una instalación que
-      decide si el agua está limpia, a la temperatura correcta y sin olor a
-      piscina municipal.
+      No trabajamos con cloro sino con hidrólisis salina: un agua más agradable
+      para la piel y los ojos y un mantenimiento más sencillo. La filtración, el
+      tratamiento químico, la iluminación y la gestión de cada piscina se diseñan
+      para que funcione de forma autónoma.
     </p>
 
     <ul class="w-water__list">
       <li class="w-water__item">
-        <p class="w-water__name">Desinfección</p>
-        <p class="w-water__text">Hidrólisis salina, sin cloro añadido.</p>
+        <p class="w-water__name">Hidrólisis salina</p>
+        <p class="w-water__text">Sin cloro añadido: agua más agradable para la piel y los ojos.</p>
       </li>
       <li class="w-water__item">
         <p class="w-water__name">Filtración</p>
-        <p class="w-water__text">Vidrio activado AFM, que retiene partículas de 0,1 micras.</p>
+        <p class="w-water__text">Velocidad variable y vidrio activado AFM, que retiene partículas de 0,1 micras.</p>
       </li>
       <li class="w-water__item">
-        <p class="w-water__name">Temperatura</p>
-        <p class="w-water__text">Cada vaso a la suya, del agua fría de contraste a los <span class="nowrap">34–38&nbsp;°C</span> del spa.</p>
+        <p class="w-water__name">Gestión autónoma</p>
+        <p class="w-water__text">Filtración, tratamiento, iluminación y temperatura, controlados solos.</p>
       </li>
     </ul>
   </section>
@@ -782,9 +827,9 @@
     <article class="w-material">
       <h3 class="w-material__name">Porexpur</h3>
       <p class="w-material__text">
-        Espuma rígida de alta densidad que se moldea en fábrica. Permite formas
-        que el hormigón no hace, aísla térmicamente y se instala en seco, sin
-        obra húmeda.
+        Espuma rígida de alta densidad que se moldea en fábrica. Gran libertad de
+        formas, excelente aislamiento térmico e instalación limpia. Revestimiento
+        en porcelánico o gresite y luz LED integrada.
       </p>
       <ul class="w-material__props">
         <li>Formas libres</li>
@@ -792,13 +837,15 @@
         <li>Instalación limpia</li>
         <li>LED RGB+blanco IP69</li>
       </ul>
+      <a class="w-material__link" href="piscinas-porexpur.html">Descubrir <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="w-material">
       <h3 class="w-material__name">Acero inoxidable</h3>
       <p class="w-material__text">
-        Hasta un 90 % menos peso que el hormigón, sin fugas y con más de treinta
-        años de vida útil. Se monta por piezas y se puede ampliar.
+        Un material noble, reciclable y resistente que no envejece. Hasta un 90 %
+        menos de peso estructural que el hormigón, sin fugas y con una durabilidad
+        mínima de 30 años. Se monta por piezas y se puede ampliar.
       </p>
       <ul class="w-material__props">
         <li>Ligero</li>
@@ -806,6 +853,7 @@
         <li>Ampliable</li>
         <li>30+ años</li>
       </ul>
+      <a class="w-material__link" href="piscinas-inox.html">Descubrir <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="w-material">
@@ -819,6 +867,7 @@
         <li>Estanqueidad</li>
         <li>Reformas</li>
       </ul>
+      <a class="w-material__link" href="piscinas-de-obra.html">Descubrir <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="w-material">
@@ -832,6 +881,7 @@
         <li>Caliente 36–38 °C</li>
         <li>Porexpur</li>
       </ul>
+      <a class="w-material__link" href="piletas-de-contraste.html">Descubrir <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="w-material">
@@ -845,6 +895,7 @@
         <li>Tarimas móviles</li>
         <li>Fondos hidráulicos</li>
       </ul>
+      <a class="w-material__link" href="cubiertas-piscinas.html">Descubrir <span aria-hidden="true">→</span></a>
     </article>
   </section>
 
@@ -932,6 +983,7 @@
         <li><a href="que-hacemos.html">Qué hacemos</a></li>
         <li><a href="piscinas.html">Piscinas</a></li>
         <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="profesionales.html">Profesionales</a></li>
       </ul>
@@ -1143,6 +1195,22 @@
       if (button) button.textContent = "Gracias";
     });
   }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var video = document.querySelector(".w-hero__video");
+  if (!video) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var sync = function () {
+    if (reduce.matches || document.hidden) { video.pause(); return; }
+    var played = video.play();
+    if (played && typeof played.catch === "function") played.catch(function () {});
+  };
+  sync();
+  if (reduce.addEventListener) reduce.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
 })();
 </script>
 </body>

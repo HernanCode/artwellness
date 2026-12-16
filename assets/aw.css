@@ -569,6 +569,21 @@ select { font: inherit; }
 
 .btn:focus-visible { outline-offset: 4px; }
 
+
+/* --- Animación de entrada de página --------------------------------------- */
+@keyframes aw-page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+body.aw-page-enter main {
+  animation: aw-page-enter 0.6s var(--aw-ease) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.aw-page-enter main { animation: none; }
+}
+
 /* --- 3. Pie -------------------------------------------------------------- */
 .x-foot {
   position: relative;

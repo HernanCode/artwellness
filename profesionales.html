@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Partner wellness para arquitectos e interioristas | ArtWellness</title>
+<meta name="description" content="Acompañamos a arquitectos, interioristas, promotores y constructoras en proyectos con spa o piscina: asesoramiento técnico, ingeniería, planos, instalaciones y ejecución.">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
+     Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/aw.css">
+
+<style>
+/* ==========================================================================
+   PROFESIONALES
+   ========================================================================== */
+
+/* --- Portada ------------------------------------------------------------- */
+.pf-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(92svh, 900px);
+  padding: calc(var(--aw-nav-h) + clamp(4rem, 10vh, 7rem)) var(--aw-pad-x) clamp(4rem, 10vh, 7rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-black);
+}
+
+.pf-hero__media { position: absolute; inset: 0; z-index: -2; }
+
+.pf-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  filter: brightness(0.68);
+}
+
+.pf-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      rgba(0, 0, 0, 0.84) 0%,
+      rgba(0, 0, 0, 0.58) 46%,
+      rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 0.18) 60%,
+      rgba(0, 0, 0, 0.62) 100%);
+}
+
+.pf-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.pf-hero .kicker { color: rgba(255, 255, 255, 0.76); }
+
+.pf-hero__title {
+  margin: 0 0 clamp(1.5rem, 3vh, 2rem);
+  max-width: 12ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--aw-white);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
+.pf-hero__lead {
+  max-width: 37rem;
+  margin: 0 0 clamp(2rem, 4vh, 2.75rem);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
+}
+
+.pf-hero .btn__arrow,
+.pf-cta .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+
+.pf-hero .btn:hover .btn__arrow,
+.pf-cta .btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- A quién acompañamos ------------------------------------------------- */
+.pf-profiles {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.pf-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.pf-profiles__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(3rem, 7vh, 4.5rem);
+}
+
+.pf-profiles .kicker { color: var(--aw-grey-700); }
+
+.pf-profiles__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pf-profiles__quote {
+  margin: 0;
+  max-width: 26rem;
+  justify-self: end;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.pf-profiles__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.pf-profile {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1rem, 2vw, 2rem) 0 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.pf-profile + .pf-profile { padding-left: clamp(1rem, 2vw, 2rem); }
+
+.pf-profile:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+/* --- En qué te acompañamos ----------------------------------------------- */
+.pf-scope {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.pf-scope__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 7vh, 4.5rem);
+}
+
+.pf-scope__title {
+  margin: 0;
+  max-width: 17ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pf-scope__note {
+  margin: 0;
+  max-width: 21rem;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.58);
+  text-align: right;
+  text-wrap: pretty;
+}
+
+.pf-scope__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 clamp(1.25rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-scope__item {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* --- Cierre -------------------------------------------------------------- */
+.pf-cta {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+  text-align: center;
+}
+
+.pf-cta__eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.pf-cta__title {
+  margin: 0 auto clamp(1.5rem, 3vh, 2rem);
+  max-width: 20ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pf-cta__text {
+  max-width: 32rem;
+  margin: 0 auto clamp(2.25rem, 5vh, 3rem);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.8;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .pf-profiles__head {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .pf-profiles__quote { justify-self: start; max-width: 32rem; }
+
+  .pf-profiles__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .pf-profile:nth-child(2) { border-right: 0; padding-right: 0; }
+  .pf-profile:nth-child(3) { padding-left: 0; }
+  .pf-profile:nth-child(3),
+  .pf-profile:nth-child(4) { border-top: 1px solid rgba(0, 0, 0, 0.12); margin-top: 1.25rem; }
+
+  .pf-scope__list { grid-template-columns: repeat(3, minmax(0, 1fr));  }
+  .pf-scope__item { margin-bottom: 2.25rem; }
+}
+
+@media (max-width: 720px) {
+  .pf-hero__title {
+    font-size: clamp(2.1rem, 9vw, 3.5rem);
+    line-height: 1.02;
+  }
+
+  .pf-profiles__list { grid-template-columns: 1fr; }
+
+  .pf-profile,
+  .pf-profile + .pf-profile {
+    padding: 1.25rem 0;
+    border-right: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    margin-top: 0;
+  }
+
+  .pf-profile:first-child { border-top: 0; padding-top: 1.5rem; }
+
+  .pf-scope__head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .pf-scope__note { text-align: left; }
+
+  .pf-scope__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 460px) {
+  .pf-scope__list { grid-template-columns: 1fr; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body class="aw-page-enter">
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ========================================================================
+       PORTADA
+       ======================================================================== -->
+  <section class="pf-hero" data-nav="dark" aria-labelledby="pf-hero-title">
+    <div class="pf-hero__media" aria-hidden="true">
+      <img src="assets/img/hero-4.jpg"
+           alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
+      <span class="pf-hero__veil"></span>
+    </div>
+
+    <div class="pf-hero__inner">
+      <p class="kicker kicker--light">Profesionales</p>
+      <h1 class="pf-hero__title" id="pf-hero-title">Tu partner wellness</h1>
+      <p class="pf-hero__lead">
+        Sabemos lo que significa que un proyecto tenga un spa o una piscina dentro.
+        Acompañamos a arquitectos, interioristas, promotores y constructoras desde
+        las primeras fases: asesoramiento técnico, ingeniería, planos, integración
+        de instalaciones y ejecución, para que el diseño que imaginas funcione tal
+        como lo has dibujado.
+      </p>
+      <a class="btn btn--outline" href="contacto.html">
+        Solicitar documentación técnica
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       A QUIÉN ACOMPAÑAMOS
+       ======================================================================== -->
+  <section class="pf-profiles" data-nav="light" aria-labelledby="pf-profiles-title">
+    <div class="pf-wrap">
+      <div class="pf-profiles__head">
+        <div>
+          <p class="kicker">A quién acompañamos</p>
+          <h2 class="pf-profiles__title" id="pf-profiles-title" data-reveal>Un partner, cuatro miradas</h2>
+        </div>
+        <p class="pf-profiles__quote" data-reveal style="--d:.1s">
+          Para que el diseño que imaginas funcione tal como lo has dibujado.
+        </p>
+      </div>
+
+      <ul class="pf-profiles__list">
+        <li class="pf-profile" data-reveal>Arquitectos</li>
+        <li class="pf-profile" data-reveal style="--d:.05s">Interioristas</li>
+        <li class="pf-profile" data-reveal style="--d:.1s">Promotores</li>
+        <li class="pf-profile" data-reveal style="--d:.15s">Constructoras</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       EN QUÉ TE ACOMPAÑAMOS
+       ======================================================================== -->
+  <section class="pf-scope" data-nav="dark" aria-labelledby="pf-scope-title">
+    <div class="pf-wrap">
+      <div class="pf-scope__head">
+        <div>
+          <p class="kicker kicker--light">En qué te acompañamos</p>
+          <h2 class="pf-scope__title" id="pf-scope-title" data-reveal>De las primeras fases a la ejecución</h2>
+        </div>
+        <p class="pf-scope__note" data-reveal style="--d:.1s">
+          Un acompañamiento técnico en todas las fases del proyecto, desde el primer
+          plano hasta la puesta en marcha.
+        </p>
+      </div>
+
+      <ul class="pf-scope__list">
+        <li class="pf-scope__item" data-reveal>Asesoramiento técnico</li>
+        <li class="pf-scope__item" data-reveal style="--d:.05s">Ingeniería</li>
+        <li class="pf-scope__item" data-reveal style="--d:.1s">Planos</li>
+        <li class="pf-scope__item" data-reveal style="--d:.15s">Integración de instalaciones</li>
+        <li class="pf-scope__item" data-reveal style="--d:.2s">Ejecución</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CIERRE
+       ======================================================================== -->
+  <section class="pf-cta" data-nav="light" aria-labelledby="pf-cta-title">
+    <p class="pf-cta__eyebrow">Siguiente paso</p>
+
+    <h2 class="pf-cta__title" id="pf-cta-title">Hablemos de tu proyecto</h2>
+
+    <p class="pf-cta__text">
+      Solicita la documentación técnica y cuéntanos qué tienes entre manos.
+    </p>
+
+    <a class="btn btn--dark" href="contacto.html">
+      Solicitar documentación técnica
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 1. NAVBAR ------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* 2. MENÚ MÓVIL --------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* 3. SELECTOR DE IDIOMA (demo) ----------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* 4. APARICIÓN DE BLOQUES ---------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* 5. PIE — wordmark y newsletter --------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

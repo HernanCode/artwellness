@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Preguntas frecuentes | ArtWellness</title>
+<meta name="description" content="Resolvemos las dudas más habituales sobre proyectos wellness llave en mano, piscinas, espacios wellness, tecnología, showroom y colaboraciones profesionales.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aw.css">
+
+<style>
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+
+.fq-hero {
+  padding: calc(var(--aw-nav-h) + clamp(4rem, 9vh, 6rem)) var(--aw-pad-x) clamp(3.5rem, 8vh, 5rem);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.fq-hero__inner {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.fq-hero .kicker {
+  margin-bottom: clamp(1.25rem, 2.5vh, 1.75rem);
+  color: var(--aw-grey-700);
+}
+
+.fq-hero__title {
+  margin: 0 0 24px;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.fq-hero__lead {
+  margin: 0;
+  max-width: 42ch;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--aw-grey-700);
+}
+
+.fq-main {
+  padding: clamp(4.5rem, 10vh, 7rem) var(--aw-pad-x) clamp(5.5rem, 13vh, 9rem);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.fq-wrap {
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.fq-label {
+  margin: 0 0 clamp(2rem, 5vh, 3rem);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.fq-item { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.fq-item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+
+.fq-item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.35rem, 2.8vh, 1.8rem) 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--aw-white);
+  transition: color 0.3s ease;
+}
+
+.fq-item summary::-webkit-details-marker { display: none; }
+
+.fq-item summary::after {
+  content: "+";
+  flex: none;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 0.35s var(--aw-ease), color 0.3s ease;
+}
+
+.fq-item summary:hover { color: var(--aw-mint); }
+
+.fq-item[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--aw-mint);
+}
+
+.fq-item summary:focus-visible {
+  outline: 2px solid var(--aw-white);
+  outline-offset: 6px;
+}
+
+.fq-answer {
+  max-width: 47rem;
+  padding: 0 clamp(2rem, 5vw, 4rem) clamp(1.4rem, 3vh, 1.9rem) 0;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.fq-answer p { margin: 0 0 0.8rem; }
+.fq-answer p:last-child { margin-bottom: 0; }
+
+.fq-answer a {
+  color: rgba(255, 255, 255, 0.92);
+  text-underline-offset: 3px;
+}
+
+.fq-cta {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+  text-align: center;
+}
+
+.fq-cta__eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.fq-cta__title {
+  margin: 0 auto clamp(1.5rem, 3vh, 2rem);
+  max-width: 20ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.fq-cta__text {
+  max-width: 32rem;
+  margin: 0 auto clamp(2.25rem, 5vh, 3rem);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.8;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.fq-cta .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+.fq-cta .btn:hover .btn__arrow { transform: translateX(5px); }
+
+@media (max-width: 720px) {
+  .fq-hero__title { font-size: clamp(2.1rem, 9vw, 3.5rem); }
+  .fq-answer { padding-right: 0; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body class="aw-page-enter">
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <header class="fq-hero" data-nav="light">
+    <div class="fq-hero__inner">
+      <p class="kicker">FAQ</p>
+      <h1 class="fq-hero__title">Preguntas frecuentes</h1>
+      <p class="fq-hero__lead">Lo que suele preguntarse antes de empezar un proyecto wellness.</p>
+    </div>
+  </header>
+
+  <section class="fq-main" data-nav="dark" aria-label="Preguntas frecuentes">
+    <div class="fq-wrap">
+      <p class="fq-label">Proyectos y servicios</p>
+
+      <details class="fq-item" open>
+        <summary>¿Qué hace exactamente ArtWellness?</summary>
+        <div class="fq-answer">
+          <p>
+            Diseñamos y desarrollamos proyectos wellness integrales llave en mano:
+            spas, zonas wellness y piscinas para hoteles, resorts, thalassos, clubs
+            deportivos y viviendas privadas. Reunimos arquitectura, ingeniería, agua,
+            temperatura, luz y materiales con un único interlocutor.
+          </p>
+          <p><a href="que-hacemos.html">Descubre cómo trabajamos →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Qué significa “llave en mano”?</summary>
+        <div class="fq-answer">
+          <p>
+            Que nos ocupamos de todo el proceso: escuchar, diseñar, proyectar la
+            ingeniería, construir y acompañar después con la puesta en marcha,
+            formación y mantenimiento. Tú tienes un solo interlocutor de principio
+            a fin.
+          </p>
+          <p><a href="que-hacemos.html#metodo">Ver el método →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Trabajáis solo para hoteles y grandes proyectos?</summary>
+        <div class="fq-answer">
+          <p>
+            No. Tenemos dos caminos: Hospitality y grandes proyectos (hoteles,
+            resorts, thalassos, balnearios y clubs deportivos) y Residencial privado,
+            para quien quiere en casa algo que no existe en ningún catálogo.
+          </p>
+          <p><a href="proyectos.html">Ver proyectos →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿También hacéis piscinas?</summary>
+        <div class="fq-answer">
+          <p>
+            Sí, empezamos haciendo piscinas y nunca hemos dejado de hacerlo.
+            Diseñamos y construimos piscinas lúdicas, terapéuticas y utilitarias en
+            Porexpur, acero inoxidable u obra, además de piletas de contraste,
+            cubiertas, tarimas móviles y fondos hidráulicos.
+          </p>
+          <p><a href="piscinas.html">Ver piscinas →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Qué espacios wellness diseñáis?</summary>
+        <div class="fq-answer">
+          <p>
+            Saunas a medida, baños de vapor, SteamPool, cabinas de sal, templos de
+            duchas, fuentes de hielo, tumbonas y bancos térmicos, y cabinas de
+            tratamiento e hidroterapia. También cabinas de infrarrojos, caminos de
+            sensaciones, pediluvios y cabinas de hielo y nieve.
+          </p>
+          <p><a href="espacios-wellness.html">Ver espacios wellness →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Qué es SteamPool?</summary>
+        <div class="fq-answer">
+          <p>
+            Una piscina dentro de un baño de vapor: un concepto en el que ArtWellness
+            ha sido pionera, que combina vapor a 45–47 °C y el agua templada a
+            36–38 °C en un mismo espacio. Un templo para los sentidos.
+          </p>
+          <p><a href="espacios-wellness.html">Ver todos los espacios →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Podéis hacer algo que nunca se haya hecho antes?</summary>
+        <div class="fq-answer">
+          <p>
+            Cuando un cliente nos pide algo que nunca se ha hecho, no buscamos
+            excusas: investigamos, probamos y encontramos la manera. No adaptamos
+            tu proyecto a nuestras limitaciones; nos adaptamos a lo que imaginas.
+          </p>
+          <p><a href="que-hacemos.html">Conoce nuestro método →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Los spas se pueden gestionar solos?</summary>
+        <div class="fq-answer">
+          <p>
+            Nuestras instalaciones se gestionan de forma autónoma y, cada vez más,
+            con inteligencia artificial. Puedes encender la sauna desde el móvil,
+            llegar y encontrar la piscina a la temperatura perfecta o dejar que la
+            cubierta se retire sola.
+          </p>
+          <p><a href="tecnologia.html">Ver tecnología e IA →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿En qué países habéis trabajado?</summary>
+        <div class="fq-answer">
+          <p>
+            En España y Andorra, y también en Francia, Portugal, República
+            Dominicana, México y Colombia. Nuestra próxima plaza prevista es
+            Montego Bay (Jamaica).
+          </p>
+          <p><a href="proyectos.html">Ver proyectos →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Puedo ver y tocar los materiales antes de decidir?</summary>
+        <div class="fq-answer">
+          <p>
+            Sí. En nuestro showroom de Vallirana (Barcelona) puedes ver, tocar y
+            sentir los materiales y espacios antes de decidir.
+          </p>
+          <p><a href="contacto.html">Pide tu visita →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>Soy arquitecto/a o interiorista, ¿cómo trabajáis conmigo?</summary>
+        <div class="fq-answer">
+          <p>
+            Acompañamos a arquitectos, interioristas, promotores y constructoras
+            desde las primeras fases: asesoramiento técnico, ingeniería, planos,
+            integración de instalaciones y ejecución. Las fichas técnicas se
+            facilitan bajo petición desde la página de Profesionales.
+          </p>
+          <p><a href="profesionales.html">Ir a Profesionales →</a></p>
+        </div>
+      </details>
+
+      <details class="fq-item">
+        <summary>¿Cómo pido un presupuesto o empiezo un proyecto?</summary>
+        <div class="fq-answer">
+          <p>
+            Cuéntanos qué tienes en mente a través del formulario de contacto. Te
+            responderemos personalmente.
+          </p>
+          <p><a href="contacto.html">Hablemos de tu proyecto →</a></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="fq-cta" data-nav="light" aria-labelledby="fq-cta-title">
+    <p class="fq-cta__eyebrow">Siguiente paso</p>
+    <h2 class="fq-cta__title" id="fq-cta-title">¿No encuentras lo que buscas?</h2>
+    <p class="fq-cta__text">Escríbenos y te responderemos personalmente.</p>
+    <a class="btn btn--dark" href="contacto.html">Contactar <span class="btn__arrow" aria-hidden="true">→</span></a>
+  </section>
+
+</main>
+
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 1. NAVBAR ------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* 2. MENÚ MÓVIL --------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* 3. SELECTOR DE IDIOMA (demo) ----------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* 4. APARICIÓN DE BLOQUES ---------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* 5. PIE — wordmark y newsletter --------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

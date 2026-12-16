@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Piscinas y spas inteligentes con gestión autónoma | ArtWellness</title>
+<meta name="description" content="Piscinas, saunas y spas que se gestionan solos. Control remoto, mantenimiento predictivo e inteligencia artificial al servicio de la experiencia.">
+
+<!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
+     Son las únicas dependencias externas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/aw.css">
+
+<style>
+/* ==========================================================================
+   TECNOLOGÍA E IA
+   ========================================================================== */
+
+.tc-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(6.5rem, 15vh, 9rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-black);
+  text-align: center;
+}
+
+.tc-hero__media { position: absolute; inset: 0; z-index: -2; }
+
+.tc-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: brightness(0.72);
+}
+
+.tc-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.25) 42%,
+      rgba(0, 0, 0, 0.48) 72%,
+      rgba(0, 0, 0, 0.65) 88%,
+      var(--aw-black) 100%),
+    rgba(0, 0, 0, 0.35);
+}
+
+.tc-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.tc-hero .kicker {
+  justify-content: center;
+  margin: 0 0 clamp(1.25rem, 2.5vh, 1.75rem);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tc-hero__title {
+  margin: 0 auto;
+  max-width: 18ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--aw-white);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.tc-hero__sub {
+  margin: clamp(1.15rem, 2.4vh, 1.65rem) auto 0;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tc-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+/* --- Escenas ------------------------------------------------------------- */
+.tc-scenes {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.tc-scenes__head {
+  max-width: 52rem;
+  margin: 0 auto clamp(3rem, 7vh, 4.5rem);
+  text-align: center;
+}
+
+.tc-scenes__head .kicker {
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.tc-scenes__lead {
+  margin: 0;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.2vw, 2.9rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tc-scenes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.tc-scene {
+  display: flex;
+  flex-direction: column;
+}
+
+.tc-scene__media {
+  margin: 0 0 1.25rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.2vw, 16px);
+  background: #101010;
+}
+
+.tc-scene__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transform: scale(1.01);
+  transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
+}
+
+.tc-scene:hover .tc-scene__media img {
+  transform: scale(1.045);
+  filter: brightness(1);
+}
+
+.tc-scene__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.tc-scene__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.62);
+  text-wrap: pretty;
+}
+
+/* --- Gestión con IA ------------------------------------------------------ */
+.tc-ai {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.tc-ai__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.tc-ai .kicker { color: var(--aw-grey-700); }
+
+.tc-ai__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tc-ai__text {
+  margin: 0 0 1.5rem;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.tc-ai__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.6rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tc-ai__tags li {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--aw-grey-700);
+}
+
+.tc-ai__actions .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+.tc-ai__actions .btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 960px) {
+  .tc-scenes__grid { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; }
+  .tc-scene__media { aspect-ratio: 4 / 3; }
+  .tc-ai__grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 720px) {
+  .tc-hero__title { font-size: clamp(2rem, 8.6vw, 3.4rem); line-height: 1.02; }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body class="aw-page-enter">
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <section class="tc-hero" data-nav="dark" aria-labelledby="tc-title">
+    <div class="tc-hero__media" aria-hidden="true">
+      <img src="assets/img/hero-4.jpg" alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
+      <span class="tc-hero__veil"></span>
+    </div>
+    <div class="tc-hero__inner">
+      <p class="kicker kicker--light">Tecnología e IA</p>
+      <h1 class="tc-hero__title" id="tc-title">Tecnología que no se ve, bienestar que se siente</h1>
+      <p class="tc-hero__sub">Tu spa te espera listo.</p>
+    </div>
+  </section>
+
+  <section class="tc-scenes" data-nav="dark" aria-labelledby="tc-scenes-title">
+    <div class="tc-wrap">
+      <div class="tc-scenes__head">
+        <p class="kicker kicker--light">Tu spa te espera listo</p>
+        <h2 class="tc-scenes__lead" id="tc-scenes-title" data-reveal>
+          Nuestros clientes no tienen por qué saber cómo funciona. Solo que,
+          cuando llegan, todo está listo.
+        </h2>
+      </div>
+
+      <div class="tc-scenes__grid">
+        <article class="tc-scene" data-reveal>
+          <figure class="tc-scene__media">
+            <img src="assets/img/hero-3.jpg"
+                 alt="Sauna de madera con iluminación cálida lista para usar"
+                 width="1920" height="1440" loading="lazy" decoding="async">
+          </figure>
+          <h3 class="tc-scene__title">Después de esquiar</h3>
+          <p class="tc-scene__text">
+            Desde el telesilla, enciendes la sauna. Cuando llegas a casa, está a
+            la temperatura ideal.
+          </p>
+        </article>
+
+        <article class="tc-scene" data-reveal style="--d:.08s">
+          <figure class="tc-scene__media">
+            <img src="assets/img/proyectos/casa-serras/cover.jpg"
+                 alt="Piscina interior preparada y lista al volver de un viaje"
+                 width="1600" height="1200" loading="lazy" decoding="async">
+          </figure>
+          <h3 class="tc-scene__title">De vuelta de un viaje</h3>
+          <p class="tc-scene__text">
+            Al aterrizar, la piscina empieza a calentarse y la cubierta se retira.
+            Solo queda zambullirse.
+          </p>
+        </article>
+
+        <article class="tc-scene" data-reveal style="--d:.16s">
+          <figure class="tc-scene__media">
+            <img src="assets/img/proyectos/costa-adeje/cover.jpg"
+                 alt="Piscina del spa iluminada y cuidada de forma autónoma"
+                 width="1440" height="1920" loading="lazy" decoding="async">
+          </figure>
+          <h3 class="tc-scene__title">Mientras no estás</h3>
+          <p class="tc-scene__text">
+            La piscina se analiza, se filtra y se trata sola. Si algo no va bien,
+            lo sabemos antes que tú.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tc-ai" data-nav="light" aria-labelledby="tc-ai-title">
+    <div class="tc-wrap">
+      <div class="tc-ai__grid">
+        <div>
+          <p class="kicker">Gestión autónoma</p>
+          <h2 class="tc-ai__title" id="tc-ai-title" data-reveal>Gestión autónoma con inteligencia artificial</h2>
+        </div>
+
+        <div data-reveal style="--d:.1s">
+          <p class="tc-ai__text">
+            Nuestras instalaciones se gestionan de forma autónoma y, cada vez más,
+            con inteligencia artificial. La sauna, el baño de vapor, la piscina y
+            la cubierta están listos cuando llegas. Tecnología invisible al
+            servicio de una experiencia que sí se siente.
+          </p>
+          <ul class="tc-ai__tags">
+            <li>Control remoto</li>
+            <li>Mantenimiento predictivo</li>
+            <li>Inteligencia artificial</li>
+          </ul>
+          <div class="tc-ai__actions">
+            <a class="btn btn--dark" href="contacto.html">
+              Hablemos de tu proyecto
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 1. NAVBAR ------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* 2. MENÚ MÓVIL --------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* 3. SELECTOR DE IDIOMA (demo) ----------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* 4. APARICIÓN DE BLOQUES ---------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* 5. PIE — wordmark y newsletter --------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -243,6 +243,7 @@ body.is-revealed .hero__inner {
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
+
 /* --------------------------------------------------------------------------
    5. BARRA FLOTANTE · selector + CTA
    -------------------------------------------------------------------------- */
@@ -636,9 +637,22 @@ body.is-revealed .hero__bar {
 /* Cierre de la sección */
 .projects__end {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: clamp(1.5rem, 3vh, 2rem);
   padding: clamp(2.5rem, 6vh, 4.5rem) var(--aw-pad-x);
   background: var(--aw-black);
+}
+
+.projects__note {
+  max-width: 44rem;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.62);
+  text-wrap: pretty;
 }
 
 .projects__all {
@@ -1003,6 +1017,24 @@ body.is-revealed .hero__bar {
 .x-close.is-in .x-close__line > span { transform: translateY(0); }
 .x-close.is-in .x-close__line:nth-child(2) > span { transition-delay: 0.1s; }
 
+.x-close__lead {
+  max-width: 32rem;
+  margin: 0 auto 1.25rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--aw-grey-700);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.8s ease 0.25s,
+    transform 0.8s var(--aw-ease) 0.25s;
+}
+
+.x-close.is-in .x-close__lead {
+  opacity: 1;
+  transform: none;
+}
+
 .x-close__ask {
   margin: 0 0 1rem;
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
@@ -1110,6 +1142,212 @@ body.is-revealed .hero__bar {
   outline-offset: 5px;
 }
 
+/* --- Tecnología e IA ----------------------------------------------------- */
+.x-tech {
+  padding: clamp(5.5rem, 12vh, 9rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.x-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.x-tech__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.x-tech .kicker { color: rgba(255, 255, 255, 0.62); }
+
+.x-tech__title {
+  margin: 0 0 clamp(1.5rem, 3vh, 2rem);
+  max-width: 14ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.x-tech__text {
+  margin: 0 0 1.1rem;
+  max-width: 31rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.7);
+  text-wrap: pretty;
+}
+
+.x-tech__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aw-white);
+  text-decoration: none;
+  transition: gap 0.4s var(--aw-ease), border-color 0.3s ease;
+}
+
+.x-tech__link:hover {
+  gap: 0.95rem;
+  border-color: var(--aw-white);
+}
+
+.x-tech__media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.4vw, 20px);
+  background: #101010;
+}
+
+.x-tech__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: brightness(0.93);
+  transform: scale(1.01);
+  transition: transform 1.3s var(--aw-ease), filter 0.6s ease;
+}
+
+.x-tech__media:hover img {
+  transform: scale(1.045);
+  filter: brightness(1);
+}
+
+/* --- SteamPool · producto diferencial ------------------------------------ */
+.x-steam {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(82svh, 760px);
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.x-steam__media { position: absolute; inset: 0; z-index: -2; }
+
+.x-steam__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: brightness(0.7);
+}
+
+.x-steam__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.62) 46%,
+      rgba(0, 0, 0, 0.3) 100%),
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.28) 100%);
+}
+
+.x-steam__inner {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.x-steam .kicker { color: rgba(255, 255, 255, 0.72); }
+
+.x-steam__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.x-steam__text {
+  margin: 0 0 1.85rem;
+  max-width: 32rem;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.8);
+  text-wrap: pretty;
+}
+
+.x-steam .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+.x-steam .btn:hover .btn__arrow { transform: translateX(5px); }
+
+/* --- Sostenibilidad ------------------------------------------------------ */
+.x-sustain {
+  padding: clamp(5.5rem, 12vh, 9rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.x-sustain__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.x-sustain__media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.4vw, 20px);
+  background: #101010;
+}
+
+.x-sustain__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: brightness(0.95);
+}
+
+.x-sustain .kicker { color: var(--aw-grey-700); }
+
+.x-sustain__title {
+  margin: 0 0 clamp(1.4rem, 3vh, 1.9rem);
+  max-width: 14ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: var(--aw-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.x-sustain__text {
+  margin: 0 0 1.85rem;
+  max-width: 31rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+  text-wrap: pretty;
+}
+
+.x-sustain .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+.x-sustain .btn:hover .btn__arrow { transform: translateX(5px); }
+
 /* --- Franja de confianza -------------------------------------------------- */
 .x-trust {
   padding: clamp(6.25rem, 11vh, 7.5rem) var(--aw-pad-x);
@@ -1190,6 +1428,25 @@ body.is-revealed .hero__bar {
 }
 
 /* Cifras */
+.x-trust__left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.x-trust__countries {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.9;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+
 .x-trust__stats {
   display: flex;
   flex-wrap: nowrap;
@@ -1543,6 +1800,7 @@ body.is-revealed .hero__bar {
 /* --- Movimiento reducido -------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .x-close__line > span,
+  .x-close__lead,
   .x-close__ask,
   .x-close__chips,
   .x-close__actions {
@@ -1600,7 +1858,22 @@ body.is-revealed .hero__bar {
     .hero__inner,
     .hero__bar { opacity: 1 !important; transform: none !important; }
 
-  </style>
+  
+/* --- Responsive de los bloques Tecnología, SteamPool y Sostenibilidad ---- */
+@media (max-width: 900px) {
+  .x-tech__grid,
+  .x-sustain__grid { grid-template-columns: 1fr; gap: 2.25rem; }
+
+  .x-sustain__media { order: 2; }
+
+  .x-sustain__media img { aspect-ratio: 4 / 3; }
+
+  .x-tech__title,
+  .x-sustain__title { font-size: clamp(2.2rem, 9vw, 3.6rem); max-width: none; }
+
+  .x-steam__title { font-size: clamp(2.6rem, 11vw, 4.5rem); }
+}
+</style>
 </noscript>
 </head>
 
@@ -1711,8 +1984,8 @@ body.is-revealed .hero__bar {
     <!-- Fondo en vídeo en loop (decorativo) -->
     <div class="hero__media" aria-hidden="true">
       <video class="hero__video" autoplay muted loop playsinline preload="auto"
-             poster="assets/img/hero-1.jpg">
-        <source src="assets/video/hero-indoor-pool-loop.mp4" type="video/mp4">
+             poster="assets/img/hero-artwellness-poster.jpg">
+        <source src="assets/video/hero-artwellness-loop.mp4" type="video/mp4">
       </video>
 
       <div class="hero__overlay"></div>
@@ -1726,7 +1999,8 @@ body.is-revealed .hero__bar {
       </h1>
 
       <p class="hero__sub">
-        Piscinas, saunas y circuitos a medida. Llave en mano.
+        Proyectos wellness singulares para clientes exclusivos.<br>
+        Cada cliente es exclusivo; cada proyecto es único.
       </p>
     </div>
 
@@ -1809,9 +2083,46 @@ body.is-revealed .hero__bar {
         <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
       </div>
     </article>
+
+    <article class="project">
+      <div class="project__media">
+        <img class="project__img" src="assets/img/proyectos/costa-adeje/cover.jpg"
+             alt="Piscina del spa de Hovima Cool Costa Adeje, iluminada en azul"
+             width="1440" height="1920" loading="lazy" decoding="async">
+        <span class="project__vignette" aria-hidden="true"></span>
+        <span class="project__grain" aria-hidden="true"></span>
+      </div>
+
+      <div class="project__body">
+        <h3 class="project__name">Hovima Cool Costa Adeje</h3>
+        <p class="project__meta">Costa Adeje, Tenerife · Hotel</p>
+        <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project__media">
+        <img class="project__img" src="assets/img/proyectos/arbre-del-tarter/cover.jpg"
+             alt="Sauna de madera de una vivienda privada en el Tarter"
+             width="1600" height="1200" loading="lazy" decoding="async">
+        <span class="project__vignette" aria-hidden="true"></span>
+        <span class="project__grain" aria-hidden="true"></span>
+      </div>
+
+      <div class="project__body">
+        <h3 class="project__name">Arbres del Tarter</h3>
+        <p class="project__meta">El Tarter, Andorra · Residencial</p>
+        <a class="project__link" href="proyectos.html">Ver proyecto <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
   </div><!-- /.stack -->
 
   <div class="projects__end" data-nav="dark">
+    <p class="projects__note" data-reveal>
+      Cada espacio nace de una necesidad diferente. Escuchamos, interpretamos y
+      damos forma a lugares pensados para cuidar, sorprender y permanecer en la
+      memoria.
+    </p>
     <a class="projects__all" href="proyectos.html">Ver todos los proyectos</a>
   </div>
 
@@ -1831,7 +2142,8 @@ body.is-revealed .hero__bar {
     </p>
 
     <p class="manifesto__close">
-      No adaptamos tu proyecto a nuestras limitaciones. Nos adaptamos a lo que imaginas.
+      No adaptamos tu proyecto a nuestras limitaciones. Nos adaptamos a lo que
+      imaginas, aunque nadie lo haya hecho antes.
     </p>
   </section>
 
@@ -1845,24 +2157,26 @@ body.is-revealed .hero__bar {
         <span class="kicker kicker--light">Hospitality</span>
       </div>
       <div class="door__body">
-        <h2 class="door__title">Hoteles, resorts y grandes proyectos</h2>
+        <h2 class="door__title">Hospitality y grandes proyectos</h2>
         <p class="door__text">
-          Espacios con identidad propia que fidelizan, atraen nuevos huéspedes y
-          se convierten en la mejor herramienta de marketing del establecimiento.
+          Hoteles, resorts, thalassos y clubs deportivos que no buscan más de lo
+          mismo. Un spa con identidad propia que fideliza, atrae nuevos huéspedes
+          y se convierte en la mejor herramienta de marketing del establecimiento.
         </p>
         <span class="door__cta">Descubrir <span class="door__arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
-    <a class="door door--residencial" href="proyectos.html">
+    <a class="door door--residencial" href="proyectos.html?tipo=residencial">
       <div class="door__top">
         <span class="kicker kicker--light">Residencial</span>
       </div>
       <div class="door__body">
         <h2 class="door__title">Residencial privado</h2>
         <p class="door__text">
-          Para quien quiere en casa algo que no existe en ningún catálogo.
-          Spas, piscinas y espacios de bienestar a su medida, sin límites.
+          Para quien quiere en casa algo que no existe en ningún catálogo. Spas,
+          piscinas y espacios de bienestar diseñados a su medida, sin límites y
+          con todo resuelto.
         </p>
         <span class="door__cta">Descubrir <span class="door__arrow" aria-hidden="true">→</span></span>
       </div>
@@ -1936,10 +2250,93 @@ body.is-revealed .hero__bar {
       </h2>
       <p class="pools__text">
         Lúdicas, terapéuticas, utilitarias, desbordantes o infinitas. En Porexpur,
-        en acero inoxidable o de obra. Diseñamos y construimos piscinas a la
-        altura de la arquitectura que las rodea.
+        en acero inoxidable o de obra. Diseñamos y construimos piscinas a la altura
+        de la arquitectura que las rodea, y nos ocupamos también de lo que no se ve.
       </p>
       <a class="btn btn--outline" href="piscinas.html">Nuestras piscinas</a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TECNOLOGÍA E IA
+       ======================================================================== -->
+  <section class="x-tech" data-nav="dark" aria-labelledby="x-tech-title">
+    <div class="x-wrap">
+      <div class="x-tech__grid">
+        <div>
+          <p class="kicker kicker--light">Tecnología e IA</p>
+          <h2 class="x-tech__title" id="x-tech-title" data-reveal>Tu spa te espera listo</h2>
+          <p class="x-tech__text" data-reveal style="--d:.08s">
+            Sales de las pistas y, desde el móvil, enciendes la sauna o el baño de
+            vapor. Aterrizas de un viaje y la piscina ya está a la temperatura
+            perfecta. La cubierta se retira sola, el agua se cuida sola.
+          </p>
+          <p class="x-tech__text" data-reveal style="--d:.12s">
+            Nuestras instalaciones se gestionan de forma autónoma y, cada vez más,
+            con inteligencia artificial. Tecnología invisible al servicio de una
+            experiencia que sí se siente.
+          </p>
+          <a class="x-tech__link" href="tecnologia.html">Tecnología e IA <span aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="x-tech__media" data-reveal>
+          <img src="assets/img/proyectos/casa-serras/cover.jpg"
+               alt="Piscina y sauna de un spa moderno con gestión autónoma"
+               width="1600" height="1200" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEAMPool · producto diferencial
+       ======================================================================== -->
+  <section class="x-steam" data-nav="dark" aria-labelledby="x-steam-title">
+    <div class="x-steam__media" aria-hidden="true">
+      <img src="assets/img/hero-2.jpg" alt="" width="1920" height="1446" loading="lazy" decoding="async">
+      <span class="x-steam__veil"></span>
+    </div>
+
+    <div class="x-steam__inner">
+      <p class="kicker kicker--light">Espacios wellness · Producto diferencial</p>
+      <h2 class="x-steam__title" id="x-steam-title" data-reveal>SteamPool</h2>
+      <p class="x-steam__text" data-reveal style="--d:.08s">
+        Una piscina dentro de un baño de vapor. Un concepto en el que ArtWellness
+        ha sido pionera y que combina el vapor a 45–47 °C con el agua templada a
+        36–38 °C. Un templo para los sentidos.
+      </p>
+      <a class="btn btn--outline" href="espacios-wellness.html" data-reveal style="--d:.12s">
+        Descubrir SteamPool
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SOSTENIBILIDAD
+       ======================================================================== -->
+  <section class="x-sustain" data-nav="light" aria-labelledby="x-sustain-title">
+    <div class="x-wrap">
+      <div class="x-sustain__grid">
+        <figure class="x-sustain__media" data-reveal>
+          <img src="assets/img/nosotros/band.jpg"
+               alt="Detalle de madera natural y luz cálida en un espacio wellness"
+               width="2000" height="1500" loading="lazy" decoding="async">
+        </figure>
+
+        <div>
+          <p class="kicker">Sostenibilidad</p>
+          <h2 class="x-sustain__title" id="x-sustain-title" data-reveal>Bienestar que respeta el entorno</h2>
+          <p class="x-sustain__text" data-reveal style="--d:.08s">
+            Ampliamos el mundo del wellness con respeto por la naturaleza: menos
+            agua, menos energía y materiales elegidos para durar.
+          </p>
+          <a class="btn btn--dark" href="nosotros.html#sostenibilidad" data-reveal style="--d:.12s">
+            Nuestro compromiso
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1959,16 +2356,21 @@ body.is-revealed .hero__bar {
       </ul>
 
       <div class="x-trust__bottom">
-        <p class="x-trust__stats">
-          <span class="x-stat">
-            <span class="x-stat__num">+20</span>
-            <span class="x-stat__label">Años de experiencia</span>
-          </span>
-          <span class="x-stat">
-            <span class="x-stat__num">+5.000</span>
-            <span class="x-stat__label">Proyectos</span>
-          </span>
-        </p>
+        <div class="x-trust__left">
+          <p class="x-trust__stats">
+            <span class="x-stat">
+              <span class="x-stat__num">+20</span>
+              <span class="x-stat__label">Años de experiencia</span>
+            </span>
+            <span class="x-stat">
+              <span class="x-stat__num">+5.000</span>
+              <span class="x-stat__label">Proyectos</span>
+            </span>
+          </p>
+          <p class="x-trust__countries">
+            Francia · Portugal · República Dominicana · México · Colombia · Jamaica
+          </p>
+        </div>
 
         <!-- TODO: testimonios de maqueta pendientes de publicar.
              Las otras dos citas se reutilizarán en nosotros.html / proyectos.html. -->
@@ -1993,6 +2395,7 @@ body.is-revealed .hero__bar {
         <span class="x-close__line"><span><em>tu proyecto.</em></span></span>
       </h2>
 
+      <p class="x-close__lead">Cuéntanos qué imaginas. Nosotros nos encargamos del resto.</p>
       <p class="x-close__ask">Quiero un spa para…</p>
 
       <ul class="x-close__chips">
@@ -2023,8 +2426,6 @@ body.is-revealed .hero__bar {
             <div class="x-contact__col">
               <a class="x-contact__big" href="tel:+34936834381">+34 93 683 43 81</a>
               <a class="x-contact__big" href="mailto:info@artwellness.com">info@artwellness.com</a>
-              <a class="x-contact__big" href="https://wa.me/34936834381"
-                 target="_blank" rel="noopener">WhatsApp</a>
             </div>
 
             <div class="x-contact__col">
@@ -2075,6 +2476,7 @@ body.is-revealed .hero__bar {
         <li><a href="que-hacemos.html">Qué hacemos</a></li>
         <li><a href="piscinas.html">Piscinas</a></li>
         <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="profesionales.html">Profesionales</a></li>
       </ul>

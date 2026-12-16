@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Política de privacidad | ArtWellness</title>
+<meta name="description" content="Política de privacidad y protección de datos de ArtWellness.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aw.css">
+
+<style>
+/* ==========================================================================
+   POLÍTICA DE PRIVACIDAD
+   ========================================================================== */
+
+.lg-head {
+  padding: calc(var(--aw-nav-h) + clamp(4rem, 9vh, 6rem)) var(--aw-pad-x) clamp(2rem, 4vh, 3rem);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.lg-wrap {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.lg-head .kicker {
+  margin-bottom: clamp(1.25rem, 2.5vh, 1.75rem);
+  color: var(--aw-grey-700);
+}
+
+.lg-title {
+  margin: 0 0 1rem;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.lg-updated {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.lg-body {
+  padding: 0 var(--aw-pad-x) clamp(6rem, 13vh, 9rem);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
+}
+
+.lg-body h2 {
+  margin: clamp(2.25rem, 5vh, 3rem) 0 0.85rem;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lg-body h2:first-child { margin-top: 0; }
+
+.lg-body p,
+.lg-body li {
+  font-size: 0.9375rem;
+  line-height: 1.85;
+  color: var(--aw-grey-700);
+}
+
+.lg-body p { margin: 0 0 1rem; }
+
+.lg-body ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.lg-body li { margin-bottom: 0.55rem; }
+
+.lg-body a {
+  color: var(--aw-grey-900);
+  text-underline-offset: 3px;
+}
+
+.lg-box {
+  margin: 0 0 1.75rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lg-box p:last-child { margin-bottom: 0; }
+
+@media (max-width: 720px) {
+  .lg-title { font-size: clamp(2.1rem, 9vw, 3.3rem); }
+}
+</style>
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+
+<body class="aw-page-enter">
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="ArtWellness — inicio">
+    <img class="nav__logo-img nav__logo-img--light" src="assets/img/logo-artwellness-white.png"
+         alt="ArtWellness" width="155" height="24">
+    <img class="nav__logo-img nav__logo-img--dark" src="assets/img/logo-artwellness-black.png"
+         alt="" aria-hidden="true" width="155" height="24">
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <ul class="nav__menu">
+      <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="nav__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="nav__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="nav__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav__aside">
+    <a class="nav__contact" href="contacto.html">Contacto</a>
+
+    <span class="nav__lang">
+      <label class="sr-only" for="lang-desktop">Idioma</label>
+      <select class="nav__lang-select" id="lang-desktop">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+      <span class="nav__lang-chevron" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <button class="nav__burger" id="burger" type="button"
+          aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ==========================================================================
+     MENÚ MÓVIL
+     ========================================================================== -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="proyectos.html">Proyectos</a></li>
+      <li><a class="mobile-menu__link" href="que-hacemos.html">Qué hacemos</a></li>
+      <li><a class="mobile-menu__link" href="piscinas.html">Piscinas</a></li>
+      <li><a class="mobile-menu__link" href="espacios-wellness.html">Espacios wellness</a></li>
+      <li><a class="mobile-menu__link" href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__contact" href="contacto.html">Contacto</a>
+
+    <span class="mobile-menu__lang">
+      <label class="sr-only" for="lang-mobile">Idioma</label>
+      <select id="lang-mobile">
+        <option value="es" selected>ES</option>
+        <option value="ca">CA</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <header class="lg-head" data-nav="light">
+    <div class="lg-wrap">
+      <p class="kicker">Legal</p>
+      <h1 class="lg-title">Política de privacidad</h1>
+      <p class="lg-updated">Última actualización · Diciembre 2026</p>
+    </div>
+  </header>
+
+  <section class="lg-body" data-nav="light" aria-label="Política de privacidad">
+    <div class="lg-wrap">
+      <h2>1. Responsable del tratamiento</h2>
+      <div class="lg-box">
+        <p>
+          <strong>ArtWellness</strong><br>
+          C/ Major, 361 · 08759 Vallirana (Barcelona)<br>
+          Correo electrónico: <a href="mailto:info@artwellness.com">info@artwellness.com</a><br>
+          Oficina en Andorra: Passatge d’Europa, 1 · Edifici Bolet, 4a planta · Andorra la Vella ·
+          <a href="mailto:oficina@artwellness.ad">oficina@artwellness.ad</a>
+        </p>
+      </div>
+
+      <h2>2. Datos que tratamos</h2>
+      <p>
+        Tratamos los datos personales que nos facilitas voluntariamente a través de
+        los formularios de la web, al escribirnos por correo electrónico o al
+        suscribirte a la newsletter. En concreto:
+      </p>
+      <ul>
+        <li>Datos identificativos y de contacto: nombre, correo electrónico, teléfono y ubicación.</li>
+        <li>Datos del proyecto: tipo de proyecto y contenido del mensaje que nos envías.</li>
+        <li>Datos de suscripción: correo electrónico para el envío de la newsletter.</li>
+        <li>Datos técnicos de navegación que puedan generarse mediante cookies técnicas o analíticas.</li>
+      </ul>
+
+      <h2>3. Finalidad del tratamiento</h2>
+      <ul>
+        <li>Atender tus solicitudes de información, contacto o presupuesto.</li>
+        <li>Gestionar la relación comercial y el desarrollo de los proyectos contratados.</li>
+        <li>Enviarte comunicaciones y novedades si te has suscrito a la newsletter.</li>
+        <li>Mantener la seguridad de la web y mejorar nuestros servicios.</li>
+      </ul>
+
+      <h2>4. Base jurídica</h2>
+      <p>
+        El tratamiento se basa en tu consentimiento al enviar los formularios o
+        suscribirte a la newsletter, en la aplicación de medidas precontractuales o
+        contractuales cuando solicitas un proyecto, y en nuestro interés legítimo en
+        mejorar y proteger la web. Puedes retirar tu consentimiento en cualquier
+        momento sin que ello afecte a la licitud del tratamiento previo.
+      </p>
+
+      <h2>5. Conservación de los datos</h2>
+      <p>
+        Conservamos los datos durante el tiempo necesario para atender tu solicitud
+        y, si existe relación comercial, durante el plazo legalmente exigible. Los
+        datos de la newsletter se conservan mientras no solicites la baja.
+      </p>
+
+      <h2>6. Destinatarios</h2>
+      <p>
+        No cedemos tus datos a terceros salvo obligación legal. Podrán acceder a
+        ellos proveedores tecnológicos que nos prestan servicios de hosting, correo
+        electrónico, gestión de la newsletter o soporte informático, actuando como
+        encargados del tratamiento y con las garantías exigidas por la normativa.
+      </p>
+
+      <h2>7. Tus derechos</h2>
+      <p>
+        Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición,
+        limitación del tratamiento y portabilidad, así como retirar tu consentimiento,
+        escribiendo a <a href="mailto:info@artwellness.com">info@artwellness.com</a>,
+        indicando el derecho que ejerces y adjuntando un documento que acredite tu
+        identidad. También puedes presentar una reclamación ante la Agencia Española
+        de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).
+      </p>
+
+      <h2>8. Cookies</h2>
+      <p>
+        La web puede utilizar cookies técnicas necesarias para su funcionamiento y,
+        en su caso, cookies de medición o analíticas. Puedes configurar tu navegador
+        para bloquear o eliminar las cookies instaladas. Si en el futuro se incorporan
+        cookies que requieran consentimiento, se solicitará de forma expresa.
+      </p>
+
+      <h2>9. Seguridad</h2>
+      <p>
+        Aplicamos medidas técnicas y organizativas razonables para proteger tus datos
+        personales frente a accesos no autorizados, pérdida o alteración.
+      </p>
+
+      <h2>10. Cambios en esta política</h2>
+      <p>
+        Podemos actualizar esta política de privacidad para adaptarla a novedades
+        legislativas o cambios en nuestros servicios. Te recomendamos revisarla
+        periódicamente.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="x-foot" data-nav="dark">
+  <div class="x-foot__cols">
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Barcelona</h3>
+      <p class="x-foot__p">C/ Major, 361<br>08759 Vallirana</p>
+      <a class="x-foot__a" href="tel:+34936834381">+34 93 683 43 81</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Andorra</h3>
+      <p class="x-foot__p">Passatge d'Europa, 1<br>Edifici Bolet, 4a planta<br>Andorra la Vella</p>
+      <a class="x-foot__a" href="tel:+376695038">+376 695 038</a>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Navegación</h3>
+      <ul class="x-foot__list">
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="que-hacemos.html">Qué hacemos</a></li>
+        <li><a href="piscinas.html">Piscinas</a></li>
+        <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="profesionales.html">Profesionales</a></li>
+      </ul>
+    </div>
+
+    <div class="x-foot__col">
+      <h3 class="x-foot__h">Redes</h3>
+      <ul class="x-foot__list">
+        <li><a href="https://www.instagram.com/artwellness_sensations/"
+               target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <h3 class="x-foot__h x-foot__h--news">Newsletter</h3>
+      <form class="x-news" id="x-news" action="#" method="post">
+        <label class="sr-only" for="x-news-email">Tu correo electrónico</label>
+        <input class="x-news__input" id="x-news-email" type="email" name="email"
+               placeholder="tu@email.com" autocomplete="email" required>
+        <button class="x-news__btn" type="submit">Suscribirme</button>
+      </form>
+      <!-- TODO: conectar con la herramienta de newsletter (Mailchimp / Brevo) -->
+    </div>
+  </div>
+
+  <div class="x-foot__legal">
+    <a href="faq.html">FAQ</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <span>© 2026 ArtWellness</span>
+  </div>
+
+  <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 1. NAVBAR ------------------------------------------------------------- */
+  var nav = document.getElementById("nav");
+  var navSections = document.querySelectorAll("[data-nav]");
+  var lastScrollY = window.scrollY;
+
+  function navTone() {
+    var probe = 44;
+    var tone = "dark";
+
+    for (var i = 0; i < navSections.length; i++) {
+      var rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probe && rect.bottom > probe) {
+        tone = navSections[i].getAttribute("data-nav") || "dark";
+        break;
+      }
+    }
+
+    nav.classList.toggle("nav--on-light", tone === "light");
+  }
+
+  function updateNav() {
+    var y = window.scrollY;
+
+    navTone();
+
+    if (y <= 40) {
+      nav.classList.remove("is-compact");
+      nav.classList.remove("is-hidden");
+    } else {
+      nav.classList.add("is-compact");
+
+      if (!reduceMotion.matches && Math.abs(y - lastScrollY) > 4) {
+        nav.classList.toggle("is-hidden", y > lastScrollY);
+      }
+    }
+
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  window.addEventListener("load", updateNav);
+  updateNav();
+
+  /* 2. MENÚ MÓVIL --------------------------------------------------------- */
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("mobile-menu");
+  var menuOpen = false;
+
+  function openMenu() {
+    menuOpen = true;
+
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--aw-sbw", sbw + "px");
+
+    panel.classList.add("is-open");
+    panel.removeAttribute("inert");
+    panel.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-locked");
+
+    var firstLink = panel.querySelector("a, button");
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    menuOpen = false;
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-locked");
+    document.documentElement.style.setProperty("--aw-sbw", "0px");
+
+    if (returnFocus) burger.focus({ preventScroll: true });
+  }
+
+  burger.addEventListener("click", function () {
+    menuOpen ? closeMenu(true) : openMenu();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuOpen) closeMenu(true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 960 && menuOpen) closeMenu(false);
+  });
+
+  /* 3. SELECTOR DE IDIOMA (demo) ----------------------------------------- */
+  var langSelects = Array.prototype.slice.call(
+    document.querySelectorAll("#lang-desktop, #lang-mobile")
+  );
+
+  langSelects.forEach(function (select) {
+    select.addEventListener("change", function () {
+      langSelects.forEach(function (other) {
+        other.value = select.value;
+      });
+      document.documentElement.lang = select.value;
+    });
+  });
+
+  /* 4. APARICIÓN DE BLOQUES ---------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+    Array.prototype.forEach.call(revealEls, function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* 5. PIE — wordmark y newsletter --------------------------------------- */
+  var xMark = document.querySelector(".x-foot__mark");
+
+  if (xMark) {
+    if ("IntersectionObserver" in window) {
+      var markObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            markObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      markObserver.observe(xMark);
+    } else {
+      xMark.classList.add("is-in");
+    }
+  }
+
+  var xNews = document.getElementById("x-news");
+
+  /* TODO: conectar con la herramienta real (Mailchimp / Brevo) */
+  if (xNews) {
+    xNews.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var button = xNews.querySelector(".x-news__btn");
+      if (button) button.textContent = "Gracias";
+    });
+  }
+})();
+</script>
+</body>
+</html>

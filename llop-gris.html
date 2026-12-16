@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 
-<title>Spa Moixaina · Hotel Llop Gris | ArtWellness</title>
-<meta name="description" content="Piscina lúdica a 34&nbsp;°C, sauna de Hemlock, baño de vapor y cabina de sal en el spa del Hotel Llop Gris, El Tarter (Andorra).">
+<title>Llop Gris · Spa Moixaina | ArtWellness</title>
+<meta name="description" content="Spa Moixaina en el Hotel Llop Gris, El Tarter (Andorra): un santuario de bienestar alpino diseñado y desarrollado llave en mano por ArtWellness.">
 
 <!-- Tipografías: Manrope (marca, interfaz) · Newsreader (titular, serif)
      Son las únicas dependencias externas. -->
@@ -16,564 +16,392 @@
 
 <link rel="stylesheet" href="assets/aw.css">
 
-<link rel="preload" as="image" href="assets/img/proyectos/llop-gris/hero.jpg" fetchpriority="high">
-
 <style>
 /* ==========================================================================
-   FICHA DE PROYECTO — plantilla
-   --------------------------------------------------------------------------
-   Paleta oficial: negro, blanco y su escala de grises.
-   Las fotografías van en color; toda la interfaz de marca va en B/N.
-
-   PARA DUPLICAR ESTA FICHA
-   1. <title> y <meta name="description">
-   2. .f-hero: foto, h1, línea de datos
-   3. .f-story: «El reto» y «La propuesta»
-   4. .f-includes: lista de espacios
-   5. .f-gallery: figuras con data-full y data-alt
-   6. .f-next: enlace, foto y datos del siguiente proyecto
+   FICHA DE PROYECTO · Hotel Llop Gris · Spa Moixaina
    ========================================================================== */
 
 /* --- Portada ------------------------------------------------------------- */
-.f-hero {
+.pr-hero {
   position: relative;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  min-height: min(92svh, 900px);
-  padding: calc(var(--aw-nav-h) + clamp(4rem, 10vh, 7rem)) var(--aw-pad-x) clamp(3rem, 7vh, 5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(4.5rem, 10vh, 7rem);
   overflow: hidden;
-  text-align: center;
+  isolation: isolate;
+  background: var(--aw-black);
 }
 
-.f-hero__media {
-  position: absolute;
-  inset: 0;
-}
+.pr-hero__media { position: absolute; inset: 0; z-index: -2; }
 
-.f-hero__media img {
+.pr-hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
+  filter: brightness(0.78);
 }
 
-.f-hero__veil {
+.pr-hero__veil {
   position: absolute;
   inset: 0;
+  z-index: -1;
   background:
     linear-gradient(180deg,
-      rgba(0, 0, 0, 0.6) 0%,
-      rgba(0, 0, 0, 0.1) 28%,
-      rgba(0, 0, 0, 0.45) 60%,
-      rgba(0, 0, 0, 0.9) 100%);
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.12) 35%,
+      rgba(0, 0, 0, 0.5) 70%,
+      rgba(0, 0, 0, 0.92) 100%);
 }
 
-.f-hero__inner {
+.pr-hero__inner {
   position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 58rem;
+  max-width: 78rem;
+  margin-inline: auto;
 }
 
-.f-hero__title {
+.pr-hero .kicker {
+  margin-bottom: clamp(1rem, 2vh, 1.5rem);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pr-hero__title {
   margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(2.6rem, 7vw, 7rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
   color: var(--aw-white);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
+.pr-hero__sub {
+  margin: clamp(0.9rem, 2vh, 1.25rem) 0 0;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.88);
   text-wrap: balance;
 }
 
-.f-hero__data {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 1.25rem;
-  margin: clamp(1.25rem, 3vh, 1.75rem) 0 0;
+/* --- Datos rápidos ------------------------------------------------------- */
+.pr-facts {
+  padding: 0 var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
+}
+
+.pr-facts__inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vh, 2.5rem) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pr-fact__label {
+  margin: 0 0 0.5rem;
   font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
+  font-size: 0.5625rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.42);
 }
 
-.f-hero__data span + span::before {
-  content: "";
-  display: inline-block;
-  width: 1rem;
-  height: 1px;
-  margin-right: 1.25rem;
-  vertical-align: middle;
-  background: rgba(255, 255, 255, 0.4);
+.pr-fact__value {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
 }
 
-/* --- El reto y la propuesta ---------------------------------------------- */
-.f-story {
-  padding: clamp(4.5rem, 10vh, 7.5rem) var(--aw-pad-x) 0;
+/* --- El reto / Nuestra propuesta ----------------------------------------- */
+.pr-story {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
   background: var(--aw-mint);
   color: var(--aw-grey-900);
 }
 
-.f-story__row {
+.pr-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.pr-story__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(2rem, 5vh, 3.25rem) 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-.f-story__row:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
+.pr-story .kicker { color: var(--aw-grey-700); }
 
-.f-story__label {
-  grid-column: 1 / span 3;
-  margin: 0;
-  padding-top: 0.45rem;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--aw-grey-500);
-}
-
-.f-story__lead {
-  grid-column: 4 / span 8;
-  margin: 0;
+.pr-story__title {
+  margin: 0 0 clamp(1.1rem, 2.5vh, 1.5rem);
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
-  line-height: 1.32;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 
-.f-story__text {
-  grid-column: 4 / span 7;
+.pr-story__text {
   margin: 0;
-  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  max-width: 33rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.85;
   color: var(--aw-grey-700);
   text-wrap: pretty;
 }
 
 /* --- Qué incluye --------------------------------------------------------- */
-.f-includes {
-  padding: 0 var(--aw-pad-x) clamp(4.5rem, 10vh, 7.5rem);
-  background: var(--aw-mint);
-  color: var(--aw-grey-900);
+.pr-includes {
+  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
+  background: var(--aw-black);
+  color: var(--aw-white);
 }
 
-.f-includes__row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem clamp(1.5rem, 3vw, 3rem);
-  padding-top: clamp(2rem, 5vh, 3.25rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+.pr-includes__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
 }
 
-.f-includes__list {
-  grid-column: 4 / span 9;
+.pr-includes__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--aw-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.2vw, 3.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pr-includes__note {
+  margin: 0;
+  max-width: 21rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.58);
+  text-align: right;
+  text-wrap: pretty;
+}
+
+.pr-includes__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(2rem, 5vw, 5rem);
+  gap: 0 clamp(2rem, 5vw, 5rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.f-includes__item {
-  padding: 1.15rem 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+.pr-includes__item {
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
+  text-wrap: pretty;
 }
 
-.f-includes__item:nth-child(1),
-.f-includes__item:nth-child(2) {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.f-includes__name {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.f-includes__detail {
-  margin: 0.4rem 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.65;
-  color: var(--aw-grey-700);
-}
+.pr-includes__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* --- Galería ------------------------------------------------------------- */
-.f-gallery {
-  padding: clamp(4rem, 9vh, 7rem) var(--aw-pad-x);
+.pr-gallery {
+  padding: 0 var(--aw-pad-x) clamp(5rem, 12vh, 8.5rem);
   background: var(--aw-black);
+  color: var(--aw-white);
 }
 
-.f-gallery__title {
-  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
+.pr-gallery__inner {
+  padding-top: clamp(3.5rem, 8vh, 5.5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pr-gallery__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+
+.pr-gallery__title {
+  margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 
-.f-gallery__grid {
+.pr-gallery__note {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.pr-gallery__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1rem, 2.4vw, 2.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
 }
 
-.f-shot {
+.pr-shot {
   position: relative;
-  display: block;
-  padding: 0;
-  border: 0;
-  background: #101010;
-  cursor: zoom-in;
+  margin: 0;
   overflow: hidden;
+  border-radius: clamp(10px, 1.1vw, 14px);
+  background: #101010;
 }
 
-.f-shot img {
+.pr-shot--wide { grid-column: 1 / -1; }
+
+.pr-shot img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: brightness(0.92);
   transform: scale(1.01);
   transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
-  filter: brightness(0.95);
 }
 
-.f-shot:hover img {
-  transform: scale(1.05);
+.pr-shot--wide img { aspect-ratio: 16 / 8; }
+
+.pr-shot:hover img {
+  transform: scale(1.045);
   filter: brightness(1);
 }
 
-.f-shot:focus-visible {
-  outline: 2px solid var(--aw-white);
-  outline-offset: 6px;
+.pr-shot figcaption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.9rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
 }
 
-/* Mosaico: seis posiciones que se repiten */
-.f-shot:nth-child(6n+1) { grid-column: 1 / span 7; }
-.f-shot:nth-child(6n+2) { grid-column: 8 / span 5; aspect-ratio: 3 / 4; margin-top: clamp(2rem, 6vh, 4rem); }
-.f-shot:nth-child(6n+3) { grid-column: 1 / span 5; }
-.f-shot:nth-child(6n+4) { grid-column: 6 / span 7; aspect-ratio: 16 / 9; }
-.f-shot:nth-child(6n+5) { grid-column: 1 / span 4; aspect-ratio: 3 / 4; }
-.f-shot:nth-child(6n+6) { grid-column: 5 / span 8; }
-
-.f-shot:nth-child(6n+2) img,
-.f-shot:nth-child(6n+5) img { aspect-ratio: 3 / 4; }
-
-.f-shot:nth-child(6n+4) img { aspect-ratio: 16 / 9; }
-
-/* --- Visor de la galería ------------------------------------------------- */
-.f-lightbox {
-  width: fit-content;
-  max-width: 94vw;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--aw-white);
+/* --- Cierre / colaboradores --------------------------------------------- */
+.pr-end {
+  padding: clamp(4.5rem, 10vh, 7rem) var(--aw-pad-x);
+  background: var(--aw-mint);
+  color: var(--aw-grey-900);
 }
 
-.f-lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.94);
+.pr-collab {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vh, 3.5rem);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  margin-bottom: clamp(2.5rem, 5vh, 3.5rem);
 }
 
-.f-lightbox__frame {
-  position: relative;
+.pr-collab__label {
+  margin: 0 0 0.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--aw-grey-500);
+}
+
+.pr-collab__name {
   margin: 0;
-  line-height: 0;
-  background: #0a0a0a;
-}
-
-.f-lightbox__img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 94vw;
-  max-height: 84vh;
-}
-
-.f-lightbox__bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(2.5rem, 6vh, 4rem) clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vh, 1.25rem);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 70%);
-  line-height: 1;
-}
-
-.f-lightbox__nav {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.f-lightbox__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
-  color: var(--aw-white);
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.f-lightbox__btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.85);
-}
-
-.f-lightbox__btn:focus-visible {
-  outline: 2px solid var(--aw-white);
-  outline-offset: 3px;
-}
-
-.f-lightbox__count {
-  font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.f-lightbox__close {
-  width: auto;
-  height: 42px;
-  padding: 0 1.1rem;
-  border-radius: 999px;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-/* --- Siguiente proyecto -------------------------------------------------- */
-.f-next {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: min(72svh, 680px);
-  padding: clamp(2rem, 5vh, 3rem) var(--aw-pad-x) clamp(2.5rem, 6vh, 4rem);
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--aw-white);
-}
-
-.f-next__media {
-  position: absolute;
-  inset: 0;
-}
-
-.f-next__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.6s var(--aw-ease), filter 0.8s ease;
-  filter: brightness(0.72);
-}
-
-.f-next__veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.78) 100%);
-}
-
-.f-next__body {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  width: 100%;
-}
-
-.f-next__label {
-  display: block;
-  margin-bottom: 0.9rem;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.f-next__name {
-  display: block;
   font-family: var(--aw-serif);
-  font-size: clamp(2rem, 4.6vw, 4rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-.f-next__loc {
-  display: block;
-  margin-top: 0.9rem;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.f-next__go {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 0.35rem;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-.f-next__go span { transition: transform 0.4s var(--aw-ease); }
-
-.f-next:hover .f-next__media img { transform: scale(1.04); filter: brightness(0.82); }
-
-.f-next:hover .f-next__go span { transform: translateX(6px); }
-
-.f-next:focus-visible { outline-offset: -8px; }
-
-/* --- Cierre -------------------------------------------------------------- */
-.f-cta {
+.pr-end__cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem 2rem;
-  padding: clamp(2.5rem, 6vh, 4rem) var(--aw-pad-x);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 1.5rem 3rem;
 }
 
-.f-cta__text {
+.pr-end__title {
   margin: 0;
   font-family: var(--aw-serif);
-  font-size: clamp(1.35rem, 2.4vw, 2rem);
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-.f-cta__text em { font-style: normal; }
-
-.btn__arrow { transition: transform 0.4s var(--aw-ease); }
-
-.btn:hover .btn__arrow { transform: translateX(5px); }
+.pr-end .btn__arrow { transition: transform 0.4s var(--aw-ease); }
+.pr-end .btn:hover .btn__arrow { transform: translateX(5px); }
 
 /* --- Responsive ---------------------------------------------------------- */
-@media (max-width: 1024px) {
-  .f-story__lead { grid-column: 4 / span 9; }
-  .f-story__text { grid-column: 4 / span 9; }
-  .f-includes__list { grid-column: 4 / span 9; }
-}
+@media (max-width: 900px) {
+  .pr-story__grid { grid-template-columns: 1fr; gap: 2.5rem; }
 
-@media (max-width: 760px) {
-  .f-hero {
-    min-height: 78svh;
-    padding-bottom: 2.5rem;
-  }
-
-  .f-hero__title { font-size: clamp(2.25rem, 11vw, 3.25rem); }
-
-  .f-hero__data {
+  .pr-includes__head, .pr-gallery__head {
     flex-direction: column;
-    gap: 0.45rem;
-    font-size: 0.5625rem;
-    letter-spacing: 0.16em;
-  }
-
-  .f-hero__data span + span::before { display: none; }
-
-  .f-story__row,
-  .f-includes__row {
-    grid-template-columns: 1fr;
+    align-items: flex-start;
     gap: 0.75rem;
   }
 
-  .f-story__label {
-    grid-column: 1 / -1;
-    padding-top: 0;
-  }
+  .pr-includes__note { text-align: left; }
 
-  .f-story__lead,
-  .f-story__text,
-  .f-includes__list { grid-column: 1 / -1; }
-
-  .f-includes__list { grid-template-columns: 1fr; }
-
-  .f-includes__item:nth-child(2) {
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
-    padding-top: 1.15rem;
-  }
-
-  .f-gallery__grid { display: block; }
-
-  .f-shot {
-    margin-bottom: 1rem;
-    aspect-ratio: auto;
-  }
-
-  .f-shot img {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-
-  .f-next {
-    min-height: 60svh;
-    margin: 0;
-  }
-
-  .f-next__body { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-
-  .f-next__go { border-bottom: 0; padding-bottom: 0; }
-
-  .f-cta { flex-direction: column; align-items: flex-start; }
+  .pr-collab { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .f-shot img,
-  .f-next__media img { transition: none; }
+@media (max-width: 720px) {
+  .pr-hero__title { font-size: clamp(2.6rem, 12vw, 4rem); }
+
+  .pr-facts__inner { grid-template-columns: 1fr; gap: 1.25rem; }
+
+  .pr-includes__list { grid-template-columns: 1fr; }
+
+  .pr-gallery__grid { grid-template-columns: 1fr; }
+
+  .pr-shot--wide img,
+  .pr-shot img { aspect-ratio: 4 / 3; }
 }
 </style>
 
 <noscript>
   <style>
     [data-reveal] { opacity: 1 !important; transform: none !important; }
-    .f-shot { cursor: default; }
   </style>
 </noscript>
 </head>
 
-<body>
+<body class="aw-page-enter">
 
 <!-- ==========================================================================
      NAVBAR
@@ -651,226 +479,218 @@
 <main>
 
   <!-- ========================================================================
-       PORTADA — foto, nombre y datos del proyecto
+       PORTADA
        ======================================================================== -->
-  <header class="f-hero">
-    <div class="f-hero__media" aria-hidden="true">
+  <section class="pr-hero" data-nav="dark" aria-labelledby="pr-title">
+    <div class="pr-hero__media" aria-hidden="true">
       <img src="assets/img/proyectos/llop-gris/hero.jpg"
-           alt="" width="1920" height="1440" fetchpriority="high" decoding="async">
-      <span class="f-hero__veil"></span>
+           alt="" width="1600" height="1200" fetchpriority="high" decoding="async">
+      <span class="pr-hero__veil"></span>
     </div>
 
-    <div class="f-hero__inner">
-      <h1 class="f-hero__title">Spa Moixaina</h1>
-
-      <p class="f-hero__data">
-        <span>Hotel Llop Gris</span>
-        <span>El Tarter, Andorra</span>
-        <span>Hotel</span>
-      </p>
+    <div class="pr-hero__inner">
+      <p class="kicker kicker--light">El Tarter, Andorra · Hotel</p>
+      <h1 class="pr-hero__title" id="pr-title">Llop Gris</h1>
+      <p class="pr-hero__sub">Spa Moixaina</p>
     </div>
-  </header>
+  </section>
 
   <!-- ========================================================================
-       EL RETO Y LA PROPUESTA
+       DATOS RÁPIDOS
        ======================================================================== -->
-  <section class="f-story" data-nav="light" aria-label="El reto y la propuesta">
-    <div class="f-story__row">
-      <h2 class="f-story__label">El reto</h2>
-      <p class="f-story__lead">
-        Un spa de hotel en la montaña tiene dos públicos: el que llega de esquiar
-        con el cuerpo cargado y el que busca silencio fuera de temporada. Había
-        que servir a los dos sin que el espacio se sintiera como un parque acuático.
-      </p>
+  <section class="pr-facts" aria-label="Datos del proyecto">
+    <div class="pr-facts__inner">
+      <div>
+        <p class="pr-fact__label">Ubicación</p>
+        <p class="pr-fact__value">El Tarter, Andorra</p>
+      </div>
+      <div>
+        <p class="pr-fact__label">Tipología</p>
+        <p class="pr-fact__value">Hotel</p>
+      </div>
+      <div>
+        <p class="pr-fact__label">Proyecto</p>
+        <p class="pr-fact__value">Integral llave en mano</p>
+      </div>
     </div>
+  </section>
 
-    <div class="f-story__row">
-      <h2 class="f-story__label">La propuesta</h2>
-      <p class="f-story__text">
-        Pusimos el agua en el centro y organizamos el resto alrededor. Una piscina
-        lúdica a 34&nbsp;°C con cuello de cisne, cascada y camas de aire; una pileta fría
-        a 6&nbsp;°C para cerrar el contraste; y un recorrido que pasa por la sauna, el
-        baño de vapor, la sal del Himalaya y el templo de duchas antes de volver al
-        agua. Piedra, madera y luz baja: el espacio desaparece y queda la sensación.
-      </p>
+  <!-- ========================================================================
+       EL RETO / NUESTRA PROPUESTA
+       ======================================================================== -->
+  <section class="pr-story" data-nav="light" aria-label="El reto y nuestra propuesta">
+    <div class="pr-wrap">
+      <div class="pr-story__grid">
+        <article data-reveal>
+          <p class="kicker">El proyecto</p>
+          <h2 class="pr-story__title">El reto</h2>
+          <p class="pr-story__text">
+            El hotel, más de 50 habitaciones inspiradas en los complejos alpinos,
+            quería renovar por completo su zona spa y confió en ArtWellness un
+            proyecto llave en mano.
+          </p>
+        </article>
+
+        <article data-reveal style="--d:.08s">
+          <p class="kicker">La solución</p>
+          <h2 class="pr-story__title">Nuestra propuesta</h2>
+          <p class="pr-story__text">
+            Presentamos a la propiedad el estudio de arquitectura Orobitg, se licitó
+            la obra a Construccions Modernes y ArtWellness diseñó el spa y coordinó
+            todo el desarrollo. El resultado, bautizado como “Moixaina”, es un
+            santuario de bienestar de líneas limpias y materiales nobles, donde el
+            descanso no es pasivo sino activo.
+          </p>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- ========================================================================
        QUÉ INCLUYE
        ======================================================================== -->
-  <section class="f-includes" data-nav="light" aria-labelledby="f-includes-title">
-    <div class="f-includes__row">
-      <h2 class="f-story__label" id="f-includes-title">Qué incluye</h2>
+  <section class="pr-includes" data-nav="dark" aria-labelledby="pr-includes-title">
+    <div class="pr-wrap">
+      <div class="pr-includes__head">
+        <div>
+          <p class="kicker kicker--light">El espacio</p>
+          <h2 class="pr-includes__title" id="pr-includes-title" data-reveal>Qué incluye</h2>
+        </div>
+        <p class="pr-includes__note" data-reveal style="--d:.1s">
+          Un recorrido completo de agua, calor y descanso diseñado para el Hotel
+          Llop Gris.
+        </p>
+      </div>
 
-      <ul class="f-includes__list">
-        <li class="f-includes__item">
-          <p class="f-includes__name">Piscina lúdica a 34&nbsp;°C</p>
-          <p class="f-includes__detail">Cuello de cisne, cascada, camas de aire, contracorriente, géiser e hidromasaje.</p>
+      <ul class="pr-includes__list">
+        <li class="pr-includes__item" data-reveal>
+          Piscina lúdica a 34 °C con cuello de cisne, cascada, camas de aire,
+          contracorriente, géiser y bancos de hidromasaje.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Pileta fría a 6&nbsp;°C</p>
-          <p class="f-includes__detail">El contraste después del calor.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.04s">
+          Pileta de agua fría a 6 °C.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Sauna</p>
-          <p class="f-includes__detail">Hemlock en el exterior, bancos de Ayous.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.08s">
+          Sauna a medida en Hemlock con bancos de Ayous.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Baño de vapor</p>
-          <p class="f-includes__detail">Cromoterapia, aromaterapia y musicoterapia.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.12s">
+          Baño de vapor con cromoterapia, aromaterapia y musicoterapia.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Cabina de sal del Himalaya</p>
-          <p class="f-includes__detail">Sal retroiluminada para la haloterapia.</p>
+        <li class="pr-includes__item" data-reveal>
+          Cabina de sal del Himalaya retroiluminada.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Templo de duchas</p>
-          <p class="f-includes__detail">Lluvia, cascada y agua fría.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.04s">
+          Tumbonas térmicas Oasis.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Tumbonas Oasis</p>
-          <p class="f-includes__detail">Reposo térmico entre baños.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.08s">
+          Templo de duchas: bitérmica secuencial, nebulizada, tropical, rainmaker
+          y de inicio.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Cabinas de tratamiento</p>
-          <p class="f-includes__detail">Masaje y rituales.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.12s">
+          Cabinas de tratamientos y masajes.
         </li>
-        <li class="f-includes__item">
-          <p class="f-includes__name">Vestuarios</p>
-          <p class="f-includes__detail">Acceso y taquillas.</p>
+        <li class="pr-includes__item" data-reveal style="--d:.16s">
+          Vestuarios con mobiliario ArtWellness.
         </li>
       </ul>
     </div>
   </section>
 
   <!-- ========================================================================
-       GALERÍA — cada figura abre el visor
+       GALERÍA
        ======================================================================== -->
-  <section class="f-gallery" data-nav="dark" aria-labelledby="f-gallery-title">
-    <h2 class="f-gallery__title" id="f-gallery-title">El proyecto, en imágenes</h2>
+  <section class="pr-gallery" data-nav="dark" aria-labelledby="pr-gallery-title">
+    <div class="pr-wrap pr-gallery__inner">
+      <div class="pr-gallery__head">
+        <h2 class="pr-gallery__title" id="pr-gallery-title" data-reveal>El espacio</h2>
+        <p class="pr-gallery__note" data-reveal style="--d:.1s">Spa Moixaina · El Tarter</p>
+      </div>
 
-    <div class="f-gallery__grid">
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/01.jpg"
-              data-alt="Sala de la piscina con vigas de madera y bóvedas de piedra">
-        <img src="assets/img/proyectos/llop-gris/01.jpg"
-             alt="Sala de la piscina con vigas de madera y bóvedas de piedra"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
+      <div class="pr-gallery__grid">
+        <figure class="pr-shot pr-shot--wide" data-reveal>
+          <img src="assets/img/proyectos/llop-gris/01.jpg"
+               alt="Sala principal del spa con piscina y bóvedas de piedra"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Piscina lúdica</figcaption>
+        </figure>
 
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/02.jpg"
-              data-alt="Sauna de madera con bancos de Ayous">
-        <img src="assets/img/proyectos/llop-gris/02.jpg"
-             alt="Sauna de madera con bancos de Ayous"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
+        <figure class="pr-shot" data-reveal>
+          <img src="assets/img/proyectos/llop-gris/02.jpg"
+               alt="Sauna de madera con bancos de Ayous"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Sauna en Hemlock</figcaption>
+        </figure>
 
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/03.jpg"
-              data-alt="Piscina con hidromasaje y camas de aire">
-        <img src="assets/img/proyectos/llop-gris/03.jpg"
-             alt="Piscina con hidromasaje y camas de aire"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
+        <figure class="pr-shot" data-reveal style="--d:.05s">
+          <img src="assets/img/proyectos/llop-gris/05.jpg"
+               alt="Cabina de sal del Himalaya retroiluminada"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Cabina de sal</figcaption>
+        </figure>
 
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/04.jpg"
-              data-alt="Baño de vapor con bancos de piedra">
-        <img src="assets/img/proyectos/llop-gris/04.jpg"
-             alt="Baño de vapor con bancos de piedra"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
+        <figure class="pr-shot" data-reveal>
+          <img src="assets/img/proyectos/llop-gris/03.jpg"
+               alt="Piscina lúdica iluminada en azul con cascada"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Agua a 34 °C</figcaption>
+        </figure>
 
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/05.jpg"
-              data-alt="Detalle de ducha en el templo de duchas">
-        <img src="assets/img/proyectos/llop-gris/05.jpg"
-             alt="Detalle de ducha en el templo de duchas"
-             width="1400" height="1859" loading="lazy" decoding="async">
-      </button>
+        <figure class="pr-shot" data-reveal style="--d:.05s">
+          <img src="assets/img/proyectos/llop-gris/04.jpg"
+               alt="Sala de vapor de piedra clara con bancos"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Baño de vapor</figcaption>
+        </figure>
 
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/06.jpg"
-              data-alt="Piscina y arcos de piedra junto a las ventanas">
-        <img src="assets/img/proyectos/llop-gris/06.jpg"
-             alt="Piscina y arcos de piedra junto a las ventanas"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
+        <figure class="pr-shot" data-reveal>
+          <img src="assets/img/proyectos/llop-gris/09.jpg"
+               alt="Zona de descanso y paso a las cabinas"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Zona de descanso</figcaption>
+        </figure>
 
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/07.jpg"
-              data-alt="Piscina con cuello de cisne y cascada">
-        <img src="assets/img/proyectos/llop-gris/07.jpg"
-             alt="Piscina con cuello de cisne y cascada"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
-
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/08.jpg"
-              data-alt="Pasillo de acceso con la cabina de sal al fondo">
-        <img src="assets/img/proyectos/llop-gris/08.jpg"
-             alt="Pasillo de acceso con la cabina de sal al fondo"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
-
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/09.jpg"
-              data-alt="Pasillo con la sauna tras el vidrio">
-        <img src="assets/img/proyectos/llop-gris/09.jpg"
-             alt="Pasillo con la sauna tras el vidrio"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
-
-      <button class="f-shot" type="button" aria-haspopup="dialog" data-reveal
-              data-full="assets/img/proyectos/llop-gris/10.jpg"
-              data-alt="Sauna vista a través del frontal de vidrio">
-        <img src="assets/img/proyectos/llop-gris/10.jpg"
-             alt="Sauna vista a través del frontal de vidrio"
-             width="1400" height="1050" loading="lazy" decoding="async">
-      </button>
+        <figure class="pr-shot" data-reveal style="--d:.05s">
+          <img src="assets/img/proyectos/llop-gris/10.jpg"
+               alt="Acceso de vidrio a la sauna de madera"
+               width="1400" height="1050" loading="lazy" decoding="async">
+          <figcaption>Detalle de sauna</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       SIGUIENTE PROYECTO
+       COLABORADORES Y CIERRE
        ======================================================================== -->
-  <a class="f-next" href="casa-serras.html" data-nav="dark">
-    <div class="f-next__media" aria-hidden="true">
-      <img src="assets/img/proyectos/casa-serras/cover.jpg"
-           alt="" width="1600" height="1200" loading="lazy" decoding="async">
-      <span class="f-next__veil"></span>
-    </div>
-
-    <div class="f-next__body">
-      <div>
-        <span class="f-next__label">Siguiente proyecto</span>
-        <span class="f-next__name">Hotel Casa Serras</span>
-        <span class="f-next__loc">Andorra la Vella — Hotel</span>
+  <section class="pr-end" data-nav="light" aria-labelledby="pr-end-title">
+    <div class="pr-wrap">
+      <div class="pr-collab">
+        <div>
+          <p class="pr-collab__label">Arquitectura</p>
+          <p class="pr-collab__name">Orobitg</p>
+        </div>
+        <div>
+          <p class="pr-collab__label">Construcción</p>
+          <p class="pr-collab__name">Construccions Modernes</p>
+        </div>
+        <div>
+          <p class="pr-collab__label">Diseño y coordinación</p>
+          <p class="pr-collab__name">ArtWellness</p>
+        </div>
       </div>
 
-      <span class="f-next__go">Ver proyecto <span aria-hidden="true">→</span></span>
+      <div class="pr-end__cta">
+        <h2 class="pr-end__title" id="pr-end-title">¿Tienes un proyecto en mente?</h2>
+        <a class="btn btn--dark" href="contacto.html">
+          Hablemos
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
-  </a>
-
-  <!-- ========================================================================
-       CIERRE
-       ======================================================================== -->
-  <section class="f-cta" data-nav="dark" aria-label="Contacto">
-    <p class="f-cta__text">¿Tienes un proyecto <em>parecido</em>?</p>
-
-    <a class="btn btn--outline" href="contacto.html">
-      Hablemos
-      <span class="btn__arrow" aria-hidden="true">→</span>
-    </a>
   </section>
 
 </main>
 
-<!-- ==========================================================================
-     PIE
-     ========================================================================== -->
 <footer class="x-foot" data-nav="dark">
   <div class="x-foot__cols">
     <div class="x-foot__col">
@@ -892,6 +712,7 @@
         <li><a href="que-hacemos.html">Qué hacemos</a></li>
         <li><a href="piscinas.html">Piscinas</a></li>
         <li><a href="espacios-wellness.html">Espacios wellness</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="profesionales.html">Profesionales</a></li>
       </ul>
@@ -925,31 +746,13 @@
   <div class="x-foot__mark" aria-hidden="true"><span>ArtWellness</span></div>
 </footer>
 
-<dialog class="f-lightbox" id="f-lightbox" aria-label="Galería de fotos">
-  <figure class="f-lightbox__frame">
-    <img class="f-lightbox__img" alt="" width="1400" height="1050" decoding="async">
-
-    <div class="f-lightbox__bar">
-    <div class="f-lightbox__nav">
-      <button class="f-lightbox__btn" type="button" data-dir="-1" aria-label="Foto anterior">←</button>
-      <span class="f-lightbox__count" aria-live="polite"></span>
-      <button class="f-lightbox__btn" type="button" data-dir="1" aria-label="Foto siguiente">→</button>
-    </div>
-
-      <button class="f-lightbox__btn f-lightbox__close" type="button" aria-label="Cerrar la galería">Cerrar</button>
-    </div>
-  </figure>
-</dialog>
-
 <script>
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ------------------------------------------------------------------------
-     1. NAVBAR
-     ---------------------------------------------------------------------- */
+  /* 1. NAVBAR ------------------------------------------------------------- */
   var nav = document.getElementById("nav");
   var navSections = document.querySelectorAll("[data-nav]");
   var lastScrollY = window.scrollY;
@@ -993,9 +796,7 @@
   window.addEventListener("load", updateNav);
   updateNav();
 
-  /* ------------------------------------------------------------------------
-     2. MENÚ MÓVIL
-     ---------------------------------------------------------------------- */
+  /* 2. MENÚ MÓVIL --------------------------------------------------------- */
   var burger = document.getElementById("burger");
   var panel = document.getElementById("mobile-menu");
   var menuOpen = false;
@@ -1046,9 +847,7 @@
     if (window.innerWidth > 960 && menuOpen) closeMenu(false);
   });
 
-  /* ------------------------------------------------------------------------
-     3. SELECTOR DE IDIOMA (demo)
-     ---------------------------------------------------------------------- */
+  /* 3. SELECTOR DE IDIOMA (demo) ----------------------------------------- */
   var langSelects = Array.prototype.slice.call(
     document.querySelectorAll("#lang-desktop, #lang-mobile")
   );
@@ -1062,9 +861,7 @@
     });
   });
 
-  /* ------------------------------------------------------------------------
-     4. APARICIÓN DE BLOQUES
-     ---------------------------------------------------------------------- */
+  /* 4. APARICIÓN DE BLOQUES ---------------------------------------------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
 
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
@@ -1086,68 +883,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     5. VISOR DE LA GALERÍA
-     ---------------------------------------------------------------------- */
-  var shots = Array.prototype.slice.call(document.querySelectorAll(".f-shot"));
-  var lightbox = document.getElementById("f-lightbox");
-  var lbImg = lightbox ? lightbox.querySelector(".f-lightbox__img") : null;
-  var lbCount = lightbox ? lightbox.querySelector(".f-lightbox__count") : null;
-  var current = 0;
-
-  function showShot(index) {
-    if (!shots.length || !lbImg) return;
-
-    current = (index + shots.length) % shots.length;
-
-    var shot = shots[current];
-    var img = shot.querySelector("img");
-
-    lbImg.src = shot.getAttribute("data-full");
-    lbImg.alt = shot.getAttribute("data-alt") || img.alt;
-
-    if (lbCount) {
-      lbCount.textContent = (current + 1) + " / " + shots.length;
-    }
-  }
-
-  if (lightbox && shots.length) {
-    shots.forEach(function (shot, index) {
-      shot.addEventListener("click", function () {
-        showShot(index);
-        lightbox.showModal();
-        document.body.style.overflow = "hidden";
-      });
-    });
-
-    /* Clic en el fondo oscuro cierra */
-    lightbox.addEventListener("click", function (event) {
-      if (event.target === lightbox) lightbox.close();
-    });
-
-    lightbox.addEventListener("close", function () {
-      document.body.style.overflow = "";
-    });
-
-    lightbox.querySelectorAll("[data-dir]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        showShot(current + Number(button.getAttribute("data-dir")));
-      });
-    });
-
-    lightbox.querySelector(".f-lightbox__close").addEventListener("click", function () {
-      lightbox.close();
-    });
-
-    lightbox.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowRight") showShot(current + 1);
-      if (event.key === "ArrowLeft") showShot(current - 1);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. PIE — wordmark y newsletter
-     ---------------------------------------------------------------------- */
+  /* 5. PIE — wordmark y newsletter --------------------------------------- */
   var xMark = document.querySelector(".x-foot__mark");
 
   if (xMark) {

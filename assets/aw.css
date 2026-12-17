@@ -244,6 +244,65 @@ select { font: inherit; }
 
 .nav__logo:hover .nav__logo-img { opacity: 0.72; }
 
+/* --------------------------------------------------------------------------
+   3b. LOGO ANIMADO · ArtWellness <-> AW (assets/aw-logo.js)
+   Unidades del dibujo: 900 x 139. `is-iso` = estado recogido (solo AW).
+   --in: retardo al desplegarse · --out: retardo al recogerse
+   -------------------------------------------------------------------------- */
+.aw-logo {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+  --aw-glide: cubic-bezier(0.66, 0, 0.16, 1);
+}
+
+.aw-logo path {
+  transition:
+    opacity 0.8s ease var(--in, 0s),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--in, 0s);
+}
+
+.aw-logo .aw-logo__W { transition: transform 1.6s var(--aw-glide); }
+.aw-logo__all { transition: transform 1.6s var(--aw-glide); }
+
+.aw-logo__r { --in: 0.78s; --out: 0.1s; }
+.aw-logo__t { --in: 0.9s;  --out: 0s; }
+.aw-logo__e { --in: 0.62s; --out: 0.30s; }
+.aw-logo__l { --in: 0.71s; --out: 0.25s; }
+.aw-logo__l2 { --in: 0.80s; --out: 0.20s; }
+.aw-logo__n { --in: 0.89s; --out: 0.15s; }
+.aw-logo__e2 { --in: 0.98s; --out: 0.10s; }
+.aw-logo__s { --in: 1.07s; --out: 0.05s; }
+.aw-logo__s2 { --in: 1.16s; --out: 0.00s; }
+
+/* Recogido: se apagan las letras y la W se acerca a la A */
+.aw-logo.is-iso path:not(.aw-logo__A):not(.aw-logo__W) {
+  opacity: 0;
+  transform: translateX(-46px);
+  transition:
+    opacity 0.5s ease var(--out, 0s),
+    transform 1.2s var(--aw-glide) var(--out, 0s);
+}
+.aw-logo.is-iso .aw-logo__r,
+.aw-logo.is-iso .aw-logo__t { transform: translateX(-14px) !important; }
+
+.aw-logo.is-iso .aw-logo__W {
+  transform: translateX(-150px);
+  transition-delay: 0.3s;
+}
+/* En la intro el conjunto se mantiene siempre centrado */
+.aw-logo--center.is-iso .aw-logo__all {
+  transform: translateX(330px);
+  transition-delay: 0.3s;
+}
+
+/* En la navbar sustituye a las dos imágenes; el color sigue al de la barra */
+.has-aw-logo .nav__logo-img { display: none; }
+.aw-logo--nav { height: 24px; width: auto; aspect-ratio: 900 / 139; transition: color 0.3s ease; }
+.nav--on-light .aw-logo--nav { color: var(--aw-black); }
+@media (max-width: 1180px) { .aw-logo--nav { height: 22px; } }
+@media (max-width: 960px)  { .aw-logo--nav { height: 20px; } }
+
 /* Menú central -------------------------------------------------------- */
 .nav__menu {
   justify-self: center;

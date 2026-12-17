@@ -279,6 +279,15 @@ Cambios/validaciones respecto a la versión anterior:
 - Corregido el botón de envío: el `<button class="btn btn--outline">` tenía fondo blanco por defecto del navegador con texto blanco (invisible). Ahora fondo transparente con borde y texto blancos; al hover/focus/active pasa a fondo blanco y texto negro; estado disabled legible. Añadido `background: transparent` a `.btn--outline` y reset de fuente para `button.btn` en `assets/aw.css`.
 - Teléfonos y emails de Barcelona y Andorra en `contacto.html` (`.ct-info__link`) pasan de serif a **Manrope 600**.
 
+### Fichas de proyecto · navegación anterior/siguiente (17 dic 2026)
+- Añadido bloque `.pr-pager` antes del cierre en las 3 fichas existentes (`llop-gris.html`, `casa-serras.html`, `arbre-del-tarter.html`): dos tarjetas oscuras con «← Proyecto anterior» y «Proyecto siguiente →», nombre en Newsreader y ubicación/tipo en Manrope. Orden circular: Llop Gris → Casa Serras → Arbres del Tarter → Llop Gris. En ≤760px se apilan en una columna.
+
+### Logo animado de la marca integrado (17 dic 2026)
+- Integrado el pack del diseñador (`ArtWellness_web_logo_animat`): `assets/aw-logo.js` + bloque CSS 3b en `assets/aw.css` + `<script src="assets/aw-logo.js?v=1" defer>` en todas las páginas (y `aw.css?v=5`).
+- En la intro de la home, el logo estático se sustituye por el SVG animado (`span.intro__logo[data-aw-logo="intro"]`): empieza como isotipo AW y **se despliega solo a los 0,6 s** sobre la cortina blanca (si el usuario hace scroll/clic antes, se despliega al momento). La **cortina blanca no se retira hasta que el usuario hace scroll, clic, toque o pulsa una tecla**; entonces sube (retardo 0,15 s + 1 s) y muestra la web. En la navbar de todas las páginas sí se recoge/despliega periódicamente (quieto al hover/focus; con `prefers-reduced-motion` se mantienen los PNG originales).
+- Añadida regla propia `.nav--on-light .aw-logo--nav { color: var(--aw-black); }` para que el logo animado cambie a negro en páginas con navbar sobre fondo claro (p. ej. Nosotros).
+- Verificado en navegador: intro se despliega tras 2,2 s, navbar animada sin errores de consola.
+
 ### Ajustes de home pendientes / a futuro (según documento Word)
 - Animación elegante del texto del hero (pendiente, se hará más adelante).
 - “También somos piscinas”: no tocar vídeo por ahora; el documento pide texto actualizado:

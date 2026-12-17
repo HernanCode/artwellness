@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/aw.css?v=4">
+<link rel="stylesheet" href="assets/aw.css?v=7">
+<script src="assets/aw-logo.js?v=3" defer></script>
 
 <style>
 /* ==========================================================================
@@ -41,8 +42,8 @@ body.is-intro { background: var(--aw-white); }
   background: var(--aw-white);
   /* Evita que el gesto táctil desplace la página que hay detrás */
   touch-action: none;
-  /* La "cortina" sube con un pequeño retardo tras desvanecerse el logo */
-  transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1) 0.25s;
+  /* La "cortina" sube cuando el usuario hace scroll o pulsa */
+  transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1) 0.15s;
   will-change: transform;
 }
 
@@ -61,6 +62,7 @@ body.is-intro { background: var(--aw-white); }
 
 .intro__logo {
   display: block;
+  color: var(--aw-black);
   width: clamp(200px, 34vw, 460px);
   height: auto;
   animation: intro-logo-in 1.2s var(--aw-ease) backwards;
@@ -68,9 +70,24 @@ body.is-intro { background: var(--aw-white); }
 }
 
 .intro.is-leaving .intro__logo {
-  opacity: 0;
-  transform: scale(1.06);
+  opacity: 1;
+  transform: none;
 }
+
+/* Al salir, el isotipo AW se despliega en ArtWellness algo más rápido
+   que en la navbar para que la intro no se eternice. */
+.intro .aw-logo path { transition-duration: 0.5s, 0.8s; }
+.intro .aw-logo .aw-logo__W,
+.intro .aw-logo__all { transition-duration: 1s; }
+.intro .aw-logo__e { --in: 0.1s; }
+.intro .aw-logo__l { --in: 0.18s; }
+.intro .aw-logo__r { --in: 0.24s; }
+.intro .aw-logo__l2 { --in: 0.27s; }
+.intro .aw-logo__n { --in: 0.34s; }
+.intro .aw-logo__t { --in: 0.38s; }
+.intro .aw-logo__e2 { --in: 0.42s; }
+.intro .aw-logo__s { --in: 0.48s; }
+.intro .aw-logo__s2 { --in: 0.54s; }
 
 @keyframes intro-logo-in {
   from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
@@ -2188,8 +2205,7 @@ body.is-revealed .hero__bar {
 <div class="intro" id="intro">
   <button class="intro__enter" id="intro-enter" type="button"
           aria-label="Entrar en ArtWellness">
-    <img class="intro__logo" src="assets/img/logo-artwellness-black.png"
-         alt="ArtWellness" width="230" height="36">
+    <span class="intro__logo" data-aw-logo="intro"></span>
   </button>
 
   <p class="intro__hint">
@@ -2975,7 +2991,7 @@ body.is-revealed .hero__bar {
       document.body.classList.remove("is-intro");
       setPageInert(false);
       if (introButton) introButton.blur();
-    }, 1500);
+    }, 1200);
   }
 
   /* Con movimiento reducido no hay intro: el hero se muestra directamente */

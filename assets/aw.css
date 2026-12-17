@@ -636,6 +636,16 @@ button.btn {
 
 .btn:focus-visible { outline-offset: 4px; }
 
+@media (max-width: 480px) {
+  .btn {
+    max-width: 100%;
+    padding-inline: 1.35rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+}
+
 
 /* --- Animación de entrada de página --------------------------------------- */
 @keyframes aw-page-enter {

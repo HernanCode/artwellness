@@ -288,6 +288,12 @@ Cambios/validaciones respecto a la versión anterior:
 - Añadida regla propia `.nav--on-light .aw-logo--nav { color: var(--aw-black); }` para que el logo animado cambie a negro en páginas con navbar sobre fondo claro (p. ej. Nosotros).
 - Verificado en navegador: intro se despliega tras 2,2 s, navbar animada sin errores de consola.
 
+### Revisión responsive general (17 dic 2026)
+- Proyectos (≤760px): el título de la tarjeta destacada (Llop Gris) tenía un tamaño mayor que el resto aunque en móvil todas ocupan lo mismo; ahora todas las `.p-card__name` comparten tamaño (`clamp(1.35rem, 6vw, 1.75rem)`).
+- Piscinas (≤760px): mismo ajuste en `.w-material--featured .w-material__name` para que Porexpur tenga el mismo tamaño que los demás materiales en móvil.
+- Profesionales: los botones «Solicitar documentación técnica» desbordaban a 390px por `white-space: nowrap`; en `assets/aw.css` los `.btn` permiten salto de línea y reducen padding en ≤480px.
+- Auditadas las 20 páginas a 360, 390, 768 px: sin overflow horizontal (los filtros de Proyectos son scroll horizontal intencional).
+
 ### Ajustes de home pendientes / a futuro (según documento Word)
 - Animación elegante del texto del hero (pendiente, se hará más adelante).
 - “También somos piscinas”: no tocar vídeo por ahora; el documento pide texto actualizado:

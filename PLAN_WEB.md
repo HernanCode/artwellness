@@ -294,6 +294,9 @@ Cambios/validaciones respecto a la versión anterior:
 - Profesionales: los botones «Solicitar documentación técnica» desbordaban a 390px por `white-space: nowrap`; en `assets/aw.css` los `.btn` permiten salto de línea y reducen padding en ≤480px.
 - Auditadas las 20 páginas a 360, 390, 768 px: sin overflow horizontal (los filtros de Proyectos son scroll horizontal intencional).
 
+### Proyectos · alineación de la rejilla y “Otros proyectos” con filtros (17 dic 2026)
+- `.p-grid` y `.p-others` tenían `max-width: 78rem` incluyendo el padding lateral `--aw-pad-x`, por lo que su contenido quedaba 56px más estrecho y sangrado respecto a `.p-filters__inner` / `.p-sectors__inner` (que sí tienen 78rem de contenido). Cambiado a `max-width: calc(78rem + 2 * var(--aw-pad-x))` manteniendo el padding: ahora los bordes de tarjetas, filtros, sectores y “Otros proyectos” coinciden en escritorio.
+
 ### Ajustes de home pendientes / a futuro (según documento Word)
 - Animación elegante del texto del hero (pendiente, se hará más adelante).
 - “También somos piscinas”: no tocar vídeo por ahora; el documento pide texto actualizado:

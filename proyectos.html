@@ -258,7 +258,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
   gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
   width: 100%;
-  max-width: 78rem;
+  max-width: calc(78rem + 2 * var(--aw-pad-x));
   margin-inline: auto;
   padding: clamp(3.5rem, 8vh, 6rem) var(--aw-pad-x) clamp(5rem, 12vh, 9rem);
 }
@@ -389,7 +389,7 @@
 /* --- Otros proyectos ----------------------------------------------------- */
 .p-others {
   width: 100%;
-  max-width: 78rem;
+  max-width: calc(78rem + 2 * var(--aw-pad-x));
   margin-inline: auto;
   padding: 0 var(--aw-pad-x) clamp(5rem, 12vh, 9rem);
 }

@@ -272,8 +272,8 @@ Cambios/validaciones respecto a la versión anterior:
 ### Nosotros · sección “Las personas detrás de cada proyecto” (17 dic 2026)
 - Se ocultó con `hidden` y después se volvió a mostrar a petición del cliente (sin `hidden`). Se mantiene la regla `[hidden] { display: none !important; }` en Nosotros.
 
-### Nosotros · imagen del hero (17 dic 2026)
-- Sustituida `assets/img/nosotros/band.jpg` por `assets/img/nosotros/sobrenosotros.jpg` (copia de `sobrenosotros.jpg` de la raíz), con alt descriptivo de dos personas revisando planos.
+### Nosotros · hero con vídeo provisional (17 dic 2026)
+- Sustituida `assets/img/nosotros/band.jpg` por `assets/img/nosotros/sobrenosotros.jpg` y después por un **vídeo provisional** en el hero: `assets/video/sobrenosotros-video.mp4` (copia de `sobrenosotrosvideo.mp4` de la raíz), `autoplay muted loop playsinline`, con `sobrenosotros.jpg` como poster. El CSS del hero aplica a `img` y `video`; el script de pausa con reduced-motion/pestaña oculta cubre también el vídeo del hero.
 
 ### Contacto · botón “Enviar mensaje” y teléfonos/emails en Manrope (17 dic 2026)
 - Corregido el botón de envío: el `<button class="btn btn--outline">` tenía fondo blanco por defecto del navegador con texto blanco (invisible). Ahora fondo transparente con borde y texto blancos; al hover/focus/active pasa a fondo blanco y texto negro; estado disabled legible. Añadido `background: transparent` a `.btn--outline` y reset de fuente para `button.btn` en `assets/aw.css`.

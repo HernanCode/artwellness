@@ -81,7 +81,8 @@
   max-height: 68svh;
 }
 
-.a-hero__media img {
+.a-hero__media img,
+.a-hero__media video {
   display: block;
   width: 100%;
   height: 100%;
@@ -981,9 +982,11 @@
     </div>
 
     <figure class="a-hero__media">
-      <img src="assets/img/nosotros/sobrenosotros.jpg"
-           alt="Dos personas revisando planos de arquitectura sobre una mesa de trabajo"
-           width="1024" height="845" fetchpriority="high" decoding="async">
+      <video autoplay muted loop playsinline preload="metadata"
+             poster="assets/img/nosotros/sobrenosotros.jpg"
+             aria-label="Equipo de ArtWellness trabajando en el diseño de un proyecto">
+        <source src="assets/video/sobrenosotros-video.mp4" type="video/mp4">
+      </video>
     </figure>
   </header>
 
@@ -1562,13 +1565,15 @@
 <script>
 (function () {
   "use strict";
-  var video = document.querySelector(".a-sustain__bg");
-  if (!video) return;
+  var videos = document.querySelectorAll(".a-hero__media video, .a-sustain__bg");
+  if (!videos.length) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var sync = function () {
-    if (reduce.matches || document.hidden) { video.pause(); return; }
-    var played = video.play();
-    if (played && typeof played.catch === "function") played.catch(function () {});
+    Array.prototype.forEach.call(videos, function (video) {
+      if (reduce.matches || document.hidden) { video.pause(); return; }
+      var played = video.play();
+      if (played && typeof played.catch === "function") played.catch(function () {});
+    });
   };
   sync();
   if (reduce.addEventListener) reduce.addEventListener("change", sync);

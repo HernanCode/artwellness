@@ -197,7 +197,24 @@
   margin-top: 0.5rem;
 }
 
-.ct-form__actions .btn { cursor: pointer; }
+.ct-form__actions .btn {
+  cursor: pointer;
+  background: transparent;
+  color: var(--aw-white);
+}
+
+.ct-form__actions .btn:hover,
+.ct-form__actions .btn:focus-visible,
+.ct-form__actions .btn:active {
+  background: var(--aw-white);
+  color: var(--aw-black);
+}
+
+.ct-form__actions .btn:disabled {
+  cursor: default;
+  background: transparent;
+  color: var(--aw-white);
+}
 
 .ct-form__status {
   margin: 0;
@@ -251,10 +268,11 @@
 }
 
 .ct-info__link {
-  font-family: var(--aw-serif);
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
   color: var(--aw-white);
   text-decoration: none;
   transition: opacity 0.3s ease;

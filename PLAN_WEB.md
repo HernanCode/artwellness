@@ -275,6 +275,10 @@ Cambios/validaciones respecto a la versión anterior:
 ### Nosotros · imagen del hero (17 dic 2026)
 - Sustituida `assets/img/nosotros/band.jpg` por `assets/img/nosotros/sobrenosotros.jpg` (copia de `sobrenosotros.jpg` de la raíz), con alt descriptivo de dos personas revisando planos.
 
+### Contacto · botón “Enviar mensaje” y teléfonos/emails en Manrope (17 dic 2026)
+- Corregido el botón de envío: el `<button class="btn btn--outline">` tenía fondo blanco por defecto del navegador con texto blanco (invisible). Ahora fondo transparente con borde y texto blancos; al hover/focus/active pasa a fondo blanco y texto negro; estado disabled legible. Añadido `background: transparent` a `.btn--outline` y reset de fuente para `button.btn` en `assets/aw.css`.
+- Teléfonos y emails de Barcelona y Andorra en `contacto.html` (`.ct-info__link`) pasan de serif a **Manrope 600**.
+
 ### Ajustes de home pendientes / a futuro (según documento Word)
 - Animación elegante del texto del hero (pendiente, se hará más adelante).
 - “También somos piscinas”: no tocar vídeo por ahora; el documento pide texto actualizado:

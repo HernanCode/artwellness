@@ -545,15 +545,23 @@ select { font: inherit; }
 }
 
 .btn--outline {
+  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.55);
   color: var(--aw-white);
 }
 
 .btn--outline:hover,
-.btn--outline:focus-visible {
+.btn--outline:focus-visible,
+.btn--outline:active {
   background: var(--aw-white);
   border-color: var(--aw-white);
   color: var(--aw-black);
+}
+
+button.btn {
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .btn--dark {

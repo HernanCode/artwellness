@@ -146,21 +146,26 @@
 
 /* --- Introducción -------------------------------------------------------- */
 .qh-intro {
-  padding: clamp(3.5rem, 8vh, 6rem) var(--aw-pad-x) clamp(1.5rem, 3vh, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(4rem, 11vh, 7rem);
   background: var(--aw-black);
   color: var(--aw-white);
+  text-align: center;
 }
 
 .qh-intro__text {
-  max-width: 58rem;
+  max-width: 60rem;
   margin: 0 auto;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.35rem, 2.3vw, 2.05rem);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1.9rem, 4vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--aw-white);
   text-wrap: balance;
 }
 

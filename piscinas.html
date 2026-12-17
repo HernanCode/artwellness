@@ -150,38 +150,46 @@
 
 /* --- Entrada ------------------------------------------------------------- */
 .w-intro {
-  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
-  background: var(--aw-mint);
-  color: var(--aw-grey-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(4rem, 11vh, 7rem);
+  background: var(--aw-black);
+  color: var(--aw-white);
+  text-align: center;
 }
 
 .w-intro__row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vh, 1.75rem);
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
 }
 
 .w-label {
-  grid-column: 1 / span 3;
   margin: 0;
-  padding-top: 0.55rem;
   font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--aw-grey-500);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .w-intro__lead {
-  grid-column: 4 / span 9;
   margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
-  line-height: 1.22;
-  letter-spacing: -0.025em;
-  text-wrap: pretty;
+  font-size: clamp(1.9rem, 4vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--aw-white);
+  text-wrap: balance;
 }
 
 /* --- Banda de imagen ----------------------------------------------------- */
@@ -362,29 +370,69 @@
   text-wrap: balance;
 }
 
-.w-material {
+.w-materials__track {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0.6rem clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(2rem, 5vh, 3rem) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.75rem, 3.5vw, 3.5rem);
 }
 
-.w-material:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.w-material {
+  display: flex;
+  flex-direction: column;
+}
+
+.w-material__media {
+  margin: 0 0 1.4rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.2vw, 16px);
+  background: #101010;
+}
+
+.w-material__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transform: scale(1.01);
+  transition: transform 1.2s var(--aw-ease), filter 0.6s ease;
+}
+
+.w-material:hover .w-material__media img {
+  transform: scale(1.045);
+  filter: brightness(1);
+}
+
+.w-material__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.w-material__kicker {
+  margin: 0 0 0.55rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
 
 .w-material__name {
-  grid-column: 1 / span 5;
-  margin: 0;
+  margin: 0 0 0.8rem;
   font-family: var(--aw-serif);
   font-weight: 400;
   font-size: clamp(1.7rem, 2.6vw, 2.4rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .w-material__text {
-  grid-column: 6 / span 6;
-  margin: 0;
+  margin: 0 0 1.15rem;
   font-size: 1rem;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.66);
@@ -392,11 +440,10 @@
 }
 
 .w-material__props {
-  grid-column: 6 / span 7;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 0.35rem 0 0;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1.25rem;
   padding: 0;
   list-style: none;
   font-family: "Manrope", sans-serif;
@@ -408,12 +455,10 @@
 }
 
 .w-material__link {
-  grid-column: 6 / span 6;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  justify-self: start;
-  margin-top: 0.6rem;
+  margin-top: auto;
   font-family: "Manrope", sans-serif;
   font-size: 0.625rem;
   font-weight: 600;
@@ -433,6 +478,36 @@
 .w-material__link:focus-visible { color: var(--aw-white); }
 
 .w-material:hover .w-material__link span { transform: translateX(5px); }
+
+/* Porexpur destacado: imagen a la izquierda, texto a la derecha */
+.w-material--featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
+}
+
+.w-material--featured .w-material__media {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+}
+
+.w-material--featured .w-material__body {
+  justify-content: center;
+  padding-block: clamp(0.5rem, 2vh, 1.25rem);
+}
+
+.w-material--featured .w-material__name {
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+.w-material--featured .w-material__text {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.8;
+  max-width: 32rem;
+}
 
 /* --- Piscinas reales ----------------------------------------------------- */
 .w-real {
@@ -460,7 +535,9 @@
 .w-real__item {
   position: relative;
   display: block;
+  margin: 0;
   overflow: hidden;
+  border-radius: clamp(10px, 1.2vw, 16px);
   background: #101010;
 }
 
@@ -475,7 +552,7 @@
 }
 
 .w-real__item:nth-child(1) { grid-column: 1 / span 7; }
-.w-real__item:nth-child(2) { grid-column: 8 / span 5; aspect-ratio: 3 / 4; margin-top: clamp(2rem, 6vh, 4rem); }
+.w-real__item:nth-child(2) { grid-column: 8 / span 5; aspect-ratio: 3 / 4; }
 .w-real__item:nth-child(2) img { aspect-ratio: 3 / 4; }
 .w-real__item:nth-child(3) { grid-column: 1 / span 5; }
 .w-real__item:nth-child(4) { grid-column: 6 / span 7; }
@@ -547,6 +624,8 @@
 @media (max-width: 1024px) {
   .w-intro__lead { grid-column: 4 / span 9; }
 
+  .w-material--featured .w-material__name { font-size: clamp(2.2rem, 4.5vw, 3.25rem); }
+
   .w-types { display: block; }
 
   .w-types__title {
@@ -570,14 +649,9 @@
     line-height: 1.02;
   }
 
-  .w-intro__row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .w-intro__row { gap: 1rem; }
 
-  .w-label {
-    grid-column: 1 / -1;
-    padding-top: 0;
-  }
-
-  .w-intro__lead { grid-column: 1 / -1; }
+  .w-intro__lead { font-size: clamp(1.5rem, 7vw, 2.5rem); line-height: 1.18; }
 
   .w-band { height: 46svh; }
 
@@ -591,14 +665,19 @@
 
   .w-water__item { padding: 1.25rem 0; }
 
-  .w-material {
-    display: block;
-    padding: 1.75rem 0;
-  }
+  .w-materials__track { grid-template-columns: 1fr; gap: 2.5rem; }
 
-  .w-material__name { margin-bottom: 0.6rem; }
+  .w-material--featured { display: flex; }
 
-  .w-material__props { margin-top: 0.75rem; gap: 0.5rem 1.25rem; }
+  .w-material--featured .w-material__media { aspect-ratio: 4 / 3; }
+
+  .w-material--featured .w-material__body { padding-block: 0; }
+
+  .w-material__name { font-size: clamp(1.7rem, 6.8vw, 2.1rem); }
+
+  .w-material--featured .w-material__name { font-size: clamp(2rem, 8vw, 2.6rem); }
+
+  .w-material__props { gap: 0.5rem 1.25rem; }
 
   .w-real__grid { display: block; }
 
@@ -612,7 +691,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .w-hero__scroll span:last-child { animation: none; }
-  .w-real__item img { transition: none; }
+  .w-real__item img,
+  .w-material__media img { transition: none; }
 }
 </style>
 
@@ -727,7 +807,7 @@
   <!-- ========================================================================
        ENTRADA
        ======================================================================== -->
-  <section class="w-intro" id="w-intro" data-nav="light" aria-label="Cómo entendemos la piscina">
+  <section class="w-intro" id="w-intro" data-nav="dark" aria-label="Cómo entendemos la piscina">
     <div class="w-intro__row">
       <h2 class="w-label">La piscina</h2>
 
@@ -824,79 +904,118 @@
   <section class="w-materials" data-nav="dark" aria-labelledby="w-materials-title">
     <h2 class="w-materials__title" id="w-materials-title">Cinco materiales, cinco comportamientos</h2>
 
-    <article class="w-material">
-      <h3 class="w-material__name">Porexpur</h3>
-      <p class="w-material__text">
-        Espuma rígida de alta densidad que se moldea en fábrica. Gran libertad de
-        formas, excelente aislamiento térmico e instalación limpia. Revestimiento
-        en porcelánico o gresite y luz LED integrada.
-      </p>
-      <ul class="w-material__props">
-        <li>Formas libres</li>
-        <li>Aislamiento térmico</li>
-        <li>Instalación limpia</li>
-        <li>LED RGB+blanco IP69</li>
-      </ul>
-      <a class="w-material__link" href="piscinas-porexpur.html">Descubrir <span aria-hidden="true">→</span></a>
-    </article>
+    <div class="w-materials__track">
 
-    <article class="w-material">
-      <h3 class="w-material__name">Acero inoxidable</h3>
-      <p class="w-material__text">
-        Un material noble, reciclable y resistente que no envejece. Hasta un 90 %
-        menos de peso estructural que el hormigón, sin fugas y con una durabilidad
-        mínima de 30 años. Se monta por piezas y se puede ampliar.
-      </p>
-      <ul class="w-material__props">
-        <li>Ligero</li>
-        <li>Sin fugas</li>
-        <li>Ampliable</li>
-        <li>30+ años</li>
-      </ul>
-      <a class="w-material__link" href="piscinas-inox.html">Descubrir <span aria-hidden="true">→</span></a>
-    </article>
+      <article class="w-material w-material--featured" data-reveal>
+        <figure class="w-material__media">
+          <img src="assets/img/piscinas/porexpur.jpg" alt="Piscina interior de formas moldeadas con bancos sumergidos e iluminación LED azul"
+               width="1024" height="768" loading="lazy" decoding="async">
+        </figure>
+        <div class="w-material__body">
+          <p class="w-material__kicker">Sistema constructivo</p>
+          <h3 class="w-material__name">Porexpur</h3>
+          <p class="w-material__text">
+            Espuma rígida de alta densidad que se moldea en fábrica. Gran libertad de
+            formas, excelente aislamiento térmico e instalación limpia. Revestimiento
+            en porcelánico o gresite y luz LED integrada.
+          </p>
+          <ul class="w-material__props">
+            <li>Formas libres</li>
+            <li>Aislamiento térmico</li>
+            <li>Instalación limpia</li>
+            <li>LED RGB+blanco IP69</li>
+          </ul>
+          <a class="w-material__link" href="piscinas-porexpur.html">Descubrir <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
 
-    <article class="w-material">
-      <h3 class="w-material__name">Obra</h3>
-      <p class="w-material__text">
-        La solidez de siempre, con personalización total. Para volúmenes grandes,
-        formas complejas y reformas de piscinas existentes.
-      </p>
-      <ul class="w-material__props">
-        <li>Personalización total</li>
-        <li>Estanqueidad</li>
-        <li>Reformas</li>
-      </ul>
-      <a class="w-material__link" href="piscinas-de-obra.html">Descubrir <span aria-hidden="true">→</span></a>
-    </article>
+      <article class="w-material" data-reveal>
+        <figure class="w-material__media">
+          <img src="assets/img/piscinas/acero-inox.jpg" alt="Vaso de piscina en acero inoxidable con escalera circular y banco sumergido"
+               width="1024" height="683" loading="lazy" decoding="async">
+        </figure>
+        <div class="w-material__body">
+          <p class="w-material__kicker">Sistema constructivo</p>
+          <h3 class="w-material__name">Acero inoxidable</h3>
+          <p class="w-material__text">
+            Un material noble, reciclable y resistente que no envejece. Hasta un 90 %
+            menos de peso estructural que el hormigón, sin fugas y con una durabilidad
+            mínima de 30 años. Se monta por piezas y se puede ampliar.
+          </p>
+          <ul class="w-material__props">
+            <li>Ligero</li>
+            <li>Sin fugas</li>
+            <li>Ampliable</li>
+            <li>30+ años</li>
+          </ul>
+          <!-- TODO: enlazar cuando exista piscinas-inox.html -->
+        </div>
+      </article>
 
-    <article class="w-material">
-      <h3 class="w-material__name">Piletas de contraste</h3>
-      <p class="w-material__text">
-        Frías a 8–10 °C y calientes a 36–38 °C. El golpe de temperatura que cierra
-        el circuito, en Porexpur para que el frío no se escape.
-      </p>
-      <ul class="w-material__props">
-        <li>Fría 8–10 °C</li>
-        <li>Caliente 36–38 °C</li>
-        <li>Porexpur</li>
-      </ul>
-      <a class="w-material__link" href="piletas-de-contraste.html">Descubrir <span aria-hidden="true">→</span></a>
-    </article>
+      <article class="w-material" data-reveal>
+        <figure class="w-material__media">
+          <img src="assets/img/piscinas/obra.jpg" alt="Piscina interior de gran volumen con cascada y suelo de piedra natural"
+               width="1024" height="683" loading="lazy" decoding="async">
+        </figure>
+        <div class="w-material__body">
+          <p class="w-material__kicker">Sistema constructivo</p>
+          <h3 class="w-material__name">Obra</h3>
+          <p class="w-material__text">
+            La solidez de siempre, con personalización total. Para volúmenes grandes,
+            formas complejas y reformas de piscinas existentes.
+          </p>
+          <ul class="w-material__props">
+            <li>Personalización total</li>
+            <li>Estanqueidad</li>
+            <li>Reformas</li>
+          </ul>
+          <!-- TODO: enlazar cuando exista piscinas-de-obra.html -->
+        </div>
+      </article>
 
-    <article class="w-material">
-      <h3 class="w-material__name">Cubiertas, tarimas y fondos</h3>
-      <p class="w-material__text">
-        La piscina que se transforma: la cubierta aparece, la tarima sube y el
-        fondo se ajusta a la altura de quien entra.
-      </p>
-      <ul class="w-material__props">
-        <li>Cubiertas</li>
-        <li>Tarimas móviles</li>
-        <li>Fondos hidráulicos</li>
-      </ul>
-      <a class="w-material__link" href="cubiertas-piscinas.html">Descubrir <span aria-hidden="true">→</span></a>
-    </article>
+      <article class="w-material" data-reveal>
+        <figure class="w-material__media">
+          <img src="assets/img/piscinas/contraste.jpg" alt="Piscina interior con escalones sumergidos y luz azul"
+               width="1024" height="686" loading="lazy" decoding="async">
+        </figure>
+        <div class="w-material__body">
+          <p class="w-material__kicker">Solución</p>
+          <h3 class="w-material__name">Piletas de contraste</h3>
+          <p class="w-material__text">
+            Frías a 8–10 °C y calientes a 36–38 °C. El golpe de temperatura que cierra
+            el circuito, en Porexpur para que el frío no se escape.
+          </p>
+          <ul class="w-material__props">
+            <li>Fría 8–10 °C</li>
+            <li>Caliente 36–38 °C</li>
+            <li>Porexpur</li>
+          </ul>
+          <!-- TODO: enlazar cuando exista piletas-de-contraste.html -->
+        </div>
+      </article>
+
+      <article class="w-material" data-reveal>
+        <figure class="w-material__media">
+          <img src="assets/img/piscinas/cubiertas.jpg" alt="Piscina exterior cubierta parcialmente por una tarima de madera"
+               width="1024" height="768" loading="lazy" decoding="async">
+        </figure>
+        <div class="w-material__body">
+          <p class="w-material__kicker">Solución</p>
+          <h3 class="w-material__name">Cubiertas, tarimas y fondos</h3>
+          <p class="w-material__text">
+            La piscina que se transforma: la cubierta aparece, la tarima sube y el
+            fondo se ajusta a la altura de quien entra.
+          </p>
+          <ul class="w-material__props">
+            <li>Cubiertas</li>
+            <li>Tarimas móviles</li>
+            <li>Fondos hidráulicos</li>
+          </ul>
+          <!-- TODO: enlazar cuando exista cubiertas-piscinas.html -->
+        </div>
+      </article>
+
+    </div>
   </section>
 
   <!-- ========================================================================

@@ -720,7 +720,7 @@ body.aw-page-enter main {
   font-family: var(--aw-serif);
   font-size: 19.8vw;
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 1.04;
   letter-spacing: -0.035em;
   text-align: center;
   white-space: nowrap;

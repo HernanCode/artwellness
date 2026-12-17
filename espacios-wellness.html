@@ -139,9 +139,15 @@
 
 /* --- Introducción -------------------------------------------------------- */
 .ew-intro {
-  padding: clamp(5rem, 12vh, 8.5rem) var(--aw-pad-x);
-  background: var(--aw-mint);
-  color: var(--aw-grey-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(4rem, 11vh, 7rem);
+  background: var(--aw-black);
+  color: var(--aw-white);
+  text-align: center;
 }
 
 .ew-wrap {
@@ -150,38 +156,44 @@
   margin-inline: auto;
 }
 
-.ew-intro__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 3vw, 3rem); }
+.ew-intro__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vh, 1.75rem);
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+}
 
 .ew-label {
-  grid-column: 1 / span 3;
   margin: 0;
-  padding-top: 0.55rem;
   font-family: "Manrope", sans-serif;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--aw-grey-500);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .ew-intro__lead {
-  grid-column: 4 / span 9;
   margin: 0;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
-  line-height: 1.22;
-  letter-spacing: -0.025em;
-  text-wrap: pretty;
+  font-size: clamp(1.9rem, 4vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--aw-white);
+  text-wrap: balance;
 }
 
 .ew-intro__text {
-  grid-column: 4 / span 7;
-  margin: clamp(1.5rem, 3vh, 2rem) 0 0;
+  margin: 0;
   max-width: 38rem;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.85;
-  color: var(--aw-grey-700);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.62);
   text-wrap: pretty;
 }
 
@@ -433,9 +445,8 @@
 @media (max-width: 760px) {
   .ew-hero__title { font-size: clamp(2.1rem, 9vw, 3.5rem); line-height: 1.02; }
 
-  .ew-intro__row { grid-template-columns: 1fr; gap: 0.75rem; }
-  .ew-label { grid-column: 1 / -1; padding-top: 0; }
-  .ew-intro__lead, .ew-intro__text { grid-column: 1 / -1; }
+  .ew-intro__row { gap: 1rem; }
+  .ew-intro__lead { font-size: clamp(1.5rem, 7vw, 2.5rem); line-height: 1.18; }
 
   .ew-grid { grid-template-columns: 1fr; }
 
@@ -554,7 +565,7 @@
   <!-- ========================================================================
        INTRODUCCIÓN
        ======================================================================== -->
-  <section class="ew-intro" id="ew-intro" data-nav="light" aria-label="Introducción">
+  <section class="ew-intro" id="ew-intro" data-nav="dark" aria-label="Introducción">
     <div class="ew-wrap">
       <div class="ew-intro__row">
         <h2 class="ew-label">Los seis elementos</h2>

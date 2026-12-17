@@ -144,6 +144,137 @@ Cambios/validaciones respecto a la versión anterior:
     - Full-screen retirado para evitar hueco negro; padding inferior 100–120px.
 12. **Footer**.
 
+### Franja de confianza rediseñada (16 dic 2026, 2ª iteración)
+- Escritorio: columna izquierda con kicker, titular, frase, cifras (+20 / +5.000), testimonio pequeño debajo y logos compactos de cierre; sin líneas horizontales internas. Mapa mundial SVG inline a la derecha, mucho más grande, llegando al borde derecho de la pantalla y con máscara de fundido lateral; centrado verticalmente con el texto.
+- Mapa estilo punteado (patrón SVG de puntos para el mundo base) con países destacados en menta con brillo: Francia, Portugal, España (marcada como origen con punto blanco y etiqueta “ESPAÑA · ORIGEN”), República Dominicana, México, Colombia y Jamaica. Andorra añadida como punto + etiqueta (no está en Natural Earth 110m). Etiquetas europeas reorganizadas con líneas cortas sin solapes.
+- Textos nuevos propuestos: kicker “Trayectoria internacional”, título “Bienestar sin fronteras”, frase “Más de 20 años creando espacios wellness en España, Andorra y fuera de nuestras fronteras.” y etiqueta de mapa “ESPAÑA · ORIGEN” (el resto de textos/datos se mantiene).
+- Animación: países se iluminan al entrar en viewport (`is-in` por IntersectionObserver) y los puntos pulsan; respeta `prefers-reduced-motion`.
+
+### Logos de clientes integrados (16 dic 2026)
+- Franja de logos actualizada con 12 marcas en dos filas centradas y compactas (6 + 6): Hipotels, Meliá, Serras Collection, Hovima, Grau Roig, Iberostar, Plaza Hotels & Resorts, Marriott, Secrets Resorts & Spas, Catalonia, Mandarin Oriental y Barceló. Retirados Hyatt y Pullman del HTML.
+- Archivos originales en `assets/logos/`: `hipotels.svg`, `melia.svg`, `serras.svg`, `hovima.png`, `grauroig.svg`, `iberostar.svg`, `plaza.png`, `marriott.svg`, `secrets.png`, `catalonia.png`, `mandarin.svg`, `barcelo.svg`. Fuentes: webs oficiales de Hipotels, Serras Collection, Hovima, Grau Roig y Plaza Hotels & Resorts; Marriott e Iberostar vía Wikimedia Commons; Secrets vía Iconape; Catalonia convertido de WebP oficial a PNG; a Iberostar se le quitó el rectángulo de fondo azul original para renderizar en blanco sobre negro. Todos se tiñen a blanco con CSS sin redibujar.
+- Pendiente confirmar con cliente si “Grau Roig / Plaza Hotels & Resorts” del documento son dos marcas separadas (se han incluido ambos logos).
+
+### Franja de confianza · logos con más protagonismo (16 dic 2026, 3ª iteración)
+- Nuevo título de bloque en serif blanca: **“Han confiado en nosotros”** (sustituye la etiqueta gris pequeña). Texto nuevo visible a revisar.
+- Logos ~30–40 % más grandes y ajustados por peso visual individual: Hipotels, Meliá, Serras, Hovima, Grau Roig, Iberostar, Plaza, Marriott, Secrets, Catalonia, Mandarin y Barceló. Dos filas de 6 ocupando el ancho completo del contenido (máx. 84rem); en <=1100px fluyen centrados con wrap.
+- Más aire superior (`margin-top` amplio) para separar el bloque del mapa.
+- La reseña se ha movido al final, debajo de los logos, centrada y con tamaño medio.
+- Comprobado en escritorio y móvil (390px): sin solapes ni scroll horizontal en la sección.
+
+### Franja de confianza · ajuste de escala (16 dic 2026)
+- Título “Han confiado en nosotros” reducido a `clamp(1.85rem, 2.7vw, 2.6rem)`.
+- Logos reducidos ~20 % respecto a la iteración anterior (manteniendo la mejora de legibilidad) y repartidos con `justify-content: space-between` para que las dos filas sigan ocupando todo el ancho del contenido. Menos aire vertical antes del bloque (`clamp(4rem, 8vh, 6rem)`).
+
+### Franja de confianza · compactado final (16 dic 2026)
+- Testimonio de vuelta en la columna izquierda, debajo de las cifras, alineado a la izquierda y en tamaño pequeño (ahorra altura).
+- Bloque superior reducido ~12–14 %: titular `clamp(2.2rem, 6.8vw, 4.95rem)` y mapa al 88 % de su contenedor alineado a la derecha.
+- Título de logos reducido a `clamp(1.3rem, 1.7vw, 1.55rem)` (~24px en escritorio, aprox. mitad entre la etiqueta gris antigua y el título grande).
+- Menos aire entre mapa y logos (`clamp(2.5rem, 5vh, 3.5rem)`) y entre las dos filas (`clamp(0.9rem, 1.5vw, 1.35rem)`). Las filas siguen ocupando todo el ancho con `space-between`.
+- Logos prácticamente iguales; Barceló e Iberostar más grandes (56px / 58px de alto máx.) para compensar su menor peso visual. Altura total de la sección: ~899px en escritorio (antes ~1149px).
+- Comprobado en escritorio y móvil: sin overflow horizontal en la sección.
+
+### Franja de confianza a pantalla completa en escritorio (16 dic 2026)
+- Solo escritorio (`min-width: 961px`): `min-height: 100vh` → `100dvh` → `100lvh` (garantiza ocupar toda la pantalla visible aunque el navegador oculte su interfaz; antes `100svh` podía quedar corto). `padding-top` descuenta `--aw-nav-h` y centrado flex del contenido en el espacio libre bajo el menú. En móvil/tablet la altura es natural (sin `min-height`).
+- Titular, mapa, cifras, reseña y espaciados escalan según la altura con unidades `vh`/`svh`: mapa `min(88%, 80svh)`, titular `clamp(2.2rem, min(6.8vw, 9.2vh), 4.95rem)`, etc.
+- Comprobado en iframes: 1366×768 (sección 768px, contenido 47px bajo el menú, logos dentro con 53px de margen inferior), 1440×900 (900px, logos con 94px de margen), 1430×869 y móvil 390×844 (altura natural 680px). Sin tocar la sección de sostenibilidad ni añadir scroll-snap/scroll-jacking.
+
+### Home · secciones ocultas y revisión móvil (16 dic 2026)
+- Ocultadas (atributo `hidden` + nota HTML) las secciones de la home **Espacios wellness · Producto diferencial** (`x-steam`, “SteamPool”) y **Sostenibilidad** (`x-sustain`, “Bienestar que respeta el entorno”). Se restaura la de **Seis elementos** (`x-elements`), que estaba bien. No se han borrado; se restauran quitando el `hidden`.
+- Añadida regla global `[hidden]{display:none !important}` porque `.x-steam` tenía `display:flex` explícito que anulaba el `hidden` por defecto.
+- Revisado responsive móvil (390×844, 360×740) y tablet (768×1024): sin scroll horizontal (`document.scrollWidth == clientWidth`), secciones apiladas correctamente. El único elemento que desborda su contenedor es la imagen del carrusel de proyectos, pero está dentro de un scroller horizontal propio y no provoca scroll de página.
+
+### Home · nota de proyectos en 2 líneas (16 dic 2026)
+- `.projects__note` (“Cada espacio nace de una necesidad diferente…”) ampliado a `max-width: 50rem` y con `text-wrap: balance` para que quede en dos líneas en pantallas de escritorio/portátil y tablet; en móvil fluye a más líneas de forma natural.
+
+### Home · Tecnología e IA: imagen cuadrada y responsive (16 dic 2026)
+- `.x-tech__media` ahora es contenedor cuadrado (`aspect-ratio: 1/1`) con la imagen en `height:100%; object-fit:cover` (antes el atributo `height` de la imagen forzaba un rectángulo alto que rompía el móvil).
+- El bloque responsive de `.x-tech__grid` / `.x-sustain__grid` estaba dentro de `<noscript>` y no se aplicaba: movido al `<style>` principal. En móvil la imagen va debajo del texto y en cuadrado (335×335 en 390px).
+
+### Home · Tecnología e IA en tema claro menta (16 dic 2026)
+- Sección `.x-tech` pasada de fondo negro a `var(--aw-mint)` con texto `--aw-grey-900`/`--aw-grey-700`, enlace y bordes en gris oscuro, igual que “Seis elementos”. `data-nav` → `light` para que la barra se vuelva oscura sobre ella.
+
+### Home · wordmark del footer sin corte superior (16 dic 2026)
+- `.x-foot__mark` pasó de `line-height: 0.9` a `1.04` para que las mayúsculas “ArtWellness” no se corten por arriba (antes el `overflow:hidden` + line-height 0.9 recortaba la parte alta de las letras). El recorte inferior sigue controlado por el borde del footer.
+- Añadido versionado al CSS (`assets/aw.css?v=…`) para evitar caché en la vista previa.
+
+### Home · CTA de cierre (16 dic 2026)
+- Eliminada la línea “Quiero un spa para…” del bloque de cierre (`.x-close`); se mantienen los chips de categorías y el botón “Contactar”.
+
+### Franja de confianza · feedback cliente (16 dic 2026)
+- Cifras (+20 / +5.000) en **Manrope** (antes serif).
+- Reseña y logos como **bloques dentro de la misma sección a pantalla completa** (`x-trust`), no como secciones separadas: márgenes moderados (`clamp(2rem, 4vh, 3rem)`) para que se lean como una sola composición con la cifras + mapa.
+- **Mapa más grande**: columna izquierda de 30rem→26rem y `width: min(92%, 90svh)` (antes 88%/80svh).
+- Sección verificada a pantalla completa en 1440×900, 1366×768 y 1920×1080 (contenido dentro del alto del viewport); móvil con altura natural y sin desborde horizontal.
+
+### Franja de confianza · reestructurada en 3 secciones (16 dic 2026)
+- **Trayectoria internacional** (`.x-trust`) ahora contiene SOLO mapa + cifras y ocupa toda la pantalla (min-height 100vh/svh/lvh en escritorio). Mapa agrandado (columna izquierda 22rem, mapa a `width:100%` de su columna con sangrado). Cifras en Manrope.
+- **Reseñas** en sección propia (`.x-reviews`, fondo negro, centrada).
+- **“Han confiado en nosotros” / logos** en sección propia (`.x-clients`, fondo negro, centrada).
+- Pendiente de ajustar el diseño de las secciones de reseñas y logos más adelante.
+
+### Sección de reseñas · marquee de tarjetas (16 dic 2026)
+- Rediseñada `.x-reviews`: título en serif **“Lo que opinan nuestros clientes”** a la izquierda y una frase breve a la derecha; debajo **dos filas de tarjetas** que se desplazan en sentidos opuestos (marquee CSS), con bordes **cortados y difuminados** (máscara).
+- Cada tarjeta: foto circular pequeña, nombre, cargo · hotel, opinión (2–3 líneas) y etiqueta **“Ejemplo”**. Fondo gris muy oscuro (`#161616`), borde fino, esquinas redondeadas. Sin estrellas ni fechas.
+- El movimiento se **pausa al hacer hover/focus**; respeta `prefers-reduced-motion` (se convierte en scroll). En **móvil**, una sola fila deslizable con el dedo (`overflow-x:auto`, sin animación).
+- **Data-driven**: tarjetas en `<script type="application/json" id="x-reviews-data">` (array de `{name, role, hotel, quote, photo, alt}`); añadir tarjetas = añadir objetos sin tocar diseño/JS.
+- Textos nuevos (ejemplo, sin nombres ni hoteles reales): 6 tarjetas de ejemplo (Nombre Ejemplo, Cliente Ejemplo, Ejemplo Uno…Cuatro) y el título/lead de la sección.
+
+### Sección de reseñas · ajustes (16 dic 2026)
+- Citas de las tarjetas en **Manrope**; el título de la sección («Lo que opinan nuestros clientes») en **serif** (tipografía de titulares).
+- El marquee **se mueve siempre** (sin pausa al hover); solo deja de animar con `prefers-reduced-motion` (pasa a scroll) y en móvil (deslizable).
+
+### Showroom (16 dic 2026)
+- Título cambiado a “Ven a vivir el showroom”.
+- Teléfono (+34 93 683 43 81) y email (info@artwellness.com) en **Manrope** (antes serif).
+
+### Proyectos · hero con vídeo (16 dic 2026)
+- En `proyectos.html`, el hero “Proyectos que nos definen” ahora usa de fondo el vídeo `assets/video/indoor-pool-spa.mp4` (copiado de `Arxiu/0_Indoor_Pool_Spa_1280x720.mp4`) en vez de la imagen `hero.jpg` (que queda como `poster`). `autoplay muted loop playsinline`.
+
+### Proyectos · introducción estilo “Qué hacemos” (16 dic 2026)
+- En `proyectos.html`, la sección `.p-intro` («Cada proyecto es único…») ahora es **pantalla completa con fondo negro**, la frase en **serif grande** y **alineada abajo** (`align-items: flex-end`), imitando el hero de “Qué hacemos”. `data-nav` → `dark`.
+
+### Páginas internas · intros a pantalla completa estilo Proyectos (17 dic 2026)
+- Aplicado el patrón de `.p-intro` (pantalla completa, fondo negro, frase grande en serif centrada) a las intros de `que-hacemos.html` (`.qh-intro`), `piscinas.html` (`.w-intro`) y `espacios-wellness.html` (`.ew-intro`), manteniendo sus textos actuales; `data-nav` → `dark` en piscinas y espacios wellness. Verificado full-screen en escritorio (alto = viewport) y móvil sin overflow.
+
+### Piscinas · sección de materiales con Porexpur destacado (17 dic 2026)
+- Probado primero un slide horizontal anclado (`sticky` + recorrido JS); el cliente lo descartó por cómo se veía. **Eliminado** (sin restos de CSS/JS).
+- Estado final: rejilla de tarjetas con imagen (gramática de «Los espacios»): **Porexpur destacado** a ancho completo con imagen a la izquierda (16:10) y texto grande en serif a la derecha; debajo, Acero inoxidable y Obra (2 columnas) y luego Piletas de contraste y Cubiertas/tarimas/fondos (2 columnas). En móvil todo apila en 1 columna.
+- Cada tarjeta conserva el kicker: «Sistema constructivo» (Porexpur, Acero, Obra) y «Solución» (Piletas de contraste, Cubiertas/tarimas/fondos).
+- Imágenes aportadas por el cliente en `assets/img/piscinas/` (`porexpur.jpg`, `acero-inox.jpg`, `obra.jpg`, `contraste.jpg`, `cubiertas.jpg`).
+- Enlaces «Descubrir» solo se mantienen en Porexpur (`piscinas-porexpur.html` existe); en los otros 4 se retiran de momento (con TODO) porque las páginas aún no existen y daban 404.
+- Verificado en 1366×768, 1440×900, 768×1024 y 390×844: sin overflow horizontal.
+
+### Piscinas · alineación de “Piscinas que ya están en marcha” (17 dic 2026)
+- Corregido en `.w-real`: las imágenes no alineaban con el título porque (1) el `<figure>` conservaba el margen por defecto del navegador (40px laterales) → añadido `margin: 0`, y (2) la segunda imagen tenía `margin-top` que la bajaba respecto a la primera → eliminado. Ahora título y ambas imágenes superiores comparten borde izquierdo y línea superior.
+
+### Nosotros · “Historia” a pantalla completa en tema claro (17 dic 2026)
+- La sección bajo el hero (`.a-history`, etiqueta «Historia» + texto) ocupa ahora toda la pantalla (`min-height: 100vh/100svh`, flex centrado), manteniendo el tema claro (fondo mint, texto oscuro). Etiqueta Manrope centrada, frase principal en serif grande (`clamp(1.9rem, 4vw, 4rem)`) y párrafos en Manrope más pequeños separados por línea fina. Mismo patrón que las intros de Proyectos/Qué hacemos/Piscinas/Espacios wellness pero en claro. Verificado full-screen en escritorio y móvil sin overflow.
+
+### Nosotros · bloque de cifras convertido en “Trayectoria internacional” con mapa (17 dic 2026)
+- La sección `a-stats` («Cifras de la empresa») se sustituye por el mismo bloque de la home (`.x-trust`: pantalla completa oscura, kicker «Trayectoria internacional», título «Bienestar sin fronteras», lead, cifras +20 / +5.000 y mapa mundial con países en mint y animación `is-in`). Se elimina la tercera cifra propia de Nosotros («2 · Sedes · Barcelona y Andorra») a petición del cliente; quedan +20 y +5.000 como en la home.
+- Copiados a `nosotros.html` el SVG del mapa y los estilos/JS necesarios; fondo negro explícito en la sección. Verificado en 1366×768, 1440×900, 1024×768 y 390×844 sin overflow y con la animación del mapa activándose.
+- Ajuste posterior: altura ampliada con la franja de la navbar fija (`min-height: calc(100dvh + var(--aw-nav-h))` en escritorio; `100svh` en móvil) para que la sección llene siempre la ventana completa sin asomar las secciones claras vecinas.
+
+### Nosotros · “Cuatro ideas que no negociamos” en 4 bloques cuadrados (17 dic 2026)
+- Probado primero un formato de 4 columnas de fotos a pantalla completa con hover expansivo; el cliente lo descartó.
+- Estado final: sección normal sobre fondo mint, título grande arriba y títulos de cada idea en **Newsreader** (serif de titulares); subtítulos/frases descriptivas en **Manrope**. Rejilla de 4 bloques: imagen cuadrada redondeada (1:1) + título + texto debajo, sin hover complejo (solo zoom suave de imagen). 4 columnas en escritorio, 2 en ≤1024px, 1 en ≤600px.
+- Fotos usadas: `showroom.jpg` (se diseña), `hero-5.jpg` (sentidos), `textures/stone-grey-cartago.jpg` (materiales), `que-hacemos-poster.jpg` (servicio/equipo en obra, con uniforme ArtWellness).
+- Verificado 1366×768, 768×1024 y 390×844 sin overflow.
+
+### Nosotros · “Sostenibilidad” como foto inmersiva a pantalla completa (17 dic 2026)
+- Sustituida la lista de líneas/texto gris por una sección inmersiva (`100svh`) con **vídeo de fondo en bucle ping-pong** (`assets/video/spout-ripples-pingpong.mp4`, generado con ffmpeg desde `Arxiu/0_Spout_Ripples_1280x720.mp4` concatenando el clip y su reverso, 10 s; poster `assets/img/proyectos/llop-gris/cover.jpg`), `autoplay muted loop playsinline`, degradado oscuro y `data-nav="dark"`. Pausa con `prefers-reduced-motion` o pestaña oculta.
+- Titular arriba a la izquierda «Bienestar que respeta el entorno.» en Newsreader.
+- Abajo, 3 columnas (Agua / Energía / Materiales) con etiqueta en Manrope, mensaje grande en Newsreader («Menos químicos», «Menos consumo», «Hechos para durar»), una frase corta en Manrope y un `details/summary` «Saber más» que despliega el detalle técnico existente (nativo, sin JS).
+- Frases cortas nuevas para revisar: «Filtración AFM e hidrólisis salina, sin exceso de químicos.», «Vasos Porexpur que aíslan y equipos que consumen solo lo necesario.», «Maderas certificadas, acero reciclable y acabados que envejecen bien.».
+- En ≤760px las 3 columnas se apilan; verificado 1366×768 y 390×844 sin overflow.
+
+### Nosotros · sección “Las personas detrás de cada proyecto” (17 dic 2026)
+- Se ocultó con `hidden` y después se volvió a mostrar a petición del cliente (sin `hidden`). Se mantiene la regla `[hidden] { display: none !important; }` en Nosotros.
+
+### Nosotros · imagen del hero (17 dic 2026)
+- Sustituida `assets/img/nosotros/band.jpg` por `assets/img/nosotros/sobrenosotros.jpg` (copia de `sobrenosotros.jpg` de la raíz), con alt descriptivo de dos personas revisando planos.
+
 ### Ajustes de home pendientes / a futuro (según documento Word)
 - Animación elegante del texto del hero (pendiente, se hará más adelante).
 - “También somos piscinas”: no tocar vídeo por ahora; el documento pide texto actualizado:

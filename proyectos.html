@@ -46,7 +46,8 @@
   z-index: -2;
 }
 
-.p-hero__media img {
+.p-hero__media img,
+.p-hero__media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -143,20 +144,25 @@
 
 /* --- Introducción -------------------------------------------------------- */
 .p-intro {
-  padding: clamp(4.5rem, 10vh, 7rem) var(--aw-pad-x);
-  background: var(--aw-mint);
-  color: var(--aw-grey-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--aw-nav-h) + 2rem) var(--aw-pad-x) clamp(4rem, 11vh, 7rem);
+  background: var(--aw-black);
+  color: var(--aw-white);
   text-align: center;
 }
 
 .p-intro__text {
-  max-width: 56rem;
+  max-width: 60rem;
   margin: 0 auto;
   font-family: var(--aw-serif);
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
-  line-height: 1.4;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.9rem, 4vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -502,8 +508,8 @@
   }
 
   .p-intro__text {
-    font-size: clamp(1.3rem, 5.4vw, 1.75rem);
-    line-height: 1.45;
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    line-height: 1.18;
   }
 
   .p-filters__inner {
@@ -685,8 +691,10 @@
        ======================================================================== -->
   <section class="p-hero" data-nav="dark" aria-labelledby="p-hero-title">
     <div class="p-hero__media" aria-hidden="true">
-      <img src="assets/img/proyectos/hero.jpg"
-           alt="" width="2200" height="1650" fetchpriority="high" decoding="async">
+      <video class="p-hero__video" autoplay muted loop playsinline preload="auto"
+             poster="assets/img/proyectos/hero.jpg">
+        <source src="assets/video/indoor-pool-spa.mp4" type="video/mp4">
+      </video>
       <span class="p-hero__veil"></span>
     </div>
 
@@ -705,7 +713,7 @@
   <!-- ========================================================================
        INTRODUCCIÓN
        ======================================================================== -->
-  <section class="p-intro" id="intro" data-nav="light" aria-label="Introducción">
+  <section class="p-intro" id="intro" data-nav="dark" aria-label="Introducción">
     <p class="p-intro__text" data-reveal>
       Cada proyecto es único porque cada cliente lo es. Aquí no encontrarás
       soluciones estándar, sino espacios pensados desde cero para un lugar,
